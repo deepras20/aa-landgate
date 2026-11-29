@@ -628,6 +628,8 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-unit-area { align-self: flex-start; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--navy); background: var(--gold-pale); padding: 4px 8px; }
 .pd-unit-area small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
 @media (max-width: 1024px) { .pd-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pd-yt { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; padding: 11px 18px; background: #c4302b; color: #fff; text-decoration: none; font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: background .2s; }
+.pd-yt:hover { background: #a32520; }
 /* Enquiry form modal */
 .np-modal { display: none; position: fixed; inset: 0; z-index: 2100; background: rgba(4,16,30,0.78); align-items: center; justify-content: center; padding: 1rem; }
 .np-modal.open { display: flex; }
@@ -3703,6 +3705,71 @@ var NEW_PROJECTS = [
              photos: [['photo-1.jpg', 'Expansive living spaces', 'REPRESENTATIVE IMAGE'], ['photo-2.jpg', 'Open your curtains to greenery', 'REPRESENTATIVE IMAGE'],
                       ['photo-3.jpg', 'Wake up to birds', 'REPRESENTATIVE IMAGE'], ['photo-4.jpg', 'Greenery all around', 'REPRESENTATIVE IMAGE'],
                       ['photo-5.jpg', 'Private deck living', 'REPRESENTATIVE IMAGE'], ['photo-6.jpg', 'Home feels different', 'REPRESENTATIVE IMAGE']] }
+  },
+  {
+    code: 'AAL-NP-005',
+    developer: 'Sonam Group',
+    name: 'Sonam Mira Crest',
+    area: 'Mira Road (E)',
+    location: 'Kashigaon, off Western Express Highway, Mira Road (E)',
+    config: '2 BHK · 759–764 sq ft · Jodi options',
+    badge: 'READY TO MOVE',
+    tag: 'New Project',
+    status: 'Ready to Move · OC Received',
+    headline: 'MIRA CREST by SONAM GROUP | OC RECEIVED | READY TO MOVE 🚨',
+    intro: 'Mira-Bhayandar’s first twin tower – luxe-spacious 2 BHK residences with higher-floor units, immediate possession and fresh-air living, just off the Western Express Highway! 🌆✨',
+    openLine: 'Immediate Possession | Limited Inventory',
+    facts: [['Property Code', 'AAL-NP-005'], ['Developer', 'Sonam Group'],
+            ['Project Type', 'New Project · Residential'], ['Project Status', 'Ready to move · OC received'],
+            ['Configuration', '2 BHK · 2+2 Jodi flats available'], ['Carpet Area', '759 – 764 sq ft'],
+            ['Available Floors', 'Higher floors (25th – 30th)'], ['Towers', 'Twin towers · 30 storeys'],
+            ['Land Parcel', '2.18 acres'], ['Location', 'Kashigaon, off WEH, Mira Road (E)'],
+            ['Nearest Metro', 'Within 600 m – about 5 mins’ walk'], ['Possession', 'Immediate'],
+            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'P51700019830']],
+    highlights: [
+      ['🏙️', 'Mira-Bhayandar’s First Twin Tower', '– magnificent 30-storey twin towers'],
+      ['🏡', '2 BHK – 759/762 sq.ft.', '| Higher Floor Units (25th to 30th floor)'],
+      ['🔑', 'OC Received | Ready to Move', '– Immediate Possession | Limited Inventory'],
+      ['🤝', '2+2 Jodi Flats Available', '– Jodi flat option also available'],
+      ['🍃', 'Zero Noise | Fresh Air Living', ''],
+      ['🚇', 'Metro just 5 mins walking', '– Prime Connectivity'],
+      ['🌆', 'Cosmopolitan Project', '']
+    ],
+    residences: 'Luxe-spacious 2 BHK homes of about 760 sq ft carpet area – optimally planned, with top-notch fixtures and fittings and uninterrupted nature and city views from the higher floors. Families who need more room can combine two homes into a 2+2 Jodi flat.',
+    band: { title: 'Closer to the Clouds', big: '100 m', bigLabel: 'Twin towers above ground',
+      points: [['🌉', '<strong>Mira Road’s 1st viewing deck</strong> – a landscaped sky bridge about 50 m above ground'],
+               ['🏋️', '<strong>10,000+ sq ft Sky Club</strong> &amp; leisure pad, with an exclusive Sky Gym on the 16th floor'],
+               ['🛡️', '<strong>4-tier security</strong> systems'],
+               ['🌱', '<strong>Eco-friendly</strong> – rainwater harvesting and solar power']],
+      chips: ['OC Received', 'Ready to Move', 'Twin Towers', 'Sky Club', 'Jodi Flats', 'Higher Floors'] },
+    amenitiesTitle: 'Lifestyle Amenities',
+    amenities: ['Exclusive Sky Gym (16th floor)', 'Swimming Pool with Kids’ Section', 'Kids’ Play Area', 'Indoor Games Room', 'Library',
+                'Podium Garden', 'Terrace Garden', 'Jogging Track', 'Yoga Area', 'Tai Chi Park', 'Pet Park', 'Life-size Chess',
+                'Movie Theatre', 'Banquet', 'Net Cricket', 'Grand Entrance Lobby', 'High-street Retail on Ground Level', 'G+2 Levels of Car Parking'],
+    layout: { title: 'Typical Floor Plan', img: 'floor-plan.jpg', caption: 'Typical floor plan – Wings A & B, six 2 BHK homes per floor (759 – 764 sq ft carpet). Artist’s impression; subject to approvals.' },
+    units: { note: 'Carpet areas as per the developer’s brochure. 2+2 Jodi combinations are available on select floors – details on enquiry.',
+      list: [['2 BHK – Type 1', '', '2 BHK', '759.29', 'plan-type-1.jpg'], ['2 BHK – Type 2', '', '2 BHK', '762.95', 'plan-type-2.jpg']] },
+    locationPoints: [['📍', '<strong>Site:</strong> Mira Crest, Kashigaon, off Western Express Highway, Mira Road (E), Mumbai – 401 107'],
+                     ['🛣️', '<strong>Western Express Highway</strong> just 500 m away'],
+                     ['🚇', '<strong>Metro station within 600 m</strong> – about 5 mins’ walk (Metro Line 9)'],
+                     ['🚆', '<strong>Mira Road railway station</strong> within 4 km']],
+    nearby: [['Metro Station (Line 9)', '3 mins'], ['Western Express Highway', '3 mins'], ['Mira Road Railway Station', '7 mins'],
+             ['Dahisar Metro Station', '8 mins'], ['Domestic Airport', '27 mins'], ['St. Xavier’s High School', '3 mins'],
+             ['Singapore International School', '7 mins'], ['N.L. Dalmia Institute', '7 mins'], ['Kanakia RBK International School', '9 mins'],
+             ['Saikrupa Hospital', '3 mins'], ['SR Hospital', '5 mins'], ['Bhaktivedanta Hospital', '8 mins'],
+             ['The Oaks', '7 mins'], ['Centro Mall, Dahisar', '10 mins'], ['Maxus Mall', '15 mins']],
+    mapQuery: 'Kashigaon, Mira Road East, Mumbai',
+    mapNote: 'Travel times as per the developer’s brochure (Google Maps); they may vary with traffic.',
+    about: { name: 'Sonam Group', text: 'Building in Mira-Bhayandar since 1967 – founded by Shri Mithalal Jain and led with Shri Bharat Jain, the Group is known for quality, customer service and on-time deliveries, and has created several landmarks across Mira-Bhayandar. Mira Crest is designed by Ar. Vivek Bhole.' },
+    opportunity: 'Move into Mira-Bhayandar’s first twin tower – immediate possession, limited higher-floor inventory!!',
+    ctaChips: ['OC Received', 'Immediate Possession', 'Limited Inventory'],
+    rera: 'P51700019830',
+    reraNote: 'Mira Crest is the marketing name for Sonam Indradhanush, registered as “Indradhanush” under MahaRERA registration no. P51700019830.',
+    media: { dir: 'assets/listings/AAL-NP-005/', tile: 'tile.jpg', youtube: 'YkgZvAofXWc',
+             photos: [['photo-1.jpg', 'The Twin Towers', 'ARTIST’S IMPRESSION'], ['photo-2.jpg', 'Luxurious interiors', 'REPRESENTATIVE IMAGE'],
+                      ['photo-3.jpg', 'Terrace garden walking area', 'ARTIST’S IMPRESSION'], ['photo-4.jpg', 'Gymnasium', 'ARTIST’S IMPRESSION'],
+                      ['photo-5.jpg', 'Pool with kids’ section', 'ARTIST’S IMPRESSION'], ['photo-6.jpg', 'Life-size chess', 'ARTIST’S IMPRESSION'],
+                      ['photo-7.jpg', 'Kids’ play zone', 'ARTIST’S IMPRESSION']] }
   }
 ];
 
@@ -3896,7 +3963,8 @@ function renderProjectPage(p) {
       '<aside class="pd-media"><div class="np-reel" data-reel><div class="np-track">' + slides.join('') + '</div>' +
         '<button class="np-arrow prev" type="button" aria-label="Previous">&#8249;</button><button class="np-arrow next" type="button" aria-label="Next">&#8250;</button></div>' +
         '<div class="np-dots"></div><div class="pd-thumbs">' + thumbs.join('') + '</div>' +
-        '<div class="pd-media-note">Swipe or tap to view ' + (m.video ? 'video &amp; photos' : 'photos') + '</div></aside>' +
+        '<div class="pd-media-note">Swipe or tap to view ' + (m.video ? 'video &amp; photos' : 'photos') + '</div>' +
+        (m.youtube ? '<a class="pd-yt" href="https://youtu.be/' + m.youtube + '" target="_blank" rel="noopener">&#9654; Watch Walkthrough Video</a>' : '') + '</aside>' +
       '<div class="pd-main">' +
         '<section class="pd-card"><h2>' + npEsc(p.headline) + '</h2><p class="pd-lead">' + npEsc(p.intro) + '</p><div class="np-open">' + npEsc(p.openLine) + '</div></section>' +
         sec('Key Details', '<dl class="pd-facts">' + p.facts.map(function(f) { return '<div class="pd-fact"><dt>' + npEsc(f[0]) + '</dt><dd>' + npEsc(f[1]) + '</dd></div>'; }).join('') + '</dl>') +
@@ -3909,7 +3977,7 @@ function renderProjectPage(p) {
         (p.layout ? sec(npEsc(p.layout.title || 'Master Layout'), '<div class="pd-layout"><img src="' + m.dir + p.layout.img + '" alt="' + npEsc(p.name) + ' master layout plan" loading="lazy"></div><p class="pd-map-note">' + npEsc(p.layout.caption) + '</p>') : '') +
         (p.units ? sec('Unit Plans &amp; Carpet Areas', '<div class="pd-units">' + p.units.list.map(function(u) {
             return '<a class="pd-unit" href="' + m.dir + u[4] + '" target="_blank" rel="noopener"><span class="pd-unit-img"><img src="' + m.dir + u[4] + '" alt="' + npEsc(p.name + ' ' + u[0] + ' flat ' + u[1] + ' ' + u[2] + ' plan') + '" loading="lazy"></span>' +
-              '<span class="pd-unit-cfg">' + npEsc(u[2]) + '</span><span class="pd-unit-meta">' + npEsc(u[0]) + ' · Flat ' + npEsc(u[1]) + '</span><span class="pd-unit-area">' + npEsc(u[3]) + ' sq ft <small>RERA carpet</small></span></a>';
+              '<span class="pd-unit-cfg">' + npEsc(u[2]) + '</span><span class="pd-unit-meta">' + npEsc(u[0]) + (u[1] ? ' · Flat ' + npEsc(u[1]) : '') + '</span><span class="pd-unit-area">' + npEsc(u[3]) + ' sq ft <small>RERA carpet</small></span></a>';
           }).join('') + '</div><p class="pd-map-note">' + npEsc(p.units.note) + ' Tap a plan to enlarge.</p>') : '') +
         sec('Location &amp; Connectivity', '<ul class="pd-loc-list">' + p.locationPoints.map(function(l) { return '<li><span>' + l[0] + '</span><span>' + l[1] + '</span></li>'; }).join('') + '</ul>' +
           (p.nearby ? '<div class="pd-near">' + p.nearby.map(function(n) { return '<div><span>' + npEsc(n[0]) + '</span><b>' + npEsc(n[1]) + '</b></div>'; }).join('') + '</div>' : '') +
@@ -4365,6 +4433,7 @@ var SEARCH_INDEX = [
   { tag: 'Page', title: 'Contact Us', sub: 'Call, WhatsApp, or fill enquiry form', page: 'contact' },
   { tag: 'Resale', title: 'Spacious 2 BHK – Beverly Park (AAL-RS-002)', sub: 'Beverly Park, Mira Road (E) · 2 BHK · 1,024 sq ft · near Seven Eleven Club', page: 'project/AAL-RS-002' },
   { tag: 'Resale', title: 'Celebrity Versova Luxury Residence (AAL-RS-001)', sub: 'Versova, Mumbai · 2,400 sq ft · Fully furnished · Sea view', page: 'project/AAL-RS-001' },
+  { tag: 'New Project', title: 'Sonam Mira Crest (AAL-NP-005)', sub: 'Kashigaon, Mira Road (E) · 2 BHK · OC received · Ready to move', page: 'project/AAL-NP-005' },
   { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
