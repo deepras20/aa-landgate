@@ -1470,11 +1470,7 @@ footer { padding-bottom: 6rem; }
         <div class="contact-form">
           <form id="sell-form" class="lead-form" data-lead-type="Sell" novalidate onsubmit="return submitLead(event, 'sell')">
           <input type="text" name="website" id="sell-website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-          <div class="form-row3" style="margin-bottom:0;">
-            <div class="form-group"><label for="sell-fname">First Name *</label><input type="text" id="sell-fname" autocomplete="given-name" required></div>
-            <div class="form-group"><label for="sell-mname">Middle Name</label><input type="text" id="sell-mname" autocomplete="additional-name"></div>
-            <div class="form-group"><label for="sell-lname">Last Name *</label><input type="text" id="sell-lname" autocomplete="family-name" required></div>
-          </div>
+          <div class="form-group"><label for="sell-name">Full Name *</label><input type="text" id="sell-name" autocomplete="name" placeholder="Your full name" required></div>
           <div class="form-row" style="margin-bottom:0;">
             <div class="form-group"><label for="sell-phone">Contact Number *</label><input type="tel" id="sell-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
             <div class="form-group"><label for="sell-email">Email ID (optional)</label><input type="email" id="sell-email" autocomplete="email"></div>
@@ -2432,11 +2428,7 @@ footer { padding-bottom: 6rem; }
         <div class="contact-form">
           <form id="contact-form" class="lead-form" data-lead-type="Buy / Enquiry" novalidate onsubmit="return submitLead(event, 'contact')">
           <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-          <div class="form-row3" style="margin-bottom:0;">
-            <div class="form-group"><label for="contact-fname">First Name *</label><input type="text" id="contact-fname" autocomplete="given-name" required></div>
-            <div class="form-group"><label for="contact-mname">Middle Name</label><input type="text" id="contact-mname" autocomplete="additional-name"></div>
-            <div class="form-group"><label for="contact-lname">Last Name *</label><input type="text" id="contact-lname" autocomplete="family-name" required></div>
-          </div>
+          <div class="form-group"><label for="contact-name">Full Name *</label><input type="text" id="contact-name" autocomplete="name" placeholder="Your full name" required></div>
           <div class="form-row" style="margin-bottom:0;">
             <div class="form-group"><label for="contact-phone">Contact Number *</label><input type="tel" id="contact-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
             <div class="form-group"><label for="contact-email">Email ID (optional)</label><input type="email" id="contact-email" autocomplete="email"></div>
@@ -3395,7 +3387,7 @@ function submitLead(evt, p) {
   // Spam trap: real visitors never fill the hidden field
   if (val(p + '-website')) return false;
 
-  var required = ['fname', 'lname', 'phone'];
+  var required = ['name', 'phone'];
   var missing = false;
   required.forEach(function(f) {
     var el = document.getElementById(p + '-' + f);
@@ -3416,9 +3408,7 @@ function submitLead(evt, p) {
   var isSell = (p === 'sell');
   var lead = {
     leadType: isSell ? 'Sell' : 'Buy / Enquiry',
-    firstName: val(p + '-fname'),
-    middleName: val(p + '-mname'),
-    lastName: val(p + '-lname'),
+    fullName: val(p + '-name'),
     phone: phoneDigits,
     email: val(p + '-email'),
     location: val(p + '-location'),
@@ -3446,7 +3436,7 @@ function submitLead(evt, p) {
 function showErr(el, html) { el.innerHTML = html; el.style.display = 'block'; return false; }
 
 function waLink(lead) {
-  var name = [lead.firstName, lead.middleName, lead.lastName].filter(Boolean).join(' ');
+  var name = lead.fullName;
   var lines = [
     '*New Enquiry — A&A Landgate Website*',
     '─────────────────────',
@@ -3774,6 +3764,67 @@ var RESALE_LISTINGS = [
                       ['photo-4.jpg', 'City & green views'], ['photo-5.jpg', 'Living room'], ['photo-6.jpg', 'Dining area'],
                       ['photo-7.jpg', 'Modular kitchen'], ['photo-8.jpg', 'Master bedroom'], ['photo-9.jpg', 'Designer entrance'],
                       ['photo-10.jpg', 'Bathroom'], ['photo-11.jpg', 'Powder room']] }
+  },
+  {
+    code: 'AAL-RS-002',
+    cat: 'resale',
+    developer: 'Owner (resale)',
+    name: 'Spacious 2 BHK – Beverly Park',
+    area: 'Mira Road (E)',
+    location: 'Beverly Park, Mira Road (E)',
+    config: '2 BHK · 1,024 sq ft',
+    badge: 'RESALE',
+    tag: 'Resale',
+    status: 'Beverly Park · Near Seven Eleven Club',
+    headline: 'SPACIOUS 2 BHK RESIDENCE IN BEVERLY PARK, MIRA ROAD EAST ✨',
+    intro: 'Live at one of Mira Road’s most sought-after addresses – Beverly Park, close to the iconic Seven Eleven Club. This beautifully maintained 2 BHK offers 1,024 sq. ft. of thoughtfully planned space, elegant interiors and leafy green views.',
+    openLine: 'A well-kept family home in posh Beverly Park – close to everything you need!!',
+    facts: [['Property Code', 'AAL-RS-002'], ['Property Type', 'Resale · Residential'],
+            ['Configuration', '2 BHK'], ['Area', '1,024 sq ft'],
+            ['Location', 'Beverly Park, Mira Road (E)'], ['Landmark', 'Near Seven Eleven Club'],
+            ['Bathrooms', '2'], ['Interiors', 'False ceilings · modular kitchen · built-in wardrobes'],
+            ['Security', 'Top-notch security with CCTV cameras'], ['Water Supply', '24-hour water supply'],
+            ['Asking Price', 'On Inquiry'], ['Site Visits', 'By appointment']],
+    highlights: [
+      ['📍', 'Prime Address:', 'Beverly Park, Mira Road East – near Seven Eleven Club'],
+      ['🏡', 'Spacious 2 BHK', '– 1,024 sq. ft. of well-planned living space'],
+      ['✨', 'Elegant Interiors', '– false ceilings with mood lighting, modular kitchen and built-in wardrobes'],
+      ['🌳', 'Green Views', 'from the bedroom and kitchen windows'],
+      ['🛡️', 'Top-Notch Security', 'with CCTV cameras installed'],
+      ['💧', '24-Hour Water Supply', ''],
+      ['💎', 'Asking Price:', 'On Inquiry']
+    ],
+    residencesTitle: 'The Home',
+    residences: 'Step into a bright living and dining area finished with designer false ceilings, warm ambient lighting and glossy tiled floors. A long, well-planned modular kitchen with generous storage is filled with natural light, while both bedrooms feature built-in wardrobes, soft mood lighting and large windows framing leafy green views. Two bathrooms with modern fittings complete a home where a family can settle in comfortably – in a neighbourhood known for its calm streets, quality housing and everyday convenience.',
+    band: { title: 'Life at Beverly Park', big: '1,024', bigLabel: 'sq ft · 2 BHK',
+      points: [['🛡️', '<strong>Top-notch security</strong> with CCTV cameras'],
+               ['💧', '<strong>24-hour water supply</strong>'],
+               ['🌳', '<strong>Green, peaceful views</strong> from the windows'],
+               ['🏙️', '<strong>Posh neighbourhood</strong> close to Seven Eleven Club']],
+      chips: ['2 BHK', '1,024 sq ft', 'Beverly Park', 'CCTV Security', '24-hr Water'] },
+    amenitiesTitle: 'Inside the Home & Society',
+    amenities: ['Spacious living & dining area', 'Designer false ceilings with mood lighting', 'Modular kitchen with ample storage',
+                'Two bedrooms with built-in wardrobes', 'Two bathrooms with modern fittings', 'Green views from the windows',
+                'CCTV security cameras', '24-hour water supply', 'Landscaped garden', 'Kids’ play area', 'Jogging track', 'Power backup'],
+    locationPoints: [['📍', '<strong>Beverly Park, Mira Road (East)</strong> – one of Mira Road’s most sought-after neighbourhoods, close to Seven Eleven Club'],
+                     ['🚇', '<strong>Metro Line 9</strong> – the Dahisar East–Kashigaon section is open (since April 2026); the extension into Mira-Bhayandar via Sai Baba Nagar and Medtiya Nagar is expected around December 2026'],
+                     ['🚆', '<strong>Mira Road railway station</strong> about 1.7 km away'],
+                     ['🛣️', '<strong>Western Express Highway</strong> within easy reach for Borivali, Andheri and Thane']],
+    nearby: [['Galaxy Hospital', '2 mins'], ['Seven Eleven Club', '3 mins'], ['Market Point', 'Nearby'],
+             ['Santhome Public School', '5 mins'], ['Shivar Garden', '5 mins'], ['Medtiya Nagar Metro (upcoming)', '5 mins'],
+             ['Mira Road Railway Station', '7 mins'], ['Kashigaon Metro (Line 9)', '10 mins'], ['Western Express Highway', '10 mins']],
+    mapQuery: 'Beverly Park, Mira Road East',
+    mapNote: 'Travel times are approximate and depend on traffic. The exact address is shared with genuine buyers on enquiry.',
+    opportunity: 'Own a spacious, well-kept home in the heart of Beverly Park.',
+    presentedBy: 'Presented by A&A Landgate – Your Trusted Business Partner and Consultant.',
+    ctaChips: ['2 BHK', '1,024 sq ft', 'Beverly Park'],
+    pricePill: 'Asking Price: On Inquiry',
+    reraNote: 'Resale property. Photos and the walkthrough video are of the actual home; furniture and inclusions are as per the final agreement with the owner. Area as shared by the owner. All details are subject to verification, and buyers are advised to verify all documents independently.',
+    media: { dir: 'assets/listings/AAL-RS-002/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg', audio: false,
+             photos: [['photo-1.jpg', 'Living room'], ['photo-2.jpg', 'Living & dining'], ['photo-3.jpg', 'Living room with TV unit'],
+                      ['photo-4.jpg', 'Modular kitchen'], ['photo-5.jpg', 'Kitchen storage'], ['photo-6.jpg', 'Bedroom 1'],
+                      ['photo-7.jpg', 'Built-in wardrobes'], ['photo-8.jpg', 'Bedroom 2 with mood lighting'], ['photo-9.jpg', 'Bedroom 2'],
+                      ['photo-10.jpg', 'Green views'], ['photo-11.jpg', 'Bathroom'], ['photo-12.jpg', 'Bathroom 2']] }
   }
 ];
 
@@ -4032,7 +4083,7 @@ function submitListingEnquiry(evt) {
   if (LEAD_ENDPOINT && LEAD_ENDPOINT.indexOf('http') === 0) {
     try {
       fetch(LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ leadType: 'Listing Enquiry', propertyCode: code, property: prop, firstName: name,
+        body: JSON.stringify({ leadType: 'Listing Enquiry', propertyCode: code, property: prop, fullName: name,
           phone: phone, email: email, page: 'Listings', submittedAt: new Date().toISOString() }) });
     } catch (e) {}
   }
@@ -4312,6 +4363,7 @@ var SEARCH_INDEX = [
   { tag: 'Page', title: 'Blog & Insights', sub: 'Mumbai market trends, stamp duty, NRI guide', page: 'blog' },
   { tag: 'Page', title: 'FAQ', sub: 'Brokerage, process, NRI, documents, timelines', page: 'faq' },
   { tag: 'Page', title: 'Contact Us', sub: 'Call, WhatsApp, or fill enquiry form', page: 'contact' },
+  { tag: 'Resale', title: 'Spacious 2 BHK – Beverly Park (AAL-RS-002)', sub: 'Beverly Park, Mira Road (E) · 2 BHK · 1,024 sq ft · near Seven Eleven Club', page: 'project/AAL-RS-002' },
   { tag: 'Resale', title: 'Celebrity Versova Luxury Residence (AAL-RS-001)', sub: 'Versova, Mumbai · 2,400 sq ft · Fully furnished · Sea view', page: 'project/AAL-RS-001' },
   { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
