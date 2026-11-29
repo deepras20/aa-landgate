@@ -1332,7 +1332,7 @@ footer { padding-bottom: 6rem; }
       <!-- Listing categories -->
       <div class="cat-tabs" role="tablist">
         <button class="cat-tab active" id="cat-tab-new" role="tab" aria-selected="true" aria-controls="cat-new" onclick="showListingCat('new')">New Projects<span class="cat-tab-count" id="np-count">1</span></button>
-        <button class="cat-tab" id="cat-tab-resale" role="tab" aria-selected="false" aria-controls="cat-resale" onclick="showListingCat('resale')">Resale<span class="cat-tab-count">6</span></button>
+        <button class="cat-tab" id="cat-tab-resale" role="tab" aria-selected="false" aria-controls="cat-resale" onclick="showListingCat('resale')">Resale<span class="cat-tab-count" id="rs-count">1</span></button>
       </div>
 
       <!-- ================= NEW PROJECTS =================
@@ -1344,273 +1344,11 @@ footer { padding-bottom: 6rem; }
       </div><!-- /cat-new -->
 
       <!-- ================= RESALE ================= -->
+      <!-- ================= RESALE =================
+           Tiles are generated from RESALE_LISTINGS (see script: "RESALE LISTINGS DATA"). -->
       <div class="cat-panel" id="cat-resale" role="tabpanel" aria-labelledby="cat-tab-resale" hidden>
-
-      <!-- Filters -->
-      <div class="listings-controls">
-        <span style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-right:0.5rem;">Filter By:</span>
-        <button class="filter-btn active" onclick="filterListings('all',this)">All</button>
-        <button class="filter-btn" onclick="filterListings('1bhk',this)">1 BHK</button>
-        <button class="filter-btn" onclick="filterListings('2bhk',this)">2 BHK</button>
-        <button class="filter-btn" onclick="filterListings('3bhk',this)">3 BHK</button>
-        <button class="filter-btn" onclick="filterListings('4bhk',this)">4 BHK</button>
-        <button class="filter-btn" onclick="filterListings('commercial',this)">Commercial</button>
-        <button class="filter-btn" onclick="filterListings('plot',this)">Plot / Land</button>
-      </div>
-
-      <!-- Listings Grid -->
-      <div class="listings-grid" id="listings-grid">
-
-        <!-- Listing Card 1 -->
-        <div class="listing-card" data-type="2bhk">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1F3A"/><stop offset="100%" stop-color="#142D52"/></linearGradient></defs>
-                <rect width="320" height="220" fill="url(#lg1)"/>
-                <rect x="60" y="90" width="200" height="90" rx="2" fill="#1E3F70"/>
-                <rect x="80" y="70" width="160" height="30" rx="2" fill="#243C6A"/>
-                <rect x="130" y="40" width="60" height="40" rx="2" fill="#1A3560"/>
-                <rect x="100" y="130" width="40" height="50" fill="#C9A84C" opacity="0.8"/>
-                <rect x="180" y="130" width="40" height="50" fill="#C9A84C" opacity="0.8"/>
-                <rect x="135" y="150" width="50" height="30" fill="#0B1F3A" opacity="0.6"/>
-                <text x="160" y="20" text-anchor="middle" fill="rgba(201,168,76,0.4)" font-size="10" font-family="serif" letter-spacing="2">PROPERTY PHOTO</text>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">2 BHK</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Spacious 2 BHK Apartment</div>
-            <div class="listing-loc">&#9679; Thane West, Mumbai MMR</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">2</span><span class="listing-spec-label">Bedrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">2</span><span class="listing-spec-label">Bathrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">950 sqft</span><span class="listing-spec-label">Carpet Area</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">RERA Verified</span>
-              <span class="listing-feature">Ready to Move</span>
-              <span class="listing-feature">Car Parking</span>
-              <span class="listing-feature">Gym &amp; Pool</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-001</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-001','Spacious 2 BHK Apartment, Thane West')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Listing Card 2 -->
-        <div class="listing-card" data-type="1bhk">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#081525"/><stop offset="100%" stop-color="#0F2235"/></linearGradient></defs>
-                <rect width="320" height="220" fill="url(#lg2)"/>
-                <rect x="30" y="200" width="260" height="20" fill="#152840"/>
-                <rect x="50" y="100" width="220" height="100" rx="2" fill="#1A2F4A"/>
-                <rect x="70" y="80" width="80" height="30" rx="1" fill="#213660"/>
-                <rect x="175" y="80" width="75" height="30" rx="1" fill="#213660"/>
-                <rect x="85" y="140" width="30" height="60" fill="#C9A84C" opacity="0.6"/>
-                <rect x="135" y="130" width="50" height="70" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="0.5"/>
-                <rect x="205" y="140" width="30" height="60" fill="#C9A84C" opacity="0.6"/>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">1 BHK</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Cosy 1 BHK Starter Home</div>
-            <div class="listing-loc">&#9679; Mira Road, Mira-Bhayandar</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">1</span><span class="listing-spec-label">Bedroom</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">1</span><span class="listing-spec-label">Bathroom</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">540 sqft</span><span class="listing-spec-label">Carpet Area</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">RERA Verified</span>
-              <span class="listing-feature">New Project</span>
-              <span class="listing-feature">Virar–Dahanu Line</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-002</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-002','Cosy 1 BHK Starter Home, Mira Road')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Listing Card 3 -->
-        <div class="listing-card" data-type="3bhk">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <defs><linearGradient id="lg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0A1828"/><stop offset="100%" stop-color="#1a2d44"/></linearGradient></defs>
-                <rect width="320" height="220" fill="url(#lg3)"/>
-                <rect x="40" y="120" width="240" height="80" rx="3" fill="#152840"/>
-                <rect x="55" y="90" width="210" height="40" rx="2" fill="#1E3350"/>
-                <rect x="110" y="60" width="100" height="40" rx="2" fill="#1A2F45"/>
-                <rect x="145" y="30" width="30" height="35" rx="1" fill="#152840"/>
-                <rect x="65" y="150" width="35" height="50" fill="#C9A84C" opacity="0.7"/>
-                <rect x="142" y="150" width="35" height="50" fill="#C9A84C" opacity="0.7"/>
-                <rect x="220" y="150" width="35" height="50" fill="#C9A84C" opacity="0.7"/>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">3 BHK</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Premium 3 BHK Family Residence</div>
-            <div class="listing-loc">&#9679; Kharghar, Navi Mumbai</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">3</span><span class="listing-spec-label">Bedrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">2</span><span class="listing-spec-label">Bathrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">1,350 sqft</span><span class="listing-spec-label">Carpet Area</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">RERA Verified</span>
-              <span class="listing-feature">Semi-Furnished</span>
-              <span class="listing-feature">Modular Kitchen</span>
-              <span class="listing-feature">Clubhouse</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-003</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-003','Premium 3 BHK Family Residence, Kharghar')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Listing Card 4 -->
-        <div class="listing-card" data-type="commercial">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <rect width="320" height="220" fill="#081520"/>
-                <rect x="20" y="40" width="280" height="160" rx="2" fill="#0D2035"/>
-                <rect x="30" y="50" width="260" height="10" fill="#C9A84C" opacity="0.3"/>
-                <rect x="30" y="70" width="40" height="130" fill="#152840"/>
-                <rect x="80" y="70" width="40" height="130" fill="#152840"/>
-                <rect x="130" y="70" width="40" height="130" fill="#152840"/>
-                <rect x="180" y="70" width="40" height="130" fill="#152840"/>
-                <rect x="230" y="70" width="60" height="130" fill="#152840"/>
-                <rect x="35" y="80" width="30" height="20" fill="rgba(201,168,76,0.3)"/>
-                <rect x="85" y="80" width="30" height="20" fill="rgba(201,168,76,0.3)"/>
-                <rect x="135" y="80" width="30" height="20" fill="rgba(201,168,76,0.3)"/>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">Commercial</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Prime Commercial Office Space</div>
-            <div class="listing-loc">&#9679; Andheri East, Mumbai</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">Office</span><span class="listing-spec-label">Type</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">G+10</span><span class="listing-spec-label">Floor Options</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">500+ sqft</span><span class="listing-spec-label">From</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">RERA Verified</span>
-              <span class="listing-feature">Metro Proximity</span>
-              <span class="listing-feature">24×7 Security</span>
-              <span class="listing-feature">Power Backup</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-004</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-004','Prime Commercial Office Space, Andheri East')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Listing Card 5 -->
-        <div class="listing-card" data-type="plot">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <rect width="320" height="220" fill="#081520"/>
-                <rect x="0" y="140" width="320" height="80" fill="#0d2030"/>
-                <path d="M0,140 Q80,100 160,120 Q240,140 320,100 L320,140 Z" fill="#0a2535"/>
-                <rect x="30" y="90" width="8" height="50" fill="#1a4020"/>
-                <ellipse cx="34" cy="85" rx="18" ry="22" fill="#1f5025"/>
-                <rect x="80" y="100" width="6" height="40" fill="#1a4020"/>
-                <ellipse cx="83" cy="96" rx="14" ry="18" fill="#1f5025"/>
-                <rect x="0" y="155" width="320" height="2" fill="#C9A84C" opacity="0.2"/>
-                <text x="160" y="75" text-anchor="middle" fill="rgba(201,168,76,0.3)" font-size="11" font-family="serif" letter-spacing="2">PLOT / LAND</text>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">Plot / Land</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Residential Plot — Alibaug Coastal Zone</div>
-            <div class="listing-loc">&#9679; Alibaug, Raigad District</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">NA Plot</span><span class="listing-spec-label">Type</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">2,000 sqft</span><span class="listing-spec-label">Plot Area</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">NA Clear</span><span class="listing-spec-label">Title</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">NA Conversion Done</span>
-              <span class="listing-feature">Road Access</span>
-              <span class="listing-feature">Near Beach</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-005</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-005','Residential Plot, Alibaug Coastal Zone')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Listing Card 6 -->
-        <div class="listing-card" data-type="4bhk">
-          <div class="listing-media">
-            <div class="listing-media-placeholder">
-              <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" width="320" height="220">
-                <defs><linearGradient id="lg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050d18"/><stop offset="100%" stop-color="#0d2035"/></linearGradient></defs>
-                <rect width="320" height="220" fill="url(#lg6)"/>
-                <rect x="20" y="130" width="280" height="70" rx="2" fill="#152840"/>
-                <rect x="30" y="100" width="260" height="40" rx="1" fill="#1a3250"/>
-                <rect x="60" y="70" width="200" height="40" rx="1" fill="#1E3A5A"/>
-                <rect x="100" y="40" width="120" height="38" rx="1" fill="#152840"/>
-                <rect x="140" y="20" width="40" height="28" rx="1" fill="#0F2235"/>
-                <rect x="45" y="155" width="30" height="45" fill="#C9A84C" opacity="0.6"/>
-                <rect x="105" y="155" width="30" height="45" fill="#C9A84C" opacity="0.6"/>
-                <rect x="185" y="155" width="30" height="45" fill="#C9A84C" opacity="0.6"/>
-                <rect x="245" y="155" width="30" height="45" fill="#C9A84C" opacity="0.6"/>
-                <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="9" font-family="sans-serif">Replace with actual property image</text>
-              </svg>
-            </div>
-            <span class="listing-type-badge">4 BHK</span>
-            <span class="listing-status-badge available">Available</span>
-          </div>
-          <div class="listing-body">
-            <div class="listing-name">Luxury 4 BHK Penthouse</div>
-            <div class="listing-loc">&#9679; Powai, Mumbai</div>
-            <div class="listing-specs">
-              <div class="listing-spec-item"><span class="listing-spec-val">4</span><span class="listing-spec-label">Bedrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">4</span><span class="listing-spec-label">Bathrooms</span></div>
-              <div class="listing-spec-item"><span class="listing-spec-val">2,800 sqft</span><span class="listing-spec-label">Carpet Area</span></div>
-            </div>
-            <div class="listing-features">
-              <span class="listing-feature">RERA Verified</span>
-              <span class="listing-feature">Lake View</span>
-              <span class="listing-feature">Private Terrace</span>
-              <span class="listing-feature">2 Car Parks</span>
-            </div>
-            <div class="listing-footer">
-              <span class="listing-ref">Code: <strong>AAL-RS-006</strong></span>
-              <button class="listing-enquire-btn" onclick="openEnquiry('AAL-RS-006','Luxury 4 BHK Penthouse, Powai')">Enquire Now &#8594;</button>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /listings-grid -->
-
+        <p class="np-intro">Tap a property to view complete details, photos &amp; video.</p>
+        <div class="np-tiles" id="rs-tiles"></div>
       </div><!-- /cat-resale -->
 
       <!-- Add Listing CTA for admin -->
@@ -3976,17 +3714,83 @@ var NEW_PROJECTS = [
   }
 ];
 
+// ==================== RESALE LISTINGS DATA ====================
+// Same structure as NEW_PROJECTS (cat: 'resale'); tile in the Resale tab + detail page at #project/<code>.
+var RESALE_LISTINGS = [
+  {
+    code: 'AAL-RS-001',
+    cat: 'resale',
+    developer: 'Owner (resale)',
+    name: 'Celebrity Versova Luxury Residence',
+    area: 'Versova',
+    location: 'Versova, Mumbai',
+    config: '2,400 sq ft · Fully Furnished · Sea View',
+    badge: 'RESALE',
+    tag: 'Resale',
+    status: 'Sea-View Luxury Residence',
+    headline: 'CELEBRITY VERSOVA LUXURY RESIDENCE ✨',
+    intro: 'Where luxury meets the endless beauty of the Arabian Sea. Experience an exceptional lifestyle in this exclusive, fully furnished residence featuring 2,400 sq. ft. of expansive carpet area, breathtaking sea views and elegant interiors.',
+    openLine: 'An exclusive, fully furnished sea-view residence in Versova!!',
+    facts: [['Property Code', 'AAL-RS-001'], ['Property Type', 'Resale · Residential'],
+            ['Location', 'Versova, Mumbai'], ['Carpet Area', '2,400 sq ft'],
+            ['View', 'Stunning sea view (Arabian Sea)'], ['Furnishing', 'Fully furnished'],
+            ['Flooring', 'Marble-finish flooring'], ['Outdoor Space', 'Sea-facing balcony'],
+            ['Asking Price', 'On Inquiry'], ['Site Visits', 'By appointment']],
+    highlights: [
+      ['📍', 'Location:', 'Versova, Mumbai'],
+      ['🏡', 'Carpet Area:', '2,400 sq. ft.'],
+      ['🌊', 'Highlight:', 'Stunning Sea View'],
+      ['🛋️', 'Fully Furnished', ''],
+      ['💎', 'Asking Price:', 'On Inquiry']
+    ],
+    residences: 'Step into a sun-filled living room where floor-to-ceiling glass frames the Arabian Sea and the Versova skyline. A hand-painted floral ceiling, polished marble-finish floors and a wide sea-facing balcony set the tone for elegant living – from slow mornings with a view to sunset evenings with family and friends. A striking designer entrance, an elegant dining area, a well-appointed modular kitchen, serene bedrooms and designer bathrooms complete a home crafted for those who appreciate the finer things.',
+    residencesTitle: 'The Residence',
+    band: { title: 'Life by the Sea', big: '2,400', bigLabel: 'sq ft carpet area',
+      points: [['🌊', '<strong>Sweeping sea views</strong> from the living room and balcony'],
+               ['🛋️', '<strong>Fully furnished</strong> with elegant, curated interiors'],
+               ['✨', '<strong>Marble-finish floors</strong> and a hand-painted floral ceiling'],
+               ['🌅', '<strong>Sunset evenings</strong> on a wide sea-facing balcony']],
+      chips: ['Sea View', '2,400 sq ft', 'Fully Furnished', 'Versova', 'Luxury Residence'] },
+    amenitiesTitle: 'Inside the Home',
+    amenities: ['Sea-facing living room', 'Floor-to-ceiling sliding glass doors', 'Wide sea-view balcony', 'Hand-painted floral ceiling',
+                'Marble-finish flooring throughout', 'Elegant dining area with display units', 'Modular kitchen with fluted-glass cabinets',
+                'Utility balcony with laundry space', 'Serene bedrooms with feature walls', 'Designer bathrooms with wall-hung fittings',
+                'Split air-conditioning', 'Designer entrance door & lift lobby'],
+    locationPoints: [['📍', '<strong>Versova, Andheri (West), Mumbai</strong> – exact address shared with genuine buyers on enquiry'],
+                     ['🌊', '<strong>Sea-facing neighbourhood</strong> along the Arabian Sea coastline'],
+                     ['🚇', '<strong>Versova Metro station</strong> (Line 1) connects to Andheri and Ghatkopar'],
+                     ['🍽️', 'Close to Versova’s <strong>cafés, restaurants and lifestyle hubs</strong> of Andheri West']],
+    mapQuery: 'Versova, Andheri West, Mumbai',
+    mapNote: 'Map shows the Versova area. The exact address is shared with genuine buyers on enquiry.',
+    opportunity: 'Own an address that reflects your aspirations.',
+    presentedBy: 'Presented by A&A Landgate – Your Trusted Business Partner and Consultant.',
+    ctaChips: ['Sea View', '2,400 sq ft', 'Fully Furnished'],
+    pricePill: 'Asking Price: On Inquiry',
+    reraNote: 'Resale property. Photos and the walkthrough video are of the actual residence; furniture, fittings and inclusions are as per the final agreement with the owner. All details are subject to verification, and buyers are advised to verify all documents independently.',
+    media: { dir: 'assets/listings/AAL-RS-001/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg', audio: false,
+             photos: [['photo-1.jpg', 'Sea-view living room'], ['photo-2.jpg', 'Sea-facing balcony'], ['photo-3.jpg', 'Sunset over the sea'],
+                      ['photo-4.jpg', 'City & green views'], ['photo-5.jpg', 'Living room'], ['photo-6.jpg', 'Dining area'],
+                      ['photo-7.jpg', 'Modular kitchen'], ['photo-8.jpg', 'Master bedroom'], ['photo-9.jpg', 'Designer entrance'],
+                      ['photo-10.jpg', 'Bathroom'], ['photo-11.jpg', 'Powder room']] }
+  }
+];
+
 function findProject(code) {
-  for (var i = 0; i < NEW_PROJECTS.length; i++) if (NEW_PROJECTS[i].code === code) return NEW_PROJECTS[i];
+  var all = NEW_PROJECTS.concat(RESALE_LISTINGS);
+  for (var i = 0; i < all.length; i++) if (all[i].code === code) return all[i];
   return null;
 }
 function npEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 // LISTINGS: New Projects tiles ("icons")
 function renderProjectTiles() {
-  var box = document.getElementById('np-tiles');
+  renderTileGrid(NEW_PROJECTS, 'np-tiles', 'np-count');
+  renderTileGrid(RESALE_LISTINGS, 'rs-tiles', 'rs-count');
+}
+function renderTileGrid(list, boxId, countId) {
+  var box = document.getElementById(boxId);
   if (!box) return;
-  box.innerHTML = NEW_PROJECTS.map(function(p) {
+  box.innerHTML = list.map(function(p) {
     var m = p.media, n = (m.video ? 1 : 0), ph = m.photos.length;
     return '<a class="np-tile" href="#project/' + p.code + '" onclick="openProject(\'' + p.code + '\');return false;" aria-label="' + npEsc(p.name + ', ' + p.location + ' – view project') + '">' +
       '<span class="np-tile-img"><img src="' + m.dir + m.tile + '" alt="' + npEsc(p.name + ' ' + p.area) + '" loading="lazy">' +
@@ -3996,10 +3800,10 @@ function renderProjectTiles() {
       '<span class="np-tile-loc">📍 ' + npEsc(p.location) + '</span>' +
       '<span class="np-tile-cfg">' + npEsc(p.config) + '</span>' +
       '<span class="np-tile-mediacount">' + (n ? '▶ ' + n + ' Video · ' : '') + ph + ' Photos</span>' +
-      '<span class="np-tile-go">View Project →</span></span></a>';
+      '<span class="np-tile-go">' + (p.cat === 'resale' ? 'View Property' : 'View Project') + ' →</span></span></a>';
   }).join('');
-  var c = document.getElementById('np-count');
-  if (c) c.textContent = NEW_PROJECTS.length;
+  var c = document.getElementById(countId);
+  if (c) c.textContent = list.length;
 }
 
 // NEW PROJECT: full detail page — identical layout for every project.
@@ -4010,7 +3814,7 @@ function renderProjectPage(p) {
   var slides = [], thumbs = [];
   if (m.video) {
     slides.push('<div class="np-slide"><span class="np-kind">VIDEO</span><video src="' + m.dir + m.video + '" poster="' + m.dir + m.poster + '" muted loop playsinline preload="metadata"></video>' +
-                '<button class="np-sound" type="button">&#128263; Tap for sound</button></div>');
+                (m.audio === false ? '' : '<button class="np-sound" type="button">&#128263; Tap for sound</button>') + '</div>');
     thumbs.push('<button class="pd-thumb" type="button" aria-label="Show video"><img src="' + m.dir + m.poster + '" alt=""><span class="pd-play">▶</span></button>');
   }
   m.photos.forEach(function(ph, i) {
@@ -4023,14 +3827,15 @@ function renderProjectPage(p) {
   var chips = function(list) { return list.map(function(c) { return '<span>' + npEsc(c) + '</span>'; }).join(''); };
   var sec = function(title, body, cls) { return '<section class="pd-card' + (cls ? ' ' + cls : '') + '"><h3>' + title + '</h3>' + body + '</section>'; };
   var b = p.band;
+  var cat = p.cat || 'new';
 
   var html =
     '<div class="page-header" style="padding-top:8rem;">' +
-      '<div class="pd-crumb"><a onclick="showPage(\'listings\')">Listings</a> &nbsp;›&nbsp; <a onclick="backToNewProjects()">New Projects</a> &nbsp;›&nbsp; ' + p.code + '</div>' +
+      '<div class="pd-crumb"><a onclick="showPage(\'listings\')">Listings</a> &nbsp;›&nbsp; <a onclick="backToCat(\'' + cat + '\')">' + (cat === 'resale' ? 'Resale' : 'New Projects') + '</a> &nbsp;›&nbsp; ' + p.code + '</div>' +
       '<span class="section-tag-light">' + npEsc(p.tag || 'New Launch') + ' · ' + npEsc(p.status) + '</span>' +
       '<h1>' + npEsc(p.name) + '</h1>' +
       '<p>' + npEsc(p.config) + ' · ' + npEsc(p.location) + '</p>' +
-      '<div class="pd-hero-meta"><span class="np-code"><small>PROPERTY CODE</small>' + p.code + '</span><span class="pd-pill">MahaRERA ' + p.rera + '</span></div>' +
+      '<div class="pd-hero-meta"><span class="np-code"><small>PROPERTY CODE</small>' + p.code + '</span><span class="pd-pill">' + (p.rera ? 'MahaRERA ' + p.rera : npEsc(p.pricePill || '')) + '</span></div>' +
       '<div class="pd-hero-cta"><button class="np-enquire" type="button" onclick="' + enquire + '">&#128242; Enquire Now</button>' +
       '<button class="pd-btn-ghost" type="button" onclick="shareProject(\'' + p.code + '\')">Share Project</button></div>' +
     '</div>' +
@@ -4042,12 +3847,12 @@ function renderProjectPage(p) {
       '<div class="pd-main">' +
         '<section class="pd-card"><h2>' + npEsc(p.headline) + '</h2><p class="pd-lead">' + npEsc(p.intro) + '</p><div class="np-open">' + npEsc(p.openLine) + '</div></section>' +
         sec('Key Details', '<dl class="pd-facts">' + p.facts.map(function(f) { return '<div class="pd-fact"><dt>' + npEsc(f[0]) + '</dt><dd>' + npEsc(f[1]) + '</dd></div>'; }).join('') + '</dl>') +
-        sec('✨ Project Highlights', '<ul class="np-hl">' + p.highlights.map(function(h) { return '<li><span class="ic">' + h[0] + '</span><span><strong>' + npEsc(h[1]) + '</strong> ' + npEsc(h[2]) + '</span></li>'; }).join('') + '</ul>') +
-        (p.residences ? sec('The Residences', '<p class="pd-lead">' + npEsc(p.residences) + '</p>') : '') +
+        sec(cat === 'resale' ? '✨ Property Highlights' : '✨ Project Highlights', '<ul class="np-hl">' + p.highlights.map(function(h) { return '<li><span class="ic">' + h[0] + '</span><span><strong>' + npEsc(h[1]) + '</strong> ' + npEsc(h[2]) + '</span></li>'; }).join('') + '</ul>') +
+        (p.residences ? sec(npEsc(p.residencesTitle || 'The Residences'), '<p class="pd-lead">' + npEsc(p.residences) + '</p>') : '') +
         (b ? sec(npEsc(b.title), '<div class="pd-offer-row"><div class="pd-offer-big"><b>' + npEsc(b.big) + '</b><span>' + npEsc(b.bigLabel) + '</span></div>' +
               '<div class="pd-offer-steps">' + b.points.map(function(o) { return '<div><span>' + o[0] + '</span><span>' + o[1] + '</span></div>'; }).join('') + '</div></div>' +
               '<div class="np-chips">' + chips(b.chips) + '</div>', 'pd-offer') : '') +
-        (p.amenities ? sec('Amenities', '<ul class="pd-amen">' + p.amenities.map(function(a) { return '<li>' + npEsc(a) + '</li>'; }).join('') + '</ul>') : '') +
+        (p.amenities ? sec(npEsc(p.amenitiesTitle || 'Amenities'), '<ul class="pd-amen">' + p.amenities.map(function(a) { return '<li>' + npEsc(a) + '</li>'; }).join('') + '</ul>') : '') +
         (p.layout ? sec(npEsc(p.layout.title || 'Master Layout'), '<div class="pd-layout"><img src="' + m.dir + p.layout.img + '" alt="' + npEsc(p.name) + ' master layout plan" loading="lazy"></div><p class="pd-map-note">' + npEsc(p.layout.caption) + '</p>') : '') +
         (p.units ? sec('Unit Plans &amp; Carpet Areas', '<div class="pd-units">' + p.units.list.map(function(u) {
             return '<a class="pd-unit" href="' + m.dir + u[4] + '" target="_blank" rel="noopener"><span class="pd-unit-img"><img src="' + m.dir + u[4] + '" alt="' + npEsc(p.name + ' ' + u[0] + ' flat ' + u[1] + ' ' + u[2] + ' plan') + '" loading="lazy"></span>' +
@@ -4060,15 +3865,17 @@ function renderProjectPage(p) {
         (p.about ? sec('About the Developer', '<p class="pd-lead"><strong style="color:var(--navy);">' + npEsc(p.about.name) + '</strong> – ' + npEsc(p.about.text) + '</p>') : '') +
         '<section class="pd-cta"><p>' + npEsc(p.opportunity) + '</p>' +
           '<div class="np-chips" style="justify-content:center;">' + chips(p.ctaChips) + '</div>' +
-          '<p style="font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:var(--muted);margin-bottom:1.1rem;">📲 Connect with us to know more &amp; secure your preferred unit.</p>' +
+          '<p style="font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:var(--muted);margin-bottom:1.1rem;">📲 Connect with us to know more &amp; ' + (cat === 'resale' ? 'schedule a private viewing.' : 'secure your preferred unit.') + '</p>' +
+          (p.presentedBy ? '<p style="font-size:1.05rem;margin:-0.4rem 0 1.1rem;">' + npEsc(p.presentedBy) + '</p>' : '') +
           '<div class="pd-cta-btns"><button class="np-enquire" type="button" onclick="' + enquire + '">&#128242; Enquire Now</button>' +
           '<button class="pd-btn-line" type="button" onclick="shareProject(\'' + p.code + '\')">Share Project</button></div></section>' +
-        '<div class="np-rera"><strong>MAHA RERA NO: ' + p.rera + '</strong><br>' + npEsc(p.reraNote) +
+        (p.rera ? '<div class="np-rera"><strong>MAHA RERA NO: ' + p.rera + '</strong><br>' + npEsc(p.reraNote) +
           ' Details at <a href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener">maharera.maharashtra.gov.in</a>. ' +
-          'Images are rendered / reference images for illustration. Project particulars are subject to the developer’s terms; buyers are advised to verify all details independently. All trademarks and logos belong to their respective owners.</div>' +
+          'Images are rendered / reference images for illustration. Project particulars are subject to the developer’s terms; buyers are advised to verify all details independently. All trademarks and logos belong to their respective owners.</div>'
+          : '<div class="np-rera"><strong>PLEASE NOTE</strong><br>' + npEsc(p.reraNote) + '</div>') +
       '</div>' +
     '</div>' +
-    '<div class="pd-back"><button class="pd-btn-line" type="button" onclick="backToNewProjects()">← All New Projects</button></div></div>';
+    '<div class="pd-back"><button class="pd-btn-line" type="button" onclick="backToCat(\'' + cat + '\')">← ' + (cat === 'resale' ? 'All Resale Properties' : 'All New Projects') + '</button></div></div>';
 
   document.getElementById('project-root').innerHTML = html;
   initReel(document.querySelector('#project-root [data-reel]'));
@@ -4081,10 +3888,11 @@ function openProject(code) {
   showPage('project');
   document.title = p.name + ' ' + (p.tag || 'New Launch') + ', ' + p.area + ' (' + p.code + ') | A&A Landgate';
   var md = document.querySelector('meta[name="description"]');
-  if (md) md.setAttribute('content', p.name + ' by ' + p.developer + ' – ' + p.config + ' at ' + p.location + '. ' + (p.tag || 'New Launch') + '. MahaRERA ' + p.rera + '. Enquire with A&A Landgate.');
+  if (md) md.setAttribute('content', p.name + (p.cat === 'resale' ? '' : ' by ' + p.developer) + ' – ' + p.config + ' at ' + p.location + '. ' + (p.tag || 'New Launch') + '.' + (p.rera ? ' MahaRERA ' + p.rera + '.' : '') + ' Enquire with A&A Landgate.');
   if (history.replaceState) history.replaceState(null, '', '#project/' + p.code);
 }
-function backToNewProjects() { showPage('listings'); showListingCat('new'); }
+function backToNewProjects() { backToCat('new'); }
+function backToCat(cat) { showPage('listings'); showListingCat(cat === 'resale' ? 'resale' : 'new'); }
 
 function shareProject(code) {
   var p = findProject(code); if (!p) return;
@@ -4502,16 +4310,11 @@ var SEARCH_INDEX = [
   { tag: 'Page', title: 'Blog & Insights', sub: 'Mumbai market trends, stamp duty, NRI guide', page: 'blog' },
   { tag: 'Page', title: 'FAQ', sub: 'Brokerage, process, NRI, documents, timelines', page: 'faq' },
   { tag: 'Page', title: 'Contact Us', sub: 'Call, WhatsApp, or fill enquiry form', page: 'contact' },
+  { tag: 'Resale', title: 'Celebrity Versova Luxury Residence (AAL-RS-001)', sub: 'Versova, Mumbai · 2,400 sq ft · Fully furnished · Sea view', page: 'project/AAL-RS-001' },
   { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
   { tag: 'New Project', title: 'Sunteck Belvedere Park (AAL-NP-004)', sub: 'Western Express Highway, Mira Road (E) · 2 & 3 Bed Deck Residences · Coming soon', page: 'project/AAL-NP-004' },
-  { tag: 'Listing', title: 'Spacious 2 BHK Apartment', sub: 'Thane West · Residential', page: 'listings' },
-  { tag: 'Listing', title: 'Cosy 1 BHK Starter Home', sub: 'Mira Road · Residential', page: 'listings' },
-  { tag: 'Listing', title: 'Premium 3 BHK Family Residence', sub: 'Kharghar, Navi Mumbai · Residential', page: 'listings' },
-  { tag: 'Listing', title: 'Prime Commercial Office Space', sub: 'Andheri East · Commercial', page: 'listings' },
-  { tag: 'Listing', title: 'Residential Plot', sub: 'Alibaug Coastal Zone · Plot', page: 'listings' },
-  { tag: 'Listing', title: 'Luxury 4 BHK Penthouse', sub: 'Powai · Residential', page: 'listings' },
   { tag: 'Blog', title: 'Mumbai Real Estate Prices: Q1 2025 Report', sub: 'Market trends & analysis', page: 'blog' },
   { tag: 'Blog', title: '10 Things to Check Before Buying a Flat in Mumbai', sub: 'Buyer guide', page: 'blog' },
   { tag: 'Blog', title: 'Is Now a Good Time to Invest in Mumbai Property? (2026 Update)', sub: 'Investment insights', page: 'blog' },
