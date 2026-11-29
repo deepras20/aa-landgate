@@ -1477,7 +1477,7 @@ footer { padding-bottom: 6rem; }
           </div>
           <div class="form-row" style="margin-bottom:0;">
             <div class="form-group"><label for="sell-phone">Contact Number *</label><input type="tel" id="sell-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
-            <div class="form-group"><label for="sell-email">Email ID *</label><input type="email" id="sell-email" autocomplete="email" required></div>
+            <div class="form-group"><label for="sell-email">Email ID (optional)</label><input type="email" id="sell-email" autocomplete="email"></div>
           </div>
           <div class="form-group">
             <label for="sell-location">Property Location</label>
@@ -2439,7 +2439,7 @@ footer { padding-bottom: 6rem; }
           </div>
           <div class="form-row" style="margin-bottom:0;">
             <div class="form-group"><label for="contact-phone">Contact Number *</label><input type="tel" id="contact-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
-            <div class="form-group"><label for="contact-email">Email ID *</label><input type="email" id="contact-email" autocomplete="email" required></div>
+            <div class="form-group"><label for="contact-email">Email ID (optional)</label><input type="email" id="contact-email" autocomplete="email"></div>
           </div>
           <div class="form-group">
             <label for="contact-location">Property Location</label>
@@ -3274,7 +3274,7 @@ footer { padding-bottom: 6rem; }
       <div class="np-prop" id="np-prop"></div>
       <div class="form-group"><label for="np-name">Full Name *</label><input id="np-name" autocomplete="name" placeholder="Your full name"></div>
       <div class="form-group"><label for="np-phone">Contact Number *</label><div class="np-phone"><span>+91</span><input id="np-phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)"></div></div>
-      <div class="form-group"><label for="np-email">Email Address *</label><input id="np-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label for="np-email">Email Address (optional)</label><input id="np-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <input type="text" id="np-website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true">
       <div class="np-err" id="np-err"></div>
       <button class="submit-btn" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Submit</button>
@@ -3395,7 +3395,7 @@ function submitLead(evt, p) {
   // Spam trap: real visitors never fill the hidden field
   if (val(p + '-website')) return false;
 
-  var required = ['fname', 'lname', 'phone', 'email'];
+  var required = ['fname', 'lname', 'phone'];
   var missing = false;
   required.forEach(function(f) {
     var el = document.getElementById(p + '-' + f);
@@ -3404,10 +3404,12 @@ function submitLead(evt, p) {
     if (bad) missing = true;
   });
   var phoneDigits = val(p + '-phone').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
-  var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val(p + '-email'));
+  var emailVal = val(p + '-email');
+  var emailOk = !emailVal || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);   // optional, but must be valid if entered
+  document.getElementById(p + '-email').classList.remove('invalid');
   if (missing) return showErr(err, 'Please fill in all required fields marked with *.');
   if (!/^[6-9]\d{9}$/.test(phoneDigits)) { document.getElementById(p + '-phone').classList.add('invalid'); return showErr(err, 'Please enter a valid 10-digit mobile number.'); }
-  if (!emailOk) { document.getElementById(p + '-email').classList.add('invalid'); return showErr(err, 'Please enter a valid email address.'); }
+  if (!emailOk) { document.getElementById(p + '-email').classList.add('invalid'); return showErr(err, 'Please enter a valid email address, or leave it blank.'); }
 
   var types = [];
   document.querySelectorAll('input[name="' + p + '-prop"]:checked').forEach(function(ch) { types.push(ch.value); });
@@ -3451,7 +3453,7 @@ function waLink(lead) {
     '*Type:* ' + (lead.leadType || '—'),
     '*Name:* ' + (name || '—'),
     '*Phone:* +91 ' + (lead.phone || '—'),
-    '*Email:* ' + (lead.email || '—'),
+    '*Email:* ' + (lead.email || 'Not provided'),
   ];
   if (lead.location) lines.push('*Location:* ' + lead.location);
   if (lead.propertyType) lines.push('*Property Type:* ' + lead.propertyType);
@@ -4005,7 +4007,7 @@ function submitListingEnquiry(evt) {
   var name = val('np-name'), phone = val('np-phone').replace(/\D/g, ''), email = val('np-email');
   var checks = [['np-name', name.length >= 2, 'Please enter your full name.'],
                 ['np-phone', /^[6-9]\d{9}$/.test(phone), 'Please enter a valid 10-digit mobile number.'],
-                ['np-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), 'Please enter a valid email address.']];
+                ['np-email', !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), 'Please enter a valid email address, or leave it blank.']];
   var firstBad = null;
   checks.forEach(function(c) {
     document.getElementById(c[0]).classList.toggle('invalid', !c[1]);
@@ -4020,7 +4022,7 @@ function submitListingEnquiry(evt) {
     prop ? '*Property:* ' + prop : null,
     '*Name:* ' + name,
     '*Contact:* +91 ' + phone,
-    '*Email:* ' + email,
+    '*Email:* ' + (email || 'Not provided'),
     '─────────────────────',
     '_Submitted via www.aalandgate.com_'
   ].filter(Boolean);
