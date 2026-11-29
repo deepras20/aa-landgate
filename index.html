@@ -541,8 +541,8 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-wrap { background: var(--cream2); padding: 3.5rem 3rem 4.5rem; }
 .pd-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 2.5rem; align-items: start; }
 .pd-media { position: sticky; top: 130px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--border-gold); }
-.pd-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 1rem; max-width: 310px; }
-.pd-thumb { position: relative; width: 42px; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; overflow: hidden; opacity: .65; transition: all .2s; }
+.pd-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 1rem; max-width: 310px; }
+.pd-thumb { position: relative; width: 38px; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; overflow: hidden; opacity: .65; transition: all .2s; }
 .pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-thumb.on { border-color: var(--gold); opacity: 1; }
 .pd-thumb .pd-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
@@ -3765,7 +3765,7 @@ var NEW_PROJECTS = [
             ['Towers', 'Tallest towers in the vicinity'], ['Payment Plan', '20×16[5] – Pay 20% now, nothing in 2027'],
             ['Carpet Area', 'Approx. 730 – 1,097 sq ft'], ['Land & Buildings', '2.78 acres · 6 buildings · 661 homes'],
             ['Possession', '2033 (as per MahaRERA registration)'], ['MahaRERA Project Name', 'Hiranandani Bluecrest'],
-            ['Pricing', 'Pre-Launch Prices – on enquiry'], ['MahaRERA No.', 'PR1180002602042']],
+            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'PR1180002602042']],
     highlights: [
       ['🏙️', 'Tallest Towers', 'in the vicinity'],
       ['🌊', 'Upcoming Coastal Road Infrastructure', '– strategically located in close proximity'],
@@ -3798,13 +3798,15 @@ var NEW_PROJECTS = [
     area: 'Mira Road (E)',
     location: 'Beverly Park Road, Mira Road (E)',
     config: 'Higher-Floor 2 & 3 Bed SkyDeck Residences',
+    badge: 'NEW PROJECT',
+    tag: 'New Project',
     status: 'The Higher League',
-    headline: 'NEW LAUNCH by SUNTECK REALTY in MIRA ROAD EAST 🚨',
+    headline: 'NEW PROJECT by SUNTECK REALTY in MIRA ROAD EAST 🚨',
     intro: 'Introducing THE HIGHER LEAGUE – Higher Floor Residences at the Tallest Towers of Sunteck SkyPark! 🌆✨',
-    openLine: 'Higher Floor Residences are now launching!!',
+    openLine: 'Higher Floor Residences at the tallest towers of Mira-Bhayandar!!',
     facts: [['Property Code', 'AAL-NP-002'], ['Developer', 'Sunteck Realty'],
-            ['Project Type', 'New Launch · Residential'], ['Configuration', 'Higher-floor 2 & 3 Bed SkyDeck Residences'],
-            ['Location', 'Beverly Park Road, Mira Road (E)'], ['Project Status', 'Launching higher floor residences'],
+            ['Project Type', 'New Project · Residential'], ['Configuration', 'Higher-floor 2 & 3 Bed SkyDeck Residences'],
+            ['Location', 'Beverly Park Road, Mira Road (E)'], ['Project Status', 'Under construction · higher floor residences'],
             ['Towers', 'Tallest towers in Mira-Bhayandar*'], ['Layout', '4 towers (3 registered with MahaRERA)'],
             ['Lifestyle', 'Infinity pool ~50 ft up · G+2 retail avenue'], ['Carpet Area', 'Approx. 646 – 1,051 sq ft (varies by tower)'],
             ['Storeys & Open Space', '48 storeys* · 4.5 acres of open & green spaces'], ['Possession', 'Dec 2029 (SkyPark 1 & 2) · Dec 2030 (SkyPark 3) – MahaRERA'],
@@ -3841,7 +3843,7 @@ var NEW_PROJECTS = [
              ['Bhayandar East-West Flyover', '10 mins'], ['Thakur Mall', '15 mins'], ['Ghodbunder – Thane Road', '20 mins']],
     mapQuery: 'Sunteck SkyPark, Beverly Park Road, Mira Road East',
     mapNote: 'Drive times are approximate and depend on traffic.',
-    about: { name: 'Sunteck Realty', text: 'One of India’s leading luxury real-estate developers, with a city-centric portfolio of about 50 million sq ft across 32 projects – including Signature Island at BKC, SunteckCity at ODC Goregaon (W) and SunteckWorld at Naigaon.' },
+    about: { name: 'Sunteck Realty', text: 'One of India’s leading luxury real-estate developers, in business since 2000, with 55+ million sq ft of total development across 30+ landmark projects and zero net debt – including Signature Island at BKC and SunteckCity at ODC Goregaon (W).' },
     opportunity: 'This is your opportunity to own a higher-floor SkyDeck residence at the tallest towers of Mira-Bhayandar!!',
     ctaChips: ['Higher Floors', 'SkyDeck Residences', 'Tallest Towers'],
     rera: 'P51700050167 | P51700050166 | P51700055703',
@@ -3915,6 +3917,62 @@ var NEW_PROJECTS = [
              photos: [['photo-1.jpg', 'Elevation', 'ARTIST’S IMPRESSION'], ['photo-2.jpg', 'Entrance Lobby', 'ARTIST’S IMPRESSION'],
                       ['photo-3.jpg', 'Rooftop Open-Air Café', 'ARTIST’S IMPRESSION'], ['photo-4.jpg', 'Cineplex Movie Lounge', 'ARTIST’S IMPRESSION'],
                       ['photo-5.jpg', 'Family Swing Court', 'ARTIST’S IMPRESSION'], ['photo-6.jpg', 'Kids’ Play Area', 'ARTIST’S IMPRESSION']] }
+  },
+  {
+    code: 'AAL-NP-004',
+    developer: 'Sunteck Realty',
+    name: 'Sunteck Belvedere Park',
+    area: 'Mira Road (E)',
+    location: 'Western Express Highway, Mira Road (E)',
+    config: '2 & 3 Bed Deck Residences',
+    badge: 'NEW PROJECT',
+    tag: 'New Project',
+    status: 'Coming Soon in Mira Road',
+    headline: 'NEW PROJECT by SUNTECK REALTY in MIRA ROAD EAST 🚨',
+    intro: 'Introducing SUNTECK BELVEDERE PARK – where endless greenery meets expansive living, right on the Western Express Highway! 🌳✨',
+    openLine: 'Coming soon in Mira Road – register your interest early!!',
+    facts: [['Property Code', 'AAL-NP-004'], ['Developer', 'Sunteck Realty'],
+            ['Project Type', 'New Project · Residential'], ['Configuration', '2 & 3 Bed Deck Residences'],
+            ['Location', 'On Western Express Highway, Mira Road (E)'], ['Project Status', 'Coming soon'],
+            ['Towers', '2 towers · 50 storeys'], ['Land Parcel', '3+ acres'],
+            ['Lifestyle Spaces', '50,000+ sq ft'], ['Homes', 'Expansive homes with private decks'],
+            ['Nearest Metro', 'Miragaon Metro – about 4 mins'], ['Possession', 'On enquiry'],
+            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'PR1331012602464']],
+    highlights: [
+      ['🏙️', 'The Tallest Tower of Mira Road', '– 2 towers rising 50 storeys'],
+      ['🌳', 'Beside one of Mumbai’s largest green landscapes', '– wake up to greenery and birdsong'],
+      ['🏡', '2 & 3 Bed Deck Residences', '– expansive homes with private decks'],
+      ['🎾', '50,000+ sq ft of Lifestyle Spaces', 'for wellness, recreation and celebration'],
+      ['🏊', 'Infinity Pool', 'overlooking the skyline'],
+      ['🚇', 'On the Western Express Highway', '– Miragaon Metro station about 4 mins away']
+    ],
+    residences: 'Expansive 2 & 3 Bed Deck Residences, each with a private deck, set beside one of Mumbai’s largest green landscapes – where endless greenery meets expansive living and every day feels a little more open.',
+    band: { title: 'Connected to the City. Committed to the View.', big: '50', bigLabel: 'Storeys · 2 Towers',
+      points: [['🌳', '<strong>3+ acres</strong> land parcel'],
+               ['🎾', '<strong>50,000+ sq ft</strong> of lifestyle spaces'],
+               ['🏡', '<strong>Private decks</strong> in expansive homes'],
+               ['🛣️', '<strong>On the Western Express Highway</strong> – 0 mins away']],
+      chips: ['Tallest Tower of Mira Road', 'Deck Residences', 'Infinity Pool', 'Football Turf', 'Tennis Court', 'Palatial Banquet'] },
+    amenities: ['Infinity Pool overlooking the Skyline', 'Cabana Lounge with Pergola', 'Football Turf', 'Tennis Court',
+                'Multipurpose Court', 'Fully Equipped Gymnasium', 'Indoor Games Lounge', 'Palatial Banquet'],
+    locationPoints: [['📍', '<strong>Site:</strong> On the Western Express Highway, near Miragaon Metro Station, Mira Road (East)'],
+                     ['🚇', '<strong>Miragaon Metro</strong> about 4 mins and <strong>Mira Road railway station</strong> about 9 mins away'],
+                     ['🌳', '<strong>Sanjay Gandhi National Park</strong> about 10 mins away']],
+    nearby: [['Western Express Highway', '0 mins'], ['Thakur Mall', '3 mins'], ['Decathlon', '3 mins'], ['Miragaon Metro Station', '4 mins'],
+             ['Singapore International School', '5 mins'], ['Podar International School', '7 mins'], ['Bhaktivedanta Hospital', '7 mins'],
+             ['Orbit Superspeciality Hospital', '7 mins'], ['DMart', '7 mins'], ['Mira Road Railway Station', '9 mins'],
+             ['St Xavier’s High School', '10 mins'], ['Sanjay Gandhi National Park', '10 mins']],
+    mapQuery: 'Miragaon Metro Station, Western Express Highway, Mira Road East',
+    mapNote: 'Map shows the Miragaon Metro area on the Western Express Highway. Travel times are approximate, as published by the developer.',
+    about: { name: 'Sunteck Realty', text: 'One of India’s leading luxury real-estate developers, in business since 2000, with 55+ million sq ft of total development across 30+ landmark projects and zero net debt – including Signature Island at BKC and SunteckCity at ODC Goregaon (W).' },
+    opportunity: 'Be among the first to explore Sunteck Belvedere Park – the tallest tower of Mira Road, coming soon!!',
+    ctaChips: ['Coming Soon', 'Deck Residences', 'Tallest Tower'],
+    rera: 'PR1331012602464',
+    reraNote: 'Sunteck Belvedere Park is registered with MahaRERA under registration no. PR1331012602464. Photos are representative frames from the developer’s promotional film; amenities and specifications are indicative and subject to approvals.',
+    media: { dir: 'assets/listings/AAL-NP-004/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg',
+             photos: [['photo-1.jpg', 'Expansive living spaces', 'REPRESENTATIVE IMAGE'], ['photo-2.jpg', 'Open your curtains to greenery', 'REPRESENTATIVE IMAGE'],
+                      ['photo-3.jpg', 'Wake up to birds', 'REPRESENTATIVE IMAGE'], ['photo-4.jpg', 'Greenery all around', 'REPRESENTATIVE IMAGE'],
+                      ['photo-5.jpg', 'Private deck living', 'REPRESENTATIVE IMAGE'], ['photo-6.jpg', 'Home feels different', 'REPRESENTATIVE IMAGE']] }
   }
 ];
 
@@ -4031,7 +4089,7 @@ function backToNewProjects() { showPage('listings'); showListingCat('new'); }
 function shareProject(code) {
   var p = findProject(code); if (!p) return;
   var url = location.origin + location.pathname + '#project/' + code;
-  var text = p.name + ' – New Launch, ' + p.location + ' (' + code + ')';
+  var text = p.name + ' – ' + (p.tag || 'New Launch') + ', ' + p.location + ' (' + code + ')';
   if (navigator.share) { navigator.share({ title: text, text: text, url: url }).catch(function(){}); }
   else { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
 }
@@ -4447,6 +4505,7 @@ var SEARCH_INDEX = [
   { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
+  { tag: 'New Project', title: 'Sunteck Belvedere Park (AAL-NP-004)', sub: 'Western Express Highway, Mira Road (E) · 2 & 3 Bed Deck Residences · Coming soon', page: 'project/AAL-NP-004' },
   { tag: 'Listing', title: 'Spacious 2 BHK Apartment', sub: 'Thane West · Residential', page: 'listings' },
   { tag: 'Listing', title: 'Cosy 1 BHK Starter Home', sub: 'Mira Road · Residential', page: 'listings' },
   { tag: 'Listing', title: 'Premium 3 BHK Family Residence', sub: 'Kharghar, Navi Mumbai · Residential', page: 'listings' },
