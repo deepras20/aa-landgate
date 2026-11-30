@@ -636,6 +636,7 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid rgba(201,168,76,0.18); color: var(--text); }
 .pd-table td:first-child { font-weight: 700; color: var(--navy); }
 .pd-table td.pd-sold { color: #a12622; font-weight: 700; }
+@media (max-width: 768px) { .cat-tab { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; line-height: 1.35; text-align: center; padding: 0.9rem 0.4rem; } .cat-tab-count { margin-left: 0; } }
 /* Enquiry form modal */
 .np-modal { display: none; position: fixed; inset: 0; z-index: 2100; background: rgba(4,16,30,0.78); align-items: center; justify-content: center; padding: 1rem; }
 .np-modal.open { display: flex; }
@@ -1339,14 +1340,22 @@ footer { padding-bottom: 6rem; }
 
       <!-- Listing categories -->
       <div class="cat-tabs" role="tablist">
-        <button class="cat-tab active" id="cat-tab-new" role="tab" aria-selected="true" aria-controls="cat-new" onclick="showListingCat('new')">New Projects<span class="cat-tab-count" id="np-count">1</span></button>
+        <button class="cat-tab active" id="cat-tab-luxury" role="tab" aria-selected="true" aria-controls="cat-luxury" onclick="showListingCat('luxury')">Luxury Collection<span class="cat-tab-count" id="lx-count">1</span></button>
+        <button class="cat-tab" id="cat-tab-new" role="tab" aria-selected="false" aria-controls="cat-new" onclick="showListingCat('new')">New Projects<span class="cat-tab-count" id="np-count">1</span></button>
         <button class="cat-tab" id="cat-tab-resale" role="tab" aria-selected="false" aria-controls="cat-resale" onclick="showListingCat('resale')">Resale<span class="cat-tab-count" id="rs-count">1</span></button>
       </div>
+
+      <!-- ================= LUXURY COLLECTION =================
+           Tiles are generated from LUXURY_LISTINGS (see script: "LUXURY COLLECTION DATA"). -->
+      <div class="cat-panel" id="cat-luxury" role="tabpanel" aria-labelledby="cat-tab-luxury">
+        <p class="np-intro">Tap a residence to view complete details, photos &amp; video.</p>
+        <div class="np-tiles" id="lx-tiles"></div>
+      </div><!-- /cat-luxury -->
 
       <!-- ================= NEW PROJECTS =================
            Tiles are generated from NEW_PROJECTS (see script: "NEW PROJECTS DATA").
            To add a project: add one entry there + its media folder assets/listings/<CODE>/ -->
-      <div class="cat-panel" id="cat-new" role="tabpanel" aria-labelledby="cat-tab-new">
+      <div class="cat-panel" id="cat-new" role="tabpanel" aria-labelledby="cat-tab-new" hidden>
         <p class="np-intro">Tap a project to view complete details, photos &amp; video.</p>
         <div class="np-tiles" id="np-tiles"></div>
       </div><!-- /cat-new -->
@@ -3487,49 +3496,6 @@ function enquireListing(propertyRef) {
 // detail page (www.aalandgate.com/#project/<code>) are both built from this.
 var NEW_PROJECTS = [
   {
-    code: 'AAL-NP-001',
-    developer: 'House of Hiranandani',
-    name: 'House of Hiranandani',
-    area: 'Borivali West',
-    location: 'Gorai, Borivali West',
-    config: 'Luxury 2 & 3 BHK Deck Apartments',
-    status: 'Pre-Launch',
-    headline: 'NEW LAUNCH by HOUSE OF HIRANANDANI in BORIVALI WEST 🚨',
-    intro: 'We’re coming up with an exciting new project in Borivali West! 🌆✨',
-    openLine: 'Exclusive Pre Launch Booking window is now open!!',
-    facts: [['Property Code', 'AAL-NP-001'], ['Developer', 'House of Hiranandani'],
-            ['Project Type', 'New Launch · Residential'], ['Configuration', 'Luxury 2 & 3 BHK Deck Apartments'],
-            ['Location', 'Gorai, Borivali West'], ['Project Status', 'Pre-Launch – booking window open'],
-            ['Towers', 'Tallest towers in the vicinity'], ['Payment Plan', '20×16[5] – Pay 20% now, nothing in 2027'],
-            ['Carpet Area', 'Approx. 730 – 1,097 sq ft'], ['Land & Buildings', '2.78 acres · 6 buildings · 661 homes'],
-            ['Possession', '2033 (as per MahaRERA registration)'], ['MahaRERA Project Name', 'Hiranandani Bluecrest'],
-            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'PR1180002602042']],
-    highlights: [
-      ['🏙️', 'Tallest Towers', 'in the vicinity'],
-      ['🌊', 'Upcoming Coastal Road Infrastructure', '– strategically located in close proximity'],
-      ['🏡', 'Luxury 2 & 3 BHK Deck Apartments', ''],
-      ['✨', 'Unobstructed Lifetime View', 'of Mangroves and Gorai Creek'],
-      ['🔑', 'Pre Launch Offers', '– Priority Unit Selection with Exclusive 20×16[5] payment plan. Pay 20% now and nothing in 2027 for limited inventory!!!']
-    ],
-    band: { title: 'Pre-Launch Offer', big: '20×16[5]', bigLabel: 'Exclusive Payment Plan',
-      points: [['🔑', '<strong>Priority Unit Selection</strong> for pre-launch bookings'],
-               ['💰', '<strong>Pay 20% now</strong> and nothing in 2027'],
-               ['⏳', '<strong>Limited inventory</strong> on the pre-launch offer']],
-      chips: ['Limited inventory', 'Priority allocation', 'Premium residences', 'Pre-Launch Prices', 'Pre-Launch Payment Plan'] },
-    locationPoints: [['📍', '<strong>Site Location:</strong> Gorai 3, Borivali West, Mumbai – opposite Gorai Bus Depot'],
-                     ['🌊', '<strong>Upcoming Coastal Road</strong> infrastructure – strategically located in close proximity'],
-                     ['🌿', '<strong>Unobstructed lifetime view</strong> of Mangroves and Gorai Creek']],
-    nearby: [['Borivali West Metro Station', '1.4 km'], ['Grove Mall', '2.0 km'], ['S.V. Road', '3.1 km']],
-    mapQuery: 'Gorai Bus Depot, Borivali West, Mumbai',
-    mapNote: 'Map shows the Gorai Bus Depot area, Borivali West. Distances are approximate, as listed on property portals; exact site details are shared on enquiry.',
-    opportunity: 'This is your opportunity to get early access to one of the upcoming landmark developments in Borivali West!!',
-    ctaChips: ['Limited inventory', 'Priority allocation', 'Pre-Launch Prices'],
-    rera: 'PR1180002602042',
-    reraNote: 'The project is registered as “Shoden Developers Private Limited of HOH” under MahaRERA registration no. PR1180002602042.',
-    media: { dir: 'assets/listings/AAL-NP-001/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg',
-             photos: [['photo-1.jpg', 'Welcome Coastal Road', 'PHOTO'], ['photo-2.jpg', 'Hello Mangroves', 'PHOTO']] }
-  },
-  {
     code: 'AAL-NP-002',
     developer: 'Sunteck Realty',
     name: 'Sunteck SkyPark',
@@ -3902,6 +3868,56 @@ var NEW_PROJECTS = [
   }
 ];
 
+// ==================== LUXURY COLLECTION DATA ====================
+// Same structure as NEW_PROJECTS (cat: 'luxury'); tile in the Luxury Collection tab + detail page at #project/<code>.
+var LUXURY_LISTINGS = [
+  {
+    code: 'AAL-LX-001',
+    cat: 'luxury',
+    oldCodes: ['AAL-NP-001'],
+    developer: 'House of Hiranandani',
+    name: 'House of Hiranandani',
+    area: 'Borivali West',
+    location: 'Gorai, Borivali West',
+    config: 'Luxury 2 & 3 BHK Deck Apartments',
+    status: 'Pre-Launch',
+    headline: 'NEW LAUNCH by HOUSE OF HIRANANDANI in BORIVALI WEST 🚨',
+    intro: 'We’re coming up with an exciting new project in Borivali West! 🌆✨',
+    openLine: 'Exclusive Pre Launch Booking window is now open!!',
+    facts: [['Property Code', 'AAL-LX-001'], ['Developer', 'House of Hiranandani'],
+            ['Project Type', 'New Launch · Residential'], ['Configuration', 'Luxury 2 & 3 BHK Deck Apartments'],
+            ['Location', 'Gorai, Borivali West'], ['Project Status', 'Pre-Launch – booking window open'],
+            ['Towers', 'Tallest towers in the vicinity'], ['Payment Plan', '20×16[5] – Pay 20% now, nothing in 2027'],
+            ['Carpet Area', 'Approx. 730 – 1,097 sq ft'], ['Land & Buildings', '2.78 acres · 6 buildings · 661 homes'],
+            ['Possession', '2033 (as per MahaRERA registration)'], ['MahaRERA Project Name', 'Hiranandani Bluecrest'],
+            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'PR1180002602042']],
+    highlights: [
+      ['🏙️', 'Tallest Towers', 'in the vicinity'],
+      ['🌊', 'Upcoming Coastal Road Infrastructure', '– strategically located in close proximity'],
+      ['🏡', 'Luxury 2 & 3 BHK Deck Apartments', ''],
+      ['✨', 'Unobstructed Lifetime View', 'of Mangroves and Gorai Creek'],
+      ['🔑', 'Pre Launch Offers', '– Priority Unit Selection with Exclusive 20×16[5] payment plan. Pay 20% now and nothing in 2027 for limited inventory!!!']
+    ],
+    band: { title: 'Pre-Launch Offer', big: '20×16[5]', bigLabel: 'Exclusive Payment Plan',
+      points: [['🔑', '<strong>Priority Unit Selection</strong> for pre-launch bookings'],
+               ['💰', '<strong>Pay 20% now</strong> and nothing in 2027'],
+               ['⏳', '<strong>Limited inventory</strong> on the pre-launch offer']],
+      chips: ['Limited inventory', 'Priority allocation', 'Premium residences', 'Pre-Launch Prices', 'Pre-Launch Payment Plan'] },
+    locationPoints: [['📍', '<strong>Site Location:</strong> Gorai 3, Borivali West, Mumbai – opposite Gorai Bus Depot'],
+                     ['🌊', '<strong>Upcoming Coastal Road</strong> infrastructure – strategically located in close proximity'],
+                     ['🌿', '<strong>Unobstructed lifetime view</strong> of Mangroves and Gorai Creek']],
+    nearby: [['Borivali West Metro Station', '1.4 km'], ['Grove Mall', '2.0 km'], ['S.V. Road', '3.1 km']],
+    mapQuery: 'Gorai Bus Depot, Borivali West, Mumbai',
+    mapNote: 'Map shows the Gorai Bus Depot area, Borivali West. Distances are approximate, as listed on property portals; exact site details are shared on enquiry.',
+    opportunity: 'This is your opportunity to get early access to one of the upcoming landmark developments in Borivali West!!',
+    ctaChips: ['Limited inventory', 'Priority allocation', 'Pre-Launch Prices'],
+    rera: 'PR1180002602042',
+    reraNote: 'The project is registered as “Shoden Developers Private Limited of HOH” under MahaRERA registration no. PR1180002602042.',
+    media: { dir: 'assets/listings/AAL-NP-001/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg',
+             photos: [['photo-1.jpg', 'Welcome Coastal Road', 'PHOTO'], ['photo-2.jpg', 'Hello Mangroves', 'PHOTO']] }
+  }
+];
+
 // ==================== RESALE LISTINGS DATA ====================
 // Same structure as NEW_PROJECTS (cat: 'resale'); tile in the Resale tab + detail page at #project/<code>.
 var RESALE_LISTINGS = [
@@ -4025,14 +4041,17 @@ var RESALE_LISTINGS = [
 ];
 
 function findProject(code) {
-  var all = NEW_PROJECTS.concat(RESALE_LISTINGS);
-  for (var i = 0; i < all.length; i++) if (all[i].code === code) return all[i];
+  var all = LUXURY_LISTINGS.concat(NEW_PROJECTS, RESALE_LISTINGS);
+  for (var i = 0; i < all.length; i++) if (all[i].code === code || (all[i].oldCodes || []).indexOf(code) > -1) return all[i];
   return null;
 }
+var CAT_LABEL = { luxury: 'Luxury Collection', 'new': 'New Projects', resale: 'Resale' };
+var CAT_BACK = { luxury: 'All Luxury Collection', 'new': 'All New Projects', resale: 'All Resale Properties' };
 function npEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 // LISTINGS: New Projects tiles ("icons")
 function renderProjectTiles() {
+  renderTileGrid(LUXURY_LISTINGS, 'lx-tiles', 'lx-count');
   renderTileGrid(NEW_PROJECTS, 'np-tiles', 'np-count');
   renderTileGrid(RESALE_LISTINGS, 'rs-tiles', 'rs-count');
 }
@@ -4080,7 +4099,7 @@ function renderProjectPage(p) {
 
   var html =
     '<div class="page-header" style="padding-top:8rem;">' +
-      '<div class="pd-crumb"><a onclick="showPage(\'listings\')">Listings</a> &nbsp;›&nbsp; <a onclick="backToCat(\'' + cat + '\')">' + (cat === 'resale' ? 'Resale' : 'New Projects') + '</a> &nbsp;›&nbsp; ' + p.code + '</div>' +
+      '<div class="pd-crumb"><a onclick="showPage(\'listings\')">Listings</a> &nbsp;›&nbsp; <a onclick="backToCat(\'' + cat + '\')">' + CAT_LABEL[cat] + '</a> &nbsp;›&nbsp; ' + p.code + '</div>' +
       '<span class="section-tag-light">' + npEsc(p.tag || 'New Launch') + ' · ' + npEsc(p.status) + '</span>' +
       '<h1>' + npEsc(p.name) + '</h1>' +
       '<p>' + npEsc(p.config) + ' · ' + npEsc(p.location) + '</p>' +
@@ -4133,7 +4152,7 @@ function renderProjectPage(p) {
           : '<div class="np-rera"><strong>PLEASE NOTE</strong><br>' + npEsc(p.reraNote) + '</div>') +
       '</div>' +
     '</div>' +
-    '<div class="pd-back"><button class="pd-btn-line" type="button" onclick="backToCat(\'' + cat + '\')">← ' + (cat === 'resale' ? 'All Resale Properties' : 'All New Projects') + '</button></div></div>';
+    '<div class="pd-back"><button class="pd-btn-line" type="button" onclick="backToCat(\'' + cat + '\')">← ' + CAT_BACK[cat] + '</button></div></div>';
 
   document.getElementById('project-root').innerHTML = html;
   initReel(document.querySelector('#project-root [data-reel]'));
@@ -4141,7 +4160,7 @@ function renderProjectPage(p) {
 
 function openProject(code) {
   var p = findProject(code);
-  if (!p) { showPage('listings'); showListingCat('new'); return; }
+  if (!p) { showPage('listings'); showListingCat('luxury'); return; }
   renderProjectPage(p);
   showPage('project');
   document.title = p.name + ' ' + (p.tag || 'New Launch') + ', ' + p.area + ' (' + p.code + ') | A&A Landgate';
@@ -4150,7 +4169,7 @@ function openProject(code) {
   if (history.replaceState) history.replaceState(null, '', '#project/' + p.code);
 }
 function backToNewProjects() { backToCat('new'); }
-function backToCat(cat) { showPage('listings'); showListingCat(cat === 'resale' ? 'resale' : 'new'); }
+function backToCat(cat) { showPage('listings'); showListingCat(CAT_LABEL[cat] ? cat : 'new'); }
 
 function shareProject(code) {
   var p = findProject(code); if (!p) return;
@@ -4160,9 +4179,9 @@ function shareProject(code) {
   else { window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener'); }
 }
 
-// LISTINGS: New Projects / Resale categories
+// LISTINGS: Luxury Collection / New Projects / Resale categories
 function showListingCat(cat) {
-  ['new', 'resale'].forEach(function(c) {
+  ['luxury', 'new', 'resale'].forEach(function(c) {
     var on = (c === cat);
     var tab = document.getElementById('cat-tab-' + c);
     tab.classList.toggle('active', on);
@@ -4573,7 +4592,7 @@ var SEARCH_INDEX = [
   { tag: 'New Project', title: 'Sonam Mira Crest (AAL-NP-005)', sub: 'Kashigaon, Mira Road (E) · 2 BHK · OC received · Ready to move', page: 'project/AAL-NP-005' },
   { tag: 'New Project', title: 'Sethia Marine View (AAL-NP-006)', sub: 'Gorai Road, Borivali (W) · 1, 2 & Jodi BHK sea-facing decks · Nearing possession 2026', page: 'project/AAL-NP-006' },
   { tag: 'New Project', title: 'Akash Angarika – K.D Empire (AAL-NP-007)', sub: 'Indralok, opp. Ramdev Park, Bhayandar (E) · 1, 2 & 3 BHK & offices · New launch', page: 'project/AAL-NP-007' },
-  { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
+  { tag: 'Luxury Collection', title: 'House of Hiranandani – New Launch (AAL-LX-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-LX-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
   { tag: 'New Project', title: 'Sunteck Belvedere Park (AAL-NP-004)', sub: 'Western Express Highway, Mira Road (E) · 2 & 3 Bed Deck Residences · Coming soon', page: 'project/AAL-NP-004' },
