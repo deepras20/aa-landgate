@@ -644,8 +644,15 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .featured-projects .fp-h2 { color: var(--navy); }
 .fp-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: var(--muted); max-width: 620px; margin-top: 0.75rem; line-height: 1.6; }
 .fp-all { flex: 0 0 auto; }
-.fp-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-.fp-grid > .fp-card { flex: 0 0 calc((100% - 4.5rem) / 4); }
+.fp-scroller { position: relative; }
+.fp-grid { display: flex; flex-wrap: nowrap; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0.5rem 0.25rem 1.25rem; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.fp-grid::-webkit-scrollbar { height: 6px; }
+.fp-grid::-webkit-scrollbar-thumb { background: var(--gold); }
+.fp-grid > .fp-card { flex: 0 0 calc((100% - 4.5rem) / 4); scroll-snap-align: start; }
+.fp-arrow { position: absolute; top: 38%; z-index: 3; width: 46px; height: 46px; border: 1px solid var(--gold); background: var(--navy); color: var(--gold); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(11,31,58,0.25); transition: background .2s, color .2s, opacity .2s; }
+.fp-arrow:hover { background: var(--gold); color: var(--navy); }
+.fp-arrow.prev { left: -23px; } .fp-arrow.next { right: -23px; }
+.fp-arrow[disabled] { opacity: 0; pointer-events: none; }
 .fp-card { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(201,168,76,0.3); text-decoration: none; color: inherit; transition: transform .25s, box-shadow .25s, border-color .25s; }
 .fp-card:hover, .fp-card:focus-visible { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(11,31,58,0.14); border-color: var(--gold); outline: none; }
 .fp-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--navy); }
@@ -661,12 +668,13 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .fp-desc { font-size: 13px; line-height: 1.6; color: var(--text); margin-top: 2px; }
 .fp-go { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid rgba(201,168,76,0.18); font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
 .fp-card:hover .fp-go { color: var(--navy); }
-@media (max-width: 1024px) { .fp-grid > .fp-card { flex-basis: calc((100% - 3rem) / 3); } .featured-projects { padding: 4.5rem 1.5rem; } }
+@media (max-width: 1024px) { .fp-grid > .fp-card { flex-basis: calc((100% - 3rem) / 3); } .featured-projects { padding: 4.5rem 2rem; } .fp-arrow.prev { left: -14px; } .fp-arrow.next { right: -14px; } }
 @media (max-width: 768px) {
   .featured-projects { padding: 3.5rem 0 3.5rem 1rem; }
   .fp-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-right: 1rem; }
-  .fp-grid { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.9rem; padding: 0.4rem 1rem 1rem 0; -webkit-overflow-scrolling: touch; }
-  .fp-grid > .fp-card { flex: 0 0 74%; scroll-snap-align: start; }
+  .fp-grid { gap: 0.9rem; padding: 0.4rem 1rem 1rem 0; }
+  .fp-grid > .fp-card { flex: 0 0 74%; }
+  .fp-arrow { display: none; }
   .fp-card:hover { transform: none; }
 }
 /* Enquiry form modal */
@@ -1203,7 +1211,11 @@ footer { padding-bottom: 6rem; }
         </div>
         <button class="btn-primary fp-all" onclick="showPage('listings')">View All Listings &#8594;</button>
       </div>
-      <div class="fp-grid" id="fp-grid"></div>
+      <div class="fp-scroller">
+        <button class="fp-arrow prev" type="button" aria-label="Scroll left" onclick="fpScroll(-1)">&#8249;</button>
+        <div class="fp-grid" id="fp-grid" onscroll="fpArrows()"></div>
+        <button class="fp-arrow next" type="button" aria-label="Scroll right" onclick="fpScroll(1)">&#8250;</button>
+      </div>
     </div>
   </section>
 
@@ -4106,6 +4118,7 @@ function npEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'
 // LISTINGS: New Projects tiles ("icons")
 function renderProjectTiles() {
   renderFeatured();
+  setTimeout(fpArrows, 0);
   renderTileGrid(LUXURY_LISTINGS, 'lx-tiles', 'lx-count');
   renderTileGrid(NEW_PROJECTS, 'np-tiles', 'np-count');
   renderTileGrid(RESALE_LISTINGS, 'rs-tiles', 'rs-count');
@@ -4127,6 +4140,18 @@ function renderFeatured() {
       '<span class="fp-go">View Details →</span></span></a>';
   }).join('');
 }
+function fpScroll(dir) {
+  var g = document.getElementById('fp-grid'); if (!g) return;
+  var card = g.querySelector('.fp-card'); var step = card ? card.getBoundingClientRect().width + 24 : g.clientWidth;
+  g.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+function fpArrows() {
+  var g = document.getElementById('fp-grid'); if (!g) return;
+  var p = document.querySelector('.fp-arrow.prev'), n = document.querySelector('.fp-arrow.next');
+  if (p) p.disabled = g.scrollLeft < 8;
+  if (n) n.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 8;
+}
+window.addEventListener('resize', function() { fpArrows(); });
 function renderTileGrid(list, boxId, countId) {
   var box = document.getElementById(boxId);
   if (!box) return;
