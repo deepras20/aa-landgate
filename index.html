@@ -3392,8 +3392,12 @@ function closeMobileMenu() {
   if (btn) btn.classList.remove('open');
 }
 
+// Sections that have their own crawlable page: always open the real URL (never a # link)
+var REAL_URL = { listings: '/listings/', about: '/about/', services: '/services/', faq: '/faq/', blog: '/blog/' };
+function projectUrl(p) { return p && p.slug ? '/projects/' + p.slug + '/' : null; }
 function showPage(name) {
   closeMobileMenu();
+  if (REAL_URL[name]) { location.href = REAL_URL[name]; return; }
   if (name !== 'project' && location.hash.indexOf('#project/') === 0 && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   var titles = {
     home: 'A&A Landgate | Real Estate Consultants in Mumbai, Thane & Navi Mumbai | Maharashtra',
@@ -4281,7 +4285,8 @@ function renderProjectPage(p) {
 
 function openProject(code) {
   var p = findProject(code);
-  if (!p) { showPage('listings'); showListingCat('luxury'); return; }
+  if (!p) { location.href = '/listings/'; return; }
+  if (projectUrl(p)) { location.href = projectUrl(p); return; }
   renderProjectPage(p);
   showPage('project');
   document.title = p.name + ' ' + (p.tag || 'New Launch') + ', ' + p.area + ' (' + p.code + ') | A&A Landgate';
@@ -4290,7 +4295,7 @@ function openProject(code) {
   if (history.replaceState) history.replaceState(null, '', '#project/' + p.code);
 }
 function backToNewProjects() { backToCat('new'); }
-function backToCat(cat) { showPage('listings'); showListingCat(CAT_LABEL[cat] ? cat : 'new'); }
+function backToCat(cat) { location.href = '/listings/#' + (CAT_LABEL[cat] ? cat : 'new'); }
 
 function shareProject(code) {
   var p = findProject(code); if (!p) return;
@@ -4366,7 +4371,8 @@ function initReel(reel) {
   if (pp && window.MutationObserver) new MutationObserver(playVisibleReels).observe(pp, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('hashchange', function() {
     var h = location.hash;
-    if (h.indexOf('#project/') === 0) openProject(decodeURIComponent(h.substring(9)));
+    if (h.indexOf('#project/') === 0) { var p = findProject(decodeURIComponent(h.substring(9))); location.replace(projectUrl(p) || '/listings/'); }
+    else if (REAL_URL[h.substring(1)]) location.replace(REAL_URL[h.substring(1)]);
   });
 })();
 
@@ -4884,7 +4890,9 @@ window.addEventListener('load', function() { setTimeout(initChart, 200); });
   var hash = window.location.hash;
   if (hash && hash.length > 1) {
     var page = hash.substring(1); // strip the #
-    if (page.indexOf('project/') === 0) { openProject(decodeURIComponent(page.substring(8))); return; }
+    // old shared links like /#project/AAL-LX-001 or /#listings forward to the real page
+    if (page.indexOf('project/') === 0) { var pr = findProject(decodeURIComponent(page.substring(8))); location.replace(projectUrl(pr) || '/listings/'); return; }
+    if (REAL_URL[page]) { location.replace(REAL_URL[page]); return; }
     var validPages = ['home','listings','about','sell','blog','faq','contact','services','tools'];
     if (validPages.indexOf(page) !== -1) {
       showPage(page);
