@@ -1033,14 +1033,14 @@ footer { padding-bottom: 6rem; }
 
 /* Home hero: background eases in, text rises line by line, featured card slides in */
 .aa-anim .page.active .hero-bg,.aa-anim .page.active .hero-skyline{animation:aaZoomOut 2.6s cubic-bezier(.2,.7,.2,1) backwards}
-.aa-anim .page.active .hero-content > *{animation:aaFadeUp .9s cubic-bezier(.2,.7,.2,1) backwards}
+.aa-anim .page.active .hero-content > *{animation:aaRise .9s cubic-bezier(.2,.7,.2,1) backwards}
 .aa-anim .page.active .hero-content > :nth-child(1){animation-delay:.15s}
 .aa-anim .page.active .hero-content > :nth-child(2){animation-delay:.3s}
 .aa-anim .page.active .hero-content > :nth-child(3){animation-delay:.45s}
 .aa-anim .page.active .hero-content > :nth-child(4){animation-delay:.6s}
 .aa-anim .page.active .hero-content > :nth-child(5){animation-delay:.75s}
 @keyframes aaRise{from{transform:translateY(14px)}to{transform:none}}
-.aa-anim .page.active .hero-content > .hero-h1{animation:aaRise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:0s}
+.aa-anim .page.active .hero-content > *{animation-delay:0s !important}
 .aa-anim .page.active .hero-stats > *{animation:aaFadeUp .7s cubic-bezier(.2,.7,.2,1) backwards}
 .aa-anim .page.active .hero-stats > :nth-child(1){animation-delay:.85s}
 .aa-anim .page.active .hero-stats > :nth-child(2){animation-delay:.95s}
