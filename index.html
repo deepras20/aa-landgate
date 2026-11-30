@@ -1039,6 +1039,8 @@ footer { padding-bottom: 6rem; }
 .aa-anim .page.active .hero-content > :nth-child(3){animation-delay:.45s}
 .aa-anim .page.active .hero-content > :nth-child(4){animation-delay:.6s}
 .aa-anim .page.active .hero-content > :nth-child(5){animation-delay:.75s}
+@keyframes aaRise{from{transform:translateY(14px)}to{transform:none}}
+.aa-anim .page.active .hero-content > .hero-h1{animation:aaRise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:0s}
 .aa-anim .page.active .hero-stats > *{animation:aaFadeUp .7s cubic-bezier(.2,.7,.2,1) backwards}
 .aa-anim .page.active .hero-stats > :nth-child(1){animation-delay:.85s}
 .aa-anim .page.active .hero-stats > :nth-child(2){animation-delay:.95s}
@@ -2215,7 +2217,7 @@ footer { padding-bottom: 6rem; }
     </div>
     <p style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem;">A woman buying the same flat in her sole name would pay 5% stamp duty (₹10,00,000), for a total of ₹2,10,30,000.</p>
     <p style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem;">For under-construction properties, GST also applies on the property value: 5% for most homes, or 1% for homes that qualify as affordable housing. Ready-to-move homes with an Occupancy Certificate don’t attract GST. Always factor this in before budgeting.</p>
-    <p style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem;">Use our <a href="javascript:void(0)" onclick="showPage('tools')" style="color:var(--gold);">free stamp duty and Total Acquisition Cost calculators</a> to get an instant breakdown for any property value. Our team provides a complete cost breakdown before you sign any agreement.</p>
+    <p style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem;">Use our <a href="/#tools" onclick="showPage('tools');return false;" style="color:var(--gold);">free stamp duty and Total Acquisition Cost calculators</a> to get an instant breakdown for any property value. Our team provides a complete cost breakdown before you sign any agreement.</p>
     <button class="btn-primary" onclick="showPage('blog')">&#8592; Back to Blog</button>
   </div>
 </div>
@@ -2273,7 +2275,7 @@ footer { padding-bottom: 6rem; }
       <li>Treat any single estimate, from a person or a model, as a range rather than an exact number.</li>
     </ul>
     <div style="border-left:3px solid var(--gold);padding:1.25rem 1.5rem;background:rgba(201,168,76,0.04);margin:2rem 0;">
-      <p style="font-size:13px;color:var(--navy);line-height:1.7;"><strong style="color:var(--navy);">Not sure a price is fair?</strong> Speak to our team for free advice before you negotiate, and use our <a href="javascript:void(0)" onclick="showPage('tools')" style="color:var(--gold);">free calculators</a> to see the full cost of any property.</p>
+      <p style="font-size:13px;color:var(--navy);line-height:1.7;"><strong style="color:var(--navy);">Not sure a price is fair?</strong> Speak to our team for free advice before you negotiate, and use our <a href="/#tools" onclick="showPage('tools');return false;" style="color:var(--gold);">free calculators</a> to see the full cost of any property.</p>
     </div>
     <button class="btn-primary" onclick="showPage('blog')">&#8592; Back to Blog</button>
   </div>
