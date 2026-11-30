@@ -541,8 +541,8 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-wrap { background: var(--cream2); padding: 3.5rem 3rem 4.5rem; }
 .pd-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 2.5rem; align-items: start; }
 .pd-media { position: sticky; top: 130px; display: flex; flex-direction: column; align-items: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--border-gold); }
-.pd-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 1rem; max-width: 310px; }
-.pd-thumb { position: relative; width: 38px; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; overflow: hidden; opacity: .65; transition: all .2s; }
+.pd-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 1rem; max-width: 310px; }
+.pd-thumb { position: relative; width: 33px; aspect-ratio: 9 / 16; padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; overflow: hidden; opacity: .65; transition: all .2s; }
 .pd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-thumb.on { border-color: var(--gold); opacity: 1; }
 .pd-thumb .pd-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 16px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
@@ -630,6 +630,12 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 @media (max-width: 1024px) { .pd-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pd-yt { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; padding: 11px 18px; background: #c4302b; color: #fff; text-decoration: none; font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: background .2s; }
 .pd-yt:hover { background: #a32520; }
+.pd-table-wrap { overflow-x: auto; }
+.pd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pd-table th { font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-align: left; color: var(--navy); background: var(--gold-pale); padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--gold); }
+.pd-table td { padding: 0.75rem 0.9rem; border-bottom: 1px solid rgba(201,168,76,0.18); color: var(--text); }
+.pd-table td:first-child { font-weight: 700; color: var(--navy); }
+.pd-table td.pd-sold { color: #a12622; font-weight: 700; }
 /* Enquiry form modal */
 .np-modal { display: none; position: fixed; inset: 0; z-index: 2100; background: rgba(4,16,30,0.78); align-items: center; justify-content: center; padding: 1rem; }
 .np-modal.open { display: flex; }
@@ -3770,6 +3776,74 @@ var NEW_PROJECTS = [
                       ['photo-3.jpg', 'Terrace garden walking area', 'ARTIST’S IMPRESSION'], ['photo-4.jpg', 'Gymnasium', 'ARTIST’S IMPRESSION'],
                       ['photo-5.jpg', 'Pool with kids’ section', 'ARTIST’S IMPRESSION'], ['photo-6.jpg', 'Life-size chess', 'ARTIST’S IMPRESSION'],
                       ['photo-7.jpg', 'Kids’ play zone', 'ARTIST’S IMPRESSION']] }
+  },
+  {
+    code: 'AAL-NP-006',
+    developer: 'Sethia Infrastructure',
+    name: 'Sethia Marine View',
+    area: 'Borivali (W)',
+    location: 'Gorai Road, Gorai-2, Borivali (W)',
+    config: '1, 2 & Jodi BHK Sea-Facing Deck Apartments',
+    badge: 'NEARING POSSESSION',
+    tag: 'New Project',
+    status: 'Nearing Possession 2026',
+    headline: 'SETHIA MARINE VIEW | NEARING POSSESSION 2026 💥',
+    intro: 'A new residential development in Gorai, Borivali (West) – 1, 2 & Jodi BHK sea-facing deck apartments with unobstructed creek, waterfront and city views! ✨',
+    openLine: 'Only a few apartments left!!',
+    facts: [['Property Code', 'AAL-NP-006'], ['Developer', 'Sethia Infrastructure'],
+            ['Project Type', 'New Project · Residential'], ['Project Status', 'Nearing possession (2026)'],
+            ['Configuration', '1 & 2 BHK · Jodi options'], ['Carpet Area', '385 – 672 sq ft (with balcony)'],
+            ['Tower', 'Ground + 23 storeys'], ['Homes', 'Sea-facing deck apartments'],
+            ['Views', 'Creek, waterfront & city views'], ['Availability', 'Only a few apartments left'],
+            ['Location', 'Gorai Road, Gorai-2, Borivali (W)'], ['Landmark', 'Next to Maxus Mall'],
+            ['Pricing', 'On enquiry'], ['MahaRERA No.', 'P51800047794']],
+    highlights: [
+      ['💥', 'Nearing Possession 2026', '– only a few apartments left'],
+      ['🏡', '1, 2 & Jodi BHK', 'sea-facing deck apartments'],
+      ['🌊', 'Unobstructed Views', '– serene creek view, lifetime waterfront view and premium city view'],
+      ['🏢', 'Ground + 23 Storey Tower', 'with a striking elevation'],
+      ['🏊', '15+ Lifestyle Amenities', '– infinity pool, creek-facing gym, rooftop garden and more'],
+      ['📍', 'Next to Maxus Mall, Gorai-2', '– entertainment just 2 mins away']
+    ],
+    residences: 'Spacious 1 & 2 Bed homes with private decks, designed to feel open, comfortable and easy to live in – with natural light, thoughtful layouts and open water and city views from every home. Set beside the Gorai Creek in a peaceful neighbourhood with cleaner air, Sethia Marine View is a rare creekside residential address in Mumbai, and with possession near you can see the homes and the views for yourself.',
+    band: { title: 'Location Highlights', big: '5 mins', bigLabel: 'to a functional Metro station',
+      points: [['🚉', '<strong>Borivali Railway Station</strong> – 15 mins'],
+               ['🚇', '<strong>Functional Metro Station</strong> – 5 mins'],
+               ['🎬', '<strong>Entertainment</strong> – 2 mins'],
+               ['🏫', '<strong>Best Schools &amp; Hospitals</strong> – 10 mins'],
+               ['🛍️', '<strong>Close proximity</strong> to shopping, markets and social infrastructure']],
+      chips: ['Nearing Possession', 'Sea-Facing Decks', 'Creek View', 'Jodi Options', 'Few Homes Left'] },
+    amenities: ['Club House', 'Rooftop Infinity Pool with Cabana Seating', 'Kids’ Lagoon Pool', 'Creek-facing Gymnasium', 'Spa & Steam Room',
+                'Banquet Hall with Outdoor Dining Deck', 'Yoga & Meditation Deck', 'Rooftop Terrace Garden', 'Skydeck & Lounge', 'Gazebo',
+                'Jogging Track & Reflexology Path', 'Kids’ Play Area', 'Indoor Games Room', 'Modern Gaming Room', 'Guest Room for Visitors',
+                'Grand Entrance Lobby', 'Retail at Ground Level', 'Solar Panels'],
+    layouts: [{ title: 'Typical Floor Plan', img: 'floor-plan.jpg', caption: 'Typical floor plan, Wings A & B, with RERA carpet, open balcony and total areas per flat. Tap to enlarge.' },
+              { title: 'Terrace Plan', img: 'terrace-plan.jpg', caption: 'Rooftop amenities – swimming pool, kids’ lagoon pool, cabana, skydeck, lounge, yoga deck, gazebo, jogging track and terrace garden. Artist’s impression.' }],
+    areaTable: { title: 'Configurations & Availability', head: ['Configuration', 'Carpet Area (with balcony)', 'Availability'],
+      rows: [['1 BHK', '385 sq ft & 422 sq ft', 'Few homes left'], ['1+1 Jodi', '844 sq ft', 'Jodi possible – on enquiry'],
+             ['2 BHK', '596 – 672 sq ft', 'Sold out'], ['1+2 Jodi', '1,027 sq ft', 'Sold out']],
+      note: 'Pricing on enquiry. Availability changes quickly – connect with us for the latest inventory.' },
+    locationPoints: [['📍', '<strong>Site Address:</strong> Sethia Marine View, Gorai Road, next to Neelam Pride Hotel, Borivali (West), Mumbai – 400 092 (next to Maxus Mall, Gorai-2)'],
+                     ['🌊', '<strong>Beside the Gorai Creek</strong> – open water views in a peaceful neighbourhood'],
+                     ['🚇', '<strong>Metro station</strong> about 1.7 km away, and <strong>Borivali station</strong> about 3 km'],
+                     ['🛣️', '<strong>Proposed Coastal Road exit</strong> nearby, as shown on the developer’s location map']],
+    nearby: [['Maxus Cinema', '350 m'], ['HDFC Bank', '400 m'], ['Gorai Bus Depot', '500 m'], ['Dr. Pillai Global School', '600 m'],
+             ['Trinity Hospital', '700 m'], ['VIBGYOR Roots & Rise', '700 m'], ['Swami Vivekanand Int. School', '1.2 km'],
+             ['Mangal Murti Hospital', '1.2 km'], ['Don Bosco High School', '1.5 km'], ['Metro Station', '1.7 km'],
+             ['Borivali Station', '3 km'], ['S.V. Road', '3 km'], ['Essel World', '3.5 km'], ['Global Vipassana Pagoda', '4.1 km'],
+             ['Raghuleela Mega Mall', '4.7 km']],
+    mapQuery: 'Neelam Pride Hotel, Gorai Road, Borivali West, Mumbai',
+    mapNote: 'Distances as per the developer’s brochure; the map pin is approximate.',
+    about: { name: 'Sethia Infrastructure', text: 'Shaping real estate from Bandra to Borivali for over two decades, with a strong focus on thoughtful design and timely delivery – 25+ years of legacy, 5,000+ happy families and 15+ projects delivered.' },
+    opportunity: 'Final opportunity – limited homes remaining at Sethia Marine View!!',
+    ctaChips: ['Nearing Possession', 'Few Homes Left', 'Creek View'],
+    rera: 'P51800047794',
+    reraNote: 'Sethia Marine View is registered with MahaRERA under registration no. P51800047794. Specifications, plans and amenities are indicative and subject to revisions as per approvals.',
+    media: { dir: 'assets/listings/AAL-NP-006/', tile: 'tile.jpg',
+             photos: [['photo-1.jpg', 'Sethia Marine View tower', 'ARTIST’S IMPRESSION'], ['photo-2.jpg', 'Striking elevation', 'ARTIST’S IMPRESSION'],
+                      ['photo-3.jpg', 'Serene creek & Pagoda view', 'PHOTO'], ['photo-4.jpg', 'Open city views', 'REPRESENTATIVE IMAGE'],
+                      ['photo-5.jpg', 'Infinity pool', 'ARTIST’S IMPRESSION'], ['photo-6.jpg', 'Creek-facing gymnasium', 'REPRESENTATIVE IMAGE'],
+                      ['photo-7.jpg', 'Landscaped terrace garden', 'REPRESENTATIVE IMAGE'], ['photo-8.jpg', 'Kids’ play area', 'REPRESENTATIVE IMAGE']] }
   }
 ];
 
@@ -3974,7 +4048,15 @@ function renderProjectPage(p) {
               '<div class="pd-offer-steps">' + b.points.map(function(o) { return '<div><span>' + o[0] + '</span><span>' + o[1] + '</span></div>'; }).join('') + '</div></div>' +
               '<div class="np-chips">' + chips(b.chips) + '</div>', 'pd-offer') : '') +
         (p.amenities ? sec(npEsc(p.amenitiesTitle || 'Amenities'), '<ul class="pd-amen">' + p.amenities.map(function(a) { return '<li>' + npEsc(a) + '</li>'; }).join('') + '</ul>') : '') +
-        (p.layout ? sec(npEsc(p.layout.title || 'Master Layout'), '<div class="pd-layout"><img src="' + m.dir + p.layout.img + '" alt="' + npEsc(p.name) + ' master layout plan" loading="lazy"></div><p class="pd-map-note">' + npEsc(p.layout.caption) + '</p>') : '') +
+        (p.layouts || (p.layout ? [p.layout] : [])).map(function(l) {
+          return sec(npEsc(l.title || 'Master Layout'), '<div class="pd-layout"><a href="' + m.dir + l.img + '" target="_blank" rel="noopener"><img src="' + m.dir + l.img + '" alt="' + npEsc(p.name + ' – ' + (l.title || 'master layout plan')) + '" loading="lazy"></a></div><p class="pd-map-note">' + npEsc(l.caption) + '</p>');
+        }).join('') +
+        (p.areaTable ? sec(npEsc(p.areaTable.title || 'Configurations & Availability'), '<div class="pd-table-wrap"><table class="pd-table"><thead><tr>' +
+          p.areaTable.head.map(function(h) { return '<th>' + npEsc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          p.areaTable.rows.map(function(r) { return '<tr>' + r.map(function(c, i) {
+            var sold = i === r.length - 1 && /sold out/i.test(c);
+            return '<td' + (sold ? ' class="pd-sold"' : '') + '>' + npEsc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table></div>' + (p.areaTable.note ? '<p class="pd-map-note">' + npEsc(p.areaTable.note) + '</p>' : '')) : '') +
         (p.units ? sec('Unit Plans &amp; Carpet Areas', '<div class="pd-units">' + p.units.list.map(function(u) {
             return '<a class="pd-unit" href="' + m.dir + u[4] + '" target="_blank" rel="noopener"><span class="pd-unit-img"><img src="' + m.dir + u[4] + '" alt="' + npEsc(p.name + ' ' + u[0] + ' flat ' + u[1] + ' ' + u[2] + ' plan') + '" loading="lazy"></span>' +
               '<span class="pd-unit-cfg">' + npEsc(u[2]) + '</span><span class="pd-unit-meta">' + npEsc(u[0]) + (u[1] ? ' · Flat ' + npEsc(u[1]) : '') + '</span><span class="pd-unit-area">' + npEsc(u[3]) + ' sq ft <small>RERA carpet</small></span></a>';
@@ -4434,6 +4516,7 @@ var SEARCH_INDEX = [
   { tag: 'Resale', title: 'Spacious 2 BHK – Beverly Park (AAL-RS-002)', sub: 'Beverly Park, Mira Road (E) · 2 BHK · 1,024 sq ft · near Seven Eleven Club', page: 'project/AAL-RS-002' },
   { tag: 'Resale', title: 'Celebrity Versova Luxury Residence (AAL-RS-001)', sub: 'Versova, Mumbai · 2,400 sq ft · Fully furnished · Sea view', page: 'project/AAL-RS-001' },
   { tag: 'New Project', title: 'Sonam Mira Crest (AAL-NP-005)', sub: 'Kashigaon, Mira Road (E) · 2 BHK · OC received · Ready to move', page: 'project/AAL-NP-005' },
+  { tag: 'New Project', title: 'Sethia Marine View (AAL-NP-006)', sub: 'Gorai Road, Borivali (W) · 1, 2 & Jodi BHK sea-facing decks · Nearing possession 2026', page: 'project/AAL-NP-006' },
   { tag: 'New Project', title: 'House of Hiranandani – New Launch (AAL-NP-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-NP-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
