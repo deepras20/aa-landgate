@@ -1,0 +1,756 @@
+<!-- Source for the static /listings/ /about/ /services/ /faq/ /blog/ pages.
+     Edited here, NOT in index.html (those sections redirect to their own pages).
+     tools/build_static.py injects this into index.html while building. -->
+<div id="listings-page" class="page">
+
+  <!-- Page Header -->
+  <div class="page-header" style="padding-top:7rem;">
+    <span class="section-tag-light">Available Properties</span>
+    <h1>Property Listings</h1>
+    <p>Explore residential and commercial properties across Mumbai, Thane, Navi Mumbai &amp; Mira-Bhayandar — all RERA verified, all transparently presented.</p>
+  </div>
+
+  <!-- Listings Content -->
+  <div class="listings-content">
+    <div class="listings-inner">
+
+      <!-- Listing categories -->
+      <div class="cat-tabs" role="tablist">
+        <button class="cat-tab active" id="cat-tab-luxury" role="tab" aria-selected="true" aria-controls="cat-luxury" onclick="showListingCat('luxury')">Luxury Collection<span class="cat-tab-count" id="lx-count">1</span></button>
+        <button class="cat-tab" id="cat-tab-new" role="tab" aria-selected="false" aria-controls="cat-new" onclick="showListingCat('new')">New Projects<span class="cat-tab-count" id="np-count">1</span></button>
+        <button class="cat-tab" id="cat-tab-resale" role="tab" aria-selected="false" aria-controls="cat-resale" onclick="showListingCat('resale')">Resale<span class="cat-tab-count" id="rs-count">1</span></button>
+      </div>
+
+      <!-- ================= LUXURY COLLECTION =================
+           Tiles are generated from LUXURY_LISTINGS (see script: "LUXURY COLLECTION DATA"). -->
+      <div class="cat-panel" id="cat-luxury" role="tabpanel" aria-labelledby="cat-tab-luxury">
+        <p class="np-intro">Tap a residence to view complete details, photos &amp; video.</p>
+        <div class="np-tiles" id="lx-tiles"></div>
+      </div><!-- /cat-luxury -->
+
+      <!-- ================= NEW PROJECTS =================
+           Tiles are generated from NEW_PROJECTS (see script: "NEW PROJECTS DATA").
+           To add a project: add one entry there + its media folder assets/listings/<CODE>/ -->
+      <div class="cat-panel" id="cat-new" role="tabpanel" aria-labelledby="cat-tab-new" hidden>
+        <p class="np-intro">Tap a project to view complete details, photos &amp; video.</p>
+        <div class="np-tiles" id="np-tiles"></div>
+      </div><!-- /cat-new -->
+
+      <!-- ================= RESALE ================= -->
+      <!-- ================= RESALE =================
+           Tiles are generated from RESALE_LISTINGS (see script: "RESALE LISTINGS DATA"). -->
+      <div class="cat-panel" id="cat-resale" role="tabpanel" aria-labelledby="cat-tab-resale" hidden>
+        <p class="np-intro">Tap a property to view complete details, photos &amp; video.</p>
+        <div class="np-tiles" id="rs-tiles"></div>
+      </div><!-- /cat-resale -->
+
+      <!-- Add Listing CTA for admin -->
+      <div style="text-align:center;margin-top:3rem;padding:2.5rem;background:#fff;border:1px solid var(--border-gold);">
+        <div class="section-eyebrow" style="justify-content:center;margin-bottom:1rem;">List Your Property With Us</div>
+        <h2 class="section-h2-dark" style="margin-bottom:1rem;">Want to Add a Property to This Page?</h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--muted);max-width:520px;margin:0 auto 1.5rem;font-style:italic;">Send us your property photos, videos and details — we'll list it here for maximum visibility.</p>
+        <button class="btn-primary" onclick="showPage('contact')" style="background:var(--navy);color:var(--gold);">Contact Us to List Your Property</button>
+      </div>
+
+    </div><!-- /listings-inner -->
+  </div><!-- /listings-content -->
+
+  <!-- Footer injected via JS -->
+</div>
+<div id="about-page" class="page">
+  <div class="page-header" style="padding-top:5.5rem;">
+    <span class="section-tag-light">Our Story</span>
+    <h1>About A&amp;A Landgate</h1>
+    <p>A new-generation real estate consultancy built on trust, transparency and genuine care for every client.</p>
+  </div>
+
+  <!-- Intro -->
+  <div class="about-section" style="background:#fff;">
+    <div class="about-inner">
+      <div class="about-intro-grid">
+        <div class="about-visual">
+          <div class="about-visual-bg-ring" style="width:200px;height:200px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+          <div class="about-visual-bg-ring" style="width:310px;height:310px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.5;"></div>
+          <div class="about-visual-inner">
+            <span class="big-num">100%</span>
+            <span class="big-label">Transparency</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="about-tag">Who We Are</span>
+          <h2>Real Estate Advice for Every Budget</h2>
+          <p>A&amp;A Landgate is a Maharashtra-based real estate consultancy helping people buy, sell and invest in property at every budget — from affordable first homes to premium residences, shops, offices and plots across the Mumbai Metropolitan Region.</p>
+          <p>We are an experienced team of real estate professionals. Every client gets our full attention, from the first call to registration. We combine RERA-verified dealings with practical, on-ground knowledge of the Mumbai market and a professional, process-driven approach brought from the Real Estate Best Practices.</p>
+          <p>Our goal is simple — to earn your trust one honest deal at a time, so that you come back to us, and send your family and friends too.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vision & Mission -->
+  <div class="vm-section">
+    <div class="vm-inner">
+      <div class="section-eyebrow" style="margin-bottom:2.5rem;">Our Direction</div>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <h3>Our Vision</h3>
+          <p>To become the first truly professional and globally recognised real estate consultancy to emerge from Maharashtra — setting standards of excellence that inspire the industry across India and beyond.</p>
+          <p style="margin-top:1rem;">We aim to be the first truly respected, globally aspirational real estate advisory firm from Maharashtra, known for integrity, precision, and client-first outcomes.</p>
+        </div>
+        <div class="vm-card">
+          <h3>Our Mission</h3>
+          <p>To make buying and selling property simple, fair and stress-free for everyone — combining data-backed price guidance, RERA-verified dealings and complete transparency in every transaction, whatever the budget.</p>
+          <p style="margin-top:1rem;">As urbanisation and rising household incomes drive demand for quality real estate, we are here to help first-time buyers, growing families, investors and businesses find the right property in Maharashtra at the right price.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credentials strip -->
+  <div style="background:var(--navy);padding:3rem;text-align:center;border-top:1px solid var(--border-gold);">
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;">
+      <div class="badge-item">MahaRERA &middot; Certified Advisors</div>
+      <div class="badge-item">Mumbai &middot; Thane &middot; Navi Mumbai</div>
+    </div>
+    <p style="margin-top:1.5rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#fff;">Headquartered in Mumbai. Serving the Heart of Maharashtra.</p>
+  </div>
+</div>
+<div id="blog-page" class="page">
+  <div class="page-header" style="padding-top:5.5rem;">
+    <span class="section-tag-light">Insights &amp; Updates</span>
+    <h1>Real Estate Blog</h1>
+    <p>Expert perspectives on Maharashtra's property market — from our advisors to you.</p>
+  </div>
+  <div class="blog-content">
+    <div class="blog-inner">
+      <div class="blog-grid">
+
+        <!-- Card 10 -->
+        <a href="/blog/property-documents-checklist-maharashtra/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bgb10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1a3a60"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bgb10)"/>
+              <!-- Document stack illustration -->
+              <rect x="230" y="52" width="88" height="112" rx="3" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1.2"/>
+              <rect x="220" y="44" width="88" height="112" rx="3" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="1.2"/>
+              <rect x="210" y="36" width="88" height="112" rx="3" fill="rgba(10,22,40,0.9)" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+              <!-- Lines on front document -->
+              <line x1="223" y1="58" x2="285" y2="58" stroke="rgba(201,168,76,0.5)" stroke-width="1.2"/>
+              <line x1="223" y1="70" x2="285" y2="70" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <line x1="223" y1="82" x2="285" y2="82" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <line x1="223" y1="94" x2="265" y2="94" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <!-- Checkmarks on document -->
+              <circle cx="223" cy="112" r="5" fill="none" stroke="rgba(126,214,160,0.7)" stroke-width="1.2"/>
+              <polyline points="219,112 222,115 227,109" fill="none" stroke="rgba(126,214,160,0.9)" stroke-width="1.3"/>
+              <circle cx="223" cy="126" r="5" fill="none" stroke="rgba(126,214,160,0.7)" stroke-width="1.2"/>
+              <polyline points="219,126 222,129 227,123" fill="none" stroke="rgba(126,214,160,0.9)" stroke-width="1.3"/>
+              <line x1="232" y1="112" x2="280" y2="112" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <line x1="232" y1="126" x2="270" y2="126" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <!-- Left side: scale of justice icon, simplified -->
+              <line x1="110" y1="55" x2="110" y2="150" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+              <line x1="85" y1="75" x2="135" y2="75" stroke="rgba(201,168,76,0.5)" stroke-width="1.5"/>
+              <line x1="85" y1="75" x2="75" y2="105" stroke="rgba(201,168,76,0.4)" stroke-width="1.2"/>
+              <line x1="135" y1="75" x2="145" y2="105" stroke="rgba(201,168,76,0.4)" stroke-width="1.2"/>
+              <ellipse cx="110" cy="105" rx="25" ry="4" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+              <text x="200" y="175" font-family="Georgia,serif" font-size="10" fill="rgba(201,168,76,0.6)" text-anchor="middle" letter-spacing="2">LEGAL CHECKLIST</text>
+              <line x1="60" y1="168" x2="340" y2="168" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Legal Guide</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Top 7 Documents to Check Before Signing a Property Agreement in Maharashtra</h3>
+            <p class="blog-excerpt">Before you sign anything, verify these documents — title deed, RERA certificate, encumbrance certificate, OC, NOCs and more.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Nov 2026 &middot; 6 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 9 -->
+        <a href="/blog/society-maintenance-corpus-sinking-fund-mumbai/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bgb9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1a3a60"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bgb9)"/>
+              <!-- Building with coin stack illustration -->
+              <rect x="140" y="80" width="120" height="90" rx="2" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1.5"/>
+              <rect x="150" y="95" width="20" height="20" rx="1" fill="rgba(201,168,76,0.25)"/>
+              <rect x="180" y="95" width="20" height="20" rx="1" fill="rgba(201,168,76,0.25)"/>
+              <rect x="210" y="95" width="20" height="20" rx="1" fill="rgba(201,168,76,0.25)"/>
+              <rect x="150" y="125" width="20" height="20" rx="1" fill="rgba(201,168,76,0.18)"/>
+              <rect x="180" y="125" width="20" height="45" rx="1" fill="rgba(201,168,76,0.3)"/>
+              <rect x="210" y="125" width="20" height="20" rx="1" fill="rgba(201,168,76,0.18)"/>
+              <ellipse cx="295" cy="130" rx="22" ry="8" fill="rgba(201,168,76,0.3)"/>
+              <rect x="273" y="104" width="44" height="26" rx="0" fill="rgba(201,168,76,0.18)"/>
+              <ellipse cx="295" cy="104" rx="22" ry="8" fill="rgba(201,168,76,0.4)"/>
+              <ellipse cx="295" cy="96" rx="22" ry="8" fill="rgba(201,168,76,0.3)"/>
+              <ellipse cx="295" cy="88" rx="22" ry="8" fill="rgba(201,168,76,0.45)"/>
+              <text x="200" y="52" font-family="Georgia,serif" font-size="11" fill="rgba(201,168,76,0.75)" text-anchor="middle" letter-spacing="2">SOCIETY FINANCES</text>
+              <line x1="80" y1="170" x2="320" y2="170" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Buyer Guide</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Society Maintenance Charges, Corpus Fund &amp; Sinking Fund — What Buyers Should Know</h3>
+            <p class="blog-excerpt">A flat's price is only the beginning. Know the ongoing society costs before you sign.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Nov 2026 &middot; 5 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 8 -->
+        <a href="/blog/carpet-area-built-up-super-built-up-area/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bgb8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1a3a60"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bgb8)"/>
+              <!-- Floor plan outline (super built-up) -->
+              <rect x="40" y="30" width="220" height="140" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <!-- Built-up area -->
+              <rect x="55" y="45" width="190" height="110" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+              <!-- Carpet area (inner) -->
+              <rect x="70" y="58" width="160" height="84" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="2"/>
+              <!-- Measurement arrows: width -->
+              <line x1="70" y1="155" x2="230" y2="155" stroke="#C9A84C" stroke-width="1.2"/>
+              <polygon points="70,152 70,158 63,155" fill="#C9A84C"/>
+              <polygon points="230,152 230,158 237,155" fill="#C9A84C"/>
+              <text x="150" y="168" font-size="8" fill="#C9A84C" font-family="sans-serif" text-anchor="middle">Carpet Area</text>
+              <!-- Labels -->
+              <text x="150" y="102" font-size="9" fill="#C9A84C" font-family="sans-serif" text-anchor="middle" font-weight="bold">Carpet Area</text>
+              <text x="150" y="115" font-size="7.5" fill="rgba(255,255,255,0.45)" font-family="sans-serif" text-anchor="middle">Usable living space</text>
+              <!-- Right side legend -->
+              <rect x="278" y="38" width="10" height="8" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="293" y="46" font-size="7.5" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Super Built-Up</text>
+              <rect x="278" y="56" width="10" height="8" fill="rgba(201,168,76,0.07)" stroke="rgba(201,168,76,0.55)" stroke-width="1"/>
+              <text x="293" y="64" font-size="7.5" fill="rgba(255,255,255,0.4)" font-family="sans-serif">Built-Up Area</text>
+              <rect x="278" y="74" width="10" height="8" fill="rgba(201,168,76,0.12)" stroke="#C9A84C" stroke-width="1.5"/>
+              <text x="293" y="82" font-size="7.5" fill="#C9A84C" font-family="sans-serif">Carpet Area</text>
+              <!-- RERA badge -->
+              <rect x="278" y="100" width="90" height="22" rx="3" fill="rgba(46,125,50,0.15)" stroke="rgba(46,125,50,0.5)" stroke-width="1"/>
+              <text x="323" y="115" font-size="8" fill="#7ed6a0" font-family="sans-serif" text-anchor="middle" font-weight="bold">RERA Mandated</text>
+              <!-- Title text -->
+              <text x="20" y="183" font-size="10" fill="rgba(255,255,255,0.5)" font-family="sans-serif">Know before you buy</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Buyer Guide</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">What Is Carpet Area, Built-Up Area &amp; Super Built-Up Area? Explained Simply</h3>
+            <p class="blog-excerpt">These three measurements decide the real size of your flat — and knowing the difference could save you lakhs on your next property purchase.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Nov 2026 &middot; 5 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 7 -->
+        <a href="/blog/mumbai-metro-expansion-property-prices-2026/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bgb7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1a2d50"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bgb7)"/>
+              <!-- Metro line routes -->
+              <line x1="20" y1="90" x2="380" y2="90" stroke="#C9A84C" stroke-width="3" opacity="0.85"/>
+              <line x1="140" y1="30" x2="260" y2="160" stroke="rgba(226,201,126,0.45)" stroke-width="2.5"/>
+              <!-- Station circles on main line -->
+              <circle cx="60"  cy="90" r="7" fill="#0a1628" stroke="#C9A84C" stroke-width="2.5"/>
+              <circle cx="150" cy="90" r="8" fill="#C9A84C"/>
+              <circle cx="240" cy="90" r="7" fill="#0a1628" stroke="#C9A84C" stroke-width="2.5"/>
+              <circle cx="330" cy="90" r="7" fill="#0a1628" stroke="#E2C97E" stroke-width="2"/>
+              <!-- Station labels -->
+              <text x="38"  y="110" font-size="8" fill="rgba(255,255,255,0.45)" font-family="sans-serif">Mira Rd</text>
+              <text x="128" y="110" font-size="8" fill="#C9A84C" font-family="sans-serif">Dahisar</text>
+              <text x="218" y="110" font-size="8" fill="rgba(255,255,255,0.45)" font-family="sans-serif">Andheri</text>
+              <text x="318" y="110" font-size="8" fill="rgba(255,255,255,0.45)" font-family="sans-serif">BKC</text>
+              <!-- Price growth label -->
+              <text x="20" y="25" font-size="11" fill="#7ed6a0" font-family="sans-serif" font-weight="bold">Metro Line 9</text>
+              <text x="20" y="39" font-size="8"  fill="rgba(255,255,255,0.35)" font-family="sans-serif">Dahisar to Mira Rd</text>
+              <!-- Simplified train icon -->
+              <rect x="145" y="135" width="110" height="36" rx="5" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+              <rect x="155" y="143" width="20" height="12" rx="2" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+              <rect x="183" y="143" width="20" height="12" rx="2" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+              <rect x="211" y="143" width="20" height="12" rx="2" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+              <!-- Subtle grid lines -->
+              <line x1="20" y1="140" x2="380" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              <line x1="20" y1="60"  x2="380" y2="60"  stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Investment</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Mumbai Metro Expansion and Its Impact on Property Prices in 2026</h3>
+            <p class="blog-excerpt">How Mumbai's rapidly growing metro network is redrawing the city's real estate map — and which corridors offer the best investment opportunity right now.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Nov 2026 &middot; 6 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 1 -->
+        <a href="/blog/mumbai-real-estate-prices-q1-2025/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1a3a60"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg1)"/>
+              <!-- Bar chart graph -->
+              <rect x="40" y="120" width="30" height="60" fill="#C9A84C" opacity="0.7" rx="2"/>
+              <rect x="90" y="95" width="30" height="85" fill="#C9A84C" opacity="0.8" rx="2"/>
+              <rect x="140" y="75" width="30" height="105" fill="#C9A84C" opacity="0.9" rx="2"/>
+              <rect x="190" y="55" width="30" height="125" fill="#C9A84C" rx="2"/>
+              <rect x="240" y="40" width="30" height="140" fill="#E2C97E" rx="2"/>
+              <rect x="290" y="25" width="30" height="155" fill="#E2C97E" rx="2"/>
+              <!-- Trend line -->
+              <polyline points="55,120 105,95 155,75 205,55 255,40 305,25" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4,3" opacity="0.5"/>
+              <!-- Grid lines -->
+              <line x1="30" y1="60" x2="370" y2="60" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="30" y1="100" x2="370" y2="100" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="30" y1="140" x2="370" y2="140" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="20" y="185" font-size="9" fill="rgba(255,255,255,0.3)" font-family="sans-serif">2020</text>
+              <text x="280" y="185" font-size="9" fill="rgba(255,255,255,0.3)" font-family="sans-serif">2025</text>
+              <text x="30" y="20" font-size="10" fill="#C9A84C" font-family="sans-serif" font-weight="bold">Q1 2025 Snapshot</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Market Trends</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Mumbai Real Estate Prices: Q1 2025 Report</h3>
+            <p class="blog-excerpt">How MMR’s housing market moved in Q1 2025 using ANAROCK data, what happened next, and what it means for buyers today.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Updated Nov 2026 &middot; 5 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="/blog/buying-flat-mumbai-checklist/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f1525"/><stop offset="100%" stop-color="#1a2545"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg2)"/>
+              <!-- Checklist illustration -->
+              <rect x="80" y="30" width="240" height="145" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+              <rect x="80" y="30" width="240" height="22" rx="4" fill="rgba(201,168,76,0.15)"/>
+              <text x="100" y="46" font-size="11" fill="#C9A84C" font-family="sans-serif" font-weight="bold">Property Checklist</text>
+              <g fill="none" stroke="#7ed6a0" stroke-width="2">
+                <rect x="96" y="65" width="14" height="14" rx="2"/>
+                <polyline points="98,72 101,75 108,68"/>
+                <rect x="96" y="90" width="14" height="14" rx="2"/>
+                <polyline points="98,97 101,100 108,93"/>
+                <rect x="96" y="115" width="14" height="14" rx="2"/>
+                <polyline points="98,122 101,125 108,118"/>
+              </g>
+              <rect x="96" y="140" width="14" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+              <text x="118" y="76" font-size="10" fill="rgba(255,255,255,0.65)" font-family="sans-serif">RERA Certificate Verified</text>
+              <text x="118" y="101" font-size="10" fill="rgba(255,255,255,0.65)" font-family="sans-serif">OC / CC Documents</text>
+              <text x="118" y="126" font-size="10" fill="rgba(255,255,255,0.65)" font-family="sans-serif">Title &amp; Encumbrance Clear</text>
+              <text x="118" y="151" font-size="10" fill="rgba(255,255,255,0.35)" font-family="sans-serif">Builder Reputation Check</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Home Buying</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">10 Things to Check Before Buying a Flat in Mumbai</h3>
+            <p class="blog-excerpt">From RERA registration to OC certificates — your definitive checklist before signing any property agreement in Maharashtra.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Apr 2025 &middot; 7 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="/blog/invest-mumbai-property-2025/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1e30"/><stop offset="100%" stop-color="#153050"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg3)"/>
+              <!-- Investment growth curve -->
+              <path d="M40,160 C80,155 120,145 160,120 C200,95 240,60 360,25" fill="none" stroke="#C9A84C" stroke-width="3"/>
+              <path d="M40,160 C80,155 120,145 160,120 C200,95 240,60 360,25 L360,175 L40,175Z" fill="rgba(201,168,76,0.08)"/>
+              <!-- ROI markers -->
+              <circle cx="160" cy="120" r="5" fill="#C9A84C"/>
+              <circle cx="260" cy="72" r="5" fill="#E2C97E"/>
+              <circle cx="360" cy="25" r="6" fill="#fff" stroke="#C9A84C" stroke-width="2"/>
+              <!-- Labels -->
+              <text x="162" y="114" font-size="9" fill="#C9A84C" font-family="sans-serif">2022</text>
+              <text x="262" y="66" font-size="9" fill="#E2C97E" font-family="sans-serif">2024</text>
+              <text x="342" y="20" font-size="9" fill="#fff" font-family="sans-serif">2025</text>
+              <!-- Grid -->
+              <line x1="40" y1="175" x2="370" y2="175" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <line x1="40" y1="130" x2="370" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              <text x="40" y="190" font-size="9" fill="rgba(255,255,255,0.3)" font-family="sans-serif">2020</text>
+              <text x="348" y="190" font-size="9" fill="rgba(255,255,255,0.3)" font-family="sans-serif">2025</text>
+              <text x="30" y="20" font-size="10" fill="#7ed6a0" font-family="sans-serif" font-weight="bold">Nov 2026 Update</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Investment</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Is Now a Good Time to Invest in Mumbai Property? (2026 Update)</h3>
+            <p class="blog-excerpt">Interest rates, sales and price trends, and new metro lines: our late-2026 look at whether now is a good time to invest in the Mumbai region.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Updated Nov 2026 &middot; 6 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="/blog/stamp-duty-registration-maharashtra/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101808"/><stop offset="100%" stop-color="#1a2c10"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg4)"/>
+              <!-- Document / legal illustration -->
+              <rect x="100" y="20" width="200" height="160" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+              <rect x="100" y="20" width="200" height="28" rx="4" fill="rgba(201,168,76,0.12)"/>
+              <text x="120" y="39" font-size="10" fill="#C9A84C" font-family="sans-serif" font-weight="bold">Stamp Duty &amp; Registration</text>
+              <!-- Pie chart -->
+              <circle cx="200" cy="115" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="45"/>
+              <circle cx="200" cy="115" r="45" fill="none" stroke="#C9A84C" stroke-width="12" stroke-dasharray="85 198" stroke-dashoffset="0" opacity="0.85"/>
+              <circle cx="200" cy="115" r="45" fill="none" stroke="#5a9fc8" stroke-width="12" stroke-dasharray="50 198" stroke-dashoffset="-85" opacity="0.7"/>
+              <circle cx="200" cy="115" r="45" fill="none" stroke="#7ed6a0" stroke-width="12" stroke-dasharray="63 198" stroke-dashoffset="-135" opacity="0.6"/>
+              <text x="195" y="119" font-size="10" fill="#fff" font-family="sans-serif" text-anchor="middle" font-weight="bold">Total</text>
+              <text x="195" y="130" font-size="8" fill="rgba(255,255,255,0.5)" font-family="sans-serif" text-anchor="middle">Cost</text>
+              <!-- Legend -->
+              <rect x="115" y="168" width="8" height="8" fill="#C9A84C" rx="1"/>
+              <text x="128" y="176" font-size="8" fill="rgba(255,255,255,0.55)" font-family="sans-serif">Stamp 6%</text>
+              <rect x="175" y="168" width="8" height="8" fill="#5a9fc8" rx="1"/>
+              <text x="188" y="176" font-size="8" fill="rgba(255,255,255,0.55)" font-family="sans-serif">Reg 1%</text>
+              <rect x="230" y="168" width="8" height="8" fill="#7ed6a0" rx="1"/>
+              <text x="243" y="176" font-size="8" fill="rgba(255,255,255,0.55)" font-family="sans-serif">GST</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">Legal Guide</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Understanding Stamp Duty and Registration Charges</h3>
+            <p class="blog-excerpt">A jargon-free guide to stamp duty rates, registration fees, and calculating your total acquisition cost in Maharashtra.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Updated Nov 2026 &middot; 4 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="/blog/nri-guide-buying-property-india/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#15100a"/><stop offset="100%" stop-color="#2a200f"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg5)"/>
+              <!-- Globe / world map suggestion -->
+              <circle cx="200" cy="100" r="70" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+              <circle cx="200" cy="100" r="50" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+              <ellipse cx="200" cy="100" rx="35" ry="70" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+              <line x1="130" y1="100" x2="270" y2="100" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+              <line x1="200" y1="30" x2="200" y2="170" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+              <!-- Location pins -->
+              <circle cx="200" cy="100" r="6" fill="#C9A84C"/>
+              <circle cx="165" cy="75" r="5" fill="#5a9fc8" opacity="0.8"/>
+              <circle cx="240" cy="85" r="5" fill="#7ed6a0" opacity="0.8"/>
+              <circle cx="175" cy="130" r="4" fill="#e08060" opacity="0.8"/>
+              <!-- Connecting lines -->
+              <line x1="200" y1="100" x2="165" y2="75" stroke="rgba(90,159,200,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="200" y1="100" x2="240" y2="85" stroke="rgba(126,214,160,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
+              <line x1="200" y1="100" x2="175" y2="130" stroke="rgba(224,128,96,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
+              <!-- Labels -->
+              <text x="115" y="72" font-size="8" fill="rgba(90,159,200,0.9)" font-family="sans-serif">Dubai</text>
+              <text x="245" y="82" font-size="8" fill="rgba(126,214,160,0.9)" font-family="sans-serif">USA</text>
+              <text x="150" y="140" font-size="8" fill="rgba(224,128,96,0.9)" font-family="sans-serif">UK</text>
+              <text x="193" y="97" font-size="8" fill="#C9A84C" font-family="sans-serif" font-weight="bold">MUM</text>
+              <text x="30" y="25" font-size="10" fill="#C9A84C" font-family="sans-serif" font-weight="bold">NRI Property Investment Guide</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">NRI Guide</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">Complete NRI Guide to Buying Property in India</h3>
+            <p class="blog-excerpt">FEMA regulations, repatriation rules, and the best locations for NRI investment in Mumbai — everything you need to know.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Jan 2025 &middot; 8 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="/blog/ai-real-estate-valuation-india/" class="blog-card" style="display:block;text-decoration:none;color:inherit;">
+          <div class="blog-img" style="position:relative;overflow:hidden;height:200px;">
+            <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              <defs><linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f0818"/><stop offset="100%" stop-color="#1e1230"/></linearGradient></defs>
+              <rect width="400" height="200" fill="url(#bg6)"/>
+              <!-- AI neural network visual -->
+              <circle cx="80" cy="60" r="8" fill="rgba(201,168,76,0.3)" stroke="#C9A84C" stroke-width="1"/>
+              <circle cx="80" cy="100" r="8" fill="rgba(201,168,76,0.3)" stroke="#C9A84C" stroke-width="1"/>
+              <circle cx="80" cy="140" r="8" fill="rgba(201,168,76,0.3)" stroke="#C9A84C" stroke-width="1"/>
+              <circle cx="180" cy="45" r="8" fill="rgba(90,159,200,0.4)" stroke="#5a9fc8" stroke-width="1"/>
+              <circle cx="180" cy="85" r="8" fill="rgba(90,159,200,0.4)" stroke="#5a9fc8" stroke-width="1"/>
+              <circle cx="180" cy="125" r="8" fill="rgba(90,159,200,0.4)" stroke="#5a9fc8" stroke-width="1"/>
+              <circle cx="180" cy="155" r="8" fill="rgba(90,159,200,0.4)" stroke="#5a9fc8" stroke-width="1"/>
+              <circle cx="290" cy="70" r="10" fill="rgba(126,214,160,0.4)" stroke="#7ed6a0" stroke-width="1.5"/>
+              <circle cx="290" cy="130" r="10" fill="rgba(126,214,160,0.4)" stroke="#7ed6a0" stroke-width="1.5"/>
+              <circle cx="360" cy="100" r="12" fill="rgba(201,168,76,0.5)" stroke="#C9A84C" stroke-width="2"/>
+              <!-- Connections -->
+              <g stroke="rgba(201,168,76,0.15)" stroke-width="1" fill="none">
+                <line x1="88" y1="60" x2="172" y2="45"/><line x1="88" y1="60" x2="172" y2="85"/>
+                <line x1="88" y1="100" x2="172" y2="85"/><line x1="88" y1="100" x2="172" y2="125"/>
+                <line x1="88" y1="140" x2="172" y2="125"/><line x1="88" y1="140" x2="172" y2="155"/>
+                <line x1="188" y1="45" x2="280" y2="70"/><line x1="188" y1="85" x2="280" y2="70"/>
+                <line x1="188" y1="125" x2="280" y2="130"/><line x1="188" y1="155" x2="280" y2="130"/>
+                <line x1="300" y1="70" x2="348" y2="100"/><line x1="300" y1="130" x2="348" y2="100"/>
+              </g>
+              <text x="348" y="104" font-size="9" fill="#C9A84C" font-family="sans-serif" text-anchor="middle" font-weight="bold">AI</text>
+              <text x="30" y="185" font-size="10" fill="#C9A84C" font-family="sans-serif" font-weight="bold">Data-Driven Pricing</text>
+            </svg>
+            <span class="blog-cat" style="position:absolute;bottom:12px;left:12px;">AI &amp; Technology</span>
+          </div>
+          <div class="blog-body">
+            <h3 class="blog-title">How AI Is Transforming Real Estate Valuation in India</h3>
+            <p class="blog-excerpt">How data and automated valuation models are making property prices in India more transparent, and how to check a fair price before you buy.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="blog-meta">Updated Nov 2026 &middot; 5 min read</span>
+              <span style="font-size:11px;color:var(--gold);cursor:pointer;letter-spacing:1px;">Read More &#8594;</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div id="faq-page" class="page">
+  <div class="page-header" style="padding-top:5.5rem;background:var(--navy);">
+    <span class="section-tag-light">Got Questions?</span>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about working with A&amp;A Landgate.</p>
+  </div>
+  <div class="faq-content">
+    <div class="faq-list" style="padding-top:3rem;">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Who is the best real estate agent in Mira Road? <span class="faq-icon">+</span></div><div class="faq-a">A&amp;A Landgate, based at Poonam Sagar Complex, Mira Road East, is Mira Road's most trusted RERA-registered real estate agency. We have helped hundreds of families buy their first home and investors build portfolios in Mira Road East, Mira-Bhayandar and the wider Mumbai Metropolitan Region. We offer expert advice, RERA-verified listings and 0% brokerage on new project bookings. Call us on +91 96532 36410 to speak directly with a senior consultant.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Who is the best property agent in Mumbai? <span class="faq-icon">+</span></div><div class="faq-a">A&amp;A Landgate is one of Mumbai's most trusted RERA-registered real estate consultancies. With our office in Mira Road East and expertise across Mumbai, Thane and Navi Mumbai, we provide honest, data-backed property advice for buyers, sellers and investors at every budget. We work exclusively with RERA-compliant projects and title-verified resale properties, and we charge 0% brokerage on new project bookings to buyers.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I start looking for a property? <span class="faq-icon">+</span></div><div class="faq-a">Simply fill out our enquiry form or call us directly. One of our senior consultants will get in touch within 24 hours to understand your requirements and schedule site visits at your convenience — anywhere in Mumbai, Thane, or Navi Mumbai.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What documents are required to buy a property? <span class="faq-icon">+</span></div><div class="faq-a">Typically you will need: PAN Card, Aadhaar Card, 6-month bank statements, latest salary slips (if salaried) or IT returns (if self-employed), and passport-size photographs. Our team will guide you through the complete documentation process at every step.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How much brokerage do you charge? <span class="faq-icon">+</span></div><div class="faq-a">We charge based on the projects and complexities from Buyer and Seller. For new project bookings, the brokerage is paid by the developer — so there is no charge to the buyer.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can you help with home loan assistance? <span class="faq-icon">+</span></div><div class="faq-a">Yes. We have tie-ups with leading banks and NBFCs including HDFC, SBI, ICICI, and Axis Bank. Our team can help you compare loan offers and get pre-approval, ensuring you secure the best interest rate possible for your profile.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is the difference between OC and CC? <span class="faq-icon">+</span></div><div class="faq-a">CC (Commencement Certificate) is issued by the municipal authority allowing construction to begin. OC (Occupancy Certificate) is issued after construction is complete, confirming the building is safe for occupation. We always verify OC status before recommending any property to our clients.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you handle properties outside Mumbai? <span class="faq-icon">+</span></div><div class="faq-a">We specialise in the entire Mumbai Metropolitan Region — including Thane, Navi Mumbai, Bhayandar, Mira Road, Virar, and surrounding areas. We also advise on select Maharashtra properties in Pune, Nashik, and premium Goa locations.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does the property registration process take? <span class="faq-icon">+</span></div><div class="faq-a">Once all documents are in order and stamp duty is paid, the registration appointment at the sub-registrar's office typically happens within 1–2 weeks. The entire process from agreement to registration usually takes 4–8 weeks, and our team manages every step.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can NRIs buy property in India through you? <span class="faq-icon">+</span></div><div class="faq-a">Absolutely. We have extensive experience assisting NRI and PIO clients with property purchases in India. We handle the entire process remotely in coordination with your NRE/NRO banking requirements, fully compliant with FEMA guidelines — keeping you informed at every stage.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What makes A&amp;A Landgate different from other brokers? <span class="faq-icon">+</span></div><div class="faq-a">Three things: we serve every budget with the same care, we work only with RERA-registered projects and title-checked properties, and we back our price advice with real registration data. You work directly with an experienced team of real estate professionals. We are not just brokers — we are your trusted business partners and consultants.</div></div>
+    </div>
+  </div>
+</div>
+<div id="services-page" class="page" style="background: var(--navy); min-height: 100vh;">
+
+  <!-- HERO BANNER -->
+  <div style="position:relative; height:420px; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center;">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80&auto=format&fit=crop" alt="Mumbai skyline" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;">
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(11,31,58,0.6) 0%, rgba(11,31,58,0.95) 100%);"></div>
+    <div style="position:relative;z-index:1;padding:0 1.5rem;">
+      <div class="section-eyebrow" style="margin-bottom:1rem;">A&amp;A Landgate</div>
+      <h1 style="font-family:'Cinzel',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;color:#fff;margin-bottom:1rem;line-height:1.2;">Our Real Estate Services</h1>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#fff;max-width:580px;margin:0 auto 2rem;">End-to-end property solutions for buyers, sellers, and investors across Maharashtra — delivered with RERA-verified expertise.</p>
+      <button class="btn-primary" onclick="showPage('contact')">Book a Free Consultation</button>
+    </div>
+  </div>
+
+  <!-- SERVICES GRID -->
+  <div style="max-width:1200px;margin:0 auto;padding:5rem 2rem;">
+
+    <div style="text-align:center;margin-bottom:4rem;">
+      <div class="section-eyebrow">What We Do</div>
+      <h2 class="section-h2" style="margin-top:0.5rem;">Comprehensive Property Services</h2>
+    </div>
+
+    <div id="svc-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;">
+
+      <!-- Residential Buying -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80&auto=format&fit=crop" alt="Residential buying" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Residential</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Residential Buying</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">From 1 RK starter homes to spacious family apartments — we match your budget, location preference and lifestyle with the right property across the Mumbai Metropolitan Region.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">1 RK / 1 BHK</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">2–3 BHK Flats</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Luxury Apartments</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('listings')" style="font-size:11px;padding:0.7rem 1.5rem;">View Listings</button>
+        </div>
+      </div>
+
+      <!-- Property Selling -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80&auto=format&fit=crop" alt="Property selling" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Sell</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Property Selling</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">We handle everything — valuation, marketing, buyer qualification, negotiations, and paperwork — so you close at the best price without the hassle.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Free Valuation</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Marketing Support</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Legal Paperwork</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('sell')" style="font-size:11px;padding:0.7rem 1.5rem;">List Your Property</button>
+        </div>
+      </div>
+
+      <!-- Commercial Spaces -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop" alt="Commercial spaces" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Commercial</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Commercial Spaces</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Shops, offices, showrooms and warehouses — we connect businesses with the right commercial space to buy, sell or lease across Thane and Mumbai.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Shops &amp; Showrooms</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Office Spaces</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Warehouses</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Enquire Now</button>
+        </div>
+      </div>
+
+      <!-- Project Advisory -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop" alt="Project advisory" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Advisory</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Project Advisory &amp; Consultancy</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Practical guidance on pricing, project selection, documentation and registration — from your first enquiry to the day you receive the keys.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Price Guidance</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">RERA Verification</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Documentation Help</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Book Consultation</button>
+        </div>
+      </div>
+
+      <!-- Investment Advisory -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80&auto=format&fit=crop" alt="Investment advisory" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Investment</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Investment Advisory</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Identify high-ROI opportunities in emerging micro-markets. We analyse yield potential, resale value and capital appreciation to help you invest with confidence.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">ROI Analysis</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Market Insights</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Portfolio Strategy</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Get Expert Advice</button>
+        </div>
+      </div>
+
+      <!-- Home Loan Assistance -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80&auto=format&fit=crop" alt="Home loan assistance" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Finance</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Home Loan Assistance</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">We work with leading banks and NBFCs to help you get pre-approved, compare interest rates and complete your loan paperwork — faster and stress-free.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Pre-Approval Support</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Rate Comparison</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Bank Tie-Ups</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Check Eligibility</button>
+        </div>
+      </div>
+
+      <!-- NRI Services -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800&q=80&auto=format&fit=crop" alt="NRI services" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">NRI</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">NRI Property Services</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Invest in Indian real estate from anywhere in the world. We handle site visits, legal compliance, power of attorney, repatriation guidance and end-to-end coordination on your behalf.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">POA &amp; Legal Help</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Virtual Tours</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Repatriation Guide</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Talk to Us</button>
+        </div>
+      </div>
+
+      <!-- Property Valuation -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80&auto=format&fit=crop" alt="Property valuation" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Valuation</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Property Valuation</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Get an accurate, data-driven valuation of your property based on current market rates, recent comparable sales and location-specific micro-market trends.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Market Rate Analysis</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Comparable Sales</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Expert Report</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Get Free Valuation</button>
+        </div>
+      </div>
+
+      <!-- RERA-Verified Deals -->
+      <div style="border:1px solid var(--border-gold);overflow:hidden;background:rgba(255,255,255,0.02);transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(201,168,76,0.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="height:220px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80&auto=format&fit=crop" alt="RERA verified deals" loading="lazy" style="width:100%;height:100%;object-fit:cover;opacity:0.75;transition:transform .4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);"></div>
+          <span style="position:absolute;bottom:1rem;left:1.5rem;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">Compliance</span>
+        </div>
+        <div style="padding:2rem;">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">RERA-Verified Deals</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.75;margin-bottom:1.5rem;">Every project and transaction we facilitate is cross-checked on MahaRERA — ensuring full legal compliance, transparent dealings and protection of your rights as a buyer or seller.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">MahaRERA Check</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Legal Compliance</span>
+            <span style="font-size:10px;padding:0.3rem 0.75rem;border:1px solid rgba(201,168,76,0.3);color:rgba(255,255,255,0.7);">Buyer Protection</span>
+          </div>
+          <button class="btn-primary" onclick="showPage('contact')" style="font-size:11px;padding:0.7rem 1.5rem;">Learn More</button>
+        </div>
+      </div>
+
+    </div><!-- /services grid -->
+
+    <!-- CTA STRIP -->
+    <div style="margin-top:5rem;padding:3.5rem 2.5rem;background:linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(11,31,58,0.6) 100%);border:1px solid var(--border-gold);text-align:center;">
+      <div class="section-eyebrow" style="margin-bottom:0.75rem;">Ready to Get Started?</div>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;color:#fff;margin-bottom:1rem;">Let Our Experts Guide You</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.75);max-width:520px;margin:0 auto 2rem;">Whether you're buying your first home or building a property portfolio — our team is here to make it simple, transparent, and rewarding.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage('contact')">Book a Consultation</button>
+        <a href="https://wa.me/919653236410" target="_blank" rel="noopener" style="font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.9rem 2rem;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.5);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all .2s;" onmouseover="this.style.borderColor='#C9A84C';this.style.color='#C9A84C'" onmouseout="this.style.borderColor='rgba(255,255,255,0.5)';this.style.color='#fff'">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

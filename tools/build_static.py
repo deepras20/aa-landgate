@@ -9,6 +9,7 @@ renderProjectPage() template and writes:
   /listings/ /about/ /services/ /faq/ /blog/   static copies of the main sections
   /areas/<slug>/index.html      locality landing pages
   /assets/css/site.css  /assets/js/static.js   shared CSS / JS for the static pages
+Listings/About/Services/FAQ/Blog content is edited in tools/sections.html.
   /sitemap.xml
 Commit the generated files; the GitHub Action deploys them to Hostinger.
 """
@@ -48,11 +49,11 @@ LOCALITY = {  # schema addressLocality
 CAT_NAME = {'luxury': 'Luxury Collection', 'new': 'New Projects', 'resale': 'Resale'}
 
 SECTION_PAGES = {
-    'listings': ('/listings/', 'Property Listings in Mira Road, Borivali & Mumbai | Luxury, New & Resale | A&A Landgate',
+    'listings': ('/listings/', 'Property Listings in Mira Road, Borivali & Mumbai | A&A Landgate',
                  'Browse MahaRERA-registered luxury homes, new projects and resale flats in Mira Road, Bhayandar, Borivali, Dahisar and Mumbai. 0% brokerage on new projects.'),
     'about': ('/about/', 'About A&A Landgate | Real Estate Consultants in Mira Road, Mumbai',
               'A&A Landgate is a RERA-registered real estate consultancy in Mira Road East serving buyers, sellers and investors across Mumbai, Thane and Navi Mumbai.'),
-    'services': ('/services/', 'Real Estate Services in Mumbai & Mira Road | Buy, Sell, NRI, Investment | A&A Landgate',
+    'services': ('/services/', 'Real Estate Services in Mumbai & Mira Road | A&A Landgate',
                  'Residential and commercial buying, selling, NRI and investment advisory, home-loan and legal support across Mumbai, Thane and Mira-Bhayandar.'),
     'faq': ('/faq/', 'Real Estate FAQs – Buying & Selling Property in Mumbai | A&A Landgate',
             'Answers to common questions on buying, selling, brokerage, RERA, home loans and documentation for property in Mumbai, Thane and Mira-Bhayandar.'),
@@ -63,9 +64,9 @@ SECTION_PAGES = {
 AREAS = [
     {
         'slug': 'mira-road-bhayandar',
-        'title': 'New Projects & Flats for Sale in Mira Road East & Bhayandar East | A&A Landgate',
+        'title': 'New Projects & Flats in Mira Road & Bhayandar | A&A Landgate',
         'h1': 'New Projects & Flats in Mira Road East & Bhayandar East',
-        'desc': 'MahaRERA-registered new projects, ready-to-move and resale flats in Mira Road East and Bhayandar East – Sunteck, Sonam, Akash and more. 0% brokerage on new projects.',
+        'desc': 'MahaRERA-registered new projects, ready-to-move and resale flats in Mira Road East & Bhayandar East: Sunteck, Sonam, Akash. 0% brokerage on new projects.',
         'codes': ['AAL-NP-002', 'AAL-NP-004', 'AAL-NP-005', 'AAL-NP-007', 'AAL-RS-002'],
         'intro': [
             'Mira Road East and Bhayandar East, together known as Mira-Bhayandar, have become one of the most active home-buying markets on Mumbai’s western edge. The area sits just north of Dahisar on the Western Express Highway, with Mira Road and Bhayandar stations on the Western Railway line and the new Metro Line 9 corridor running through it.',
@@ -87,9 +88,9 @@ AREAS = [
     },
     {
         'slug': 'borivali-west-dahisar',
-        'title': 'New Projects in Borivali West & Dahisar East | Gorai, S.V. Road | A&A Landgate',
+        'title': 'New Projects in Borivali West & Dahisar East | A&A Landgate',
         'h1': 'New Projects in Borivali West & Dahisar East',
-        'desc': 'New launches and projects nearing possession in Gorai, Borivali West and on S.V. Road, Dahisar East – House of Hiranandani, Sethia Marine View, Empire Greens. MahaRERA registered.',
+        'desc': 'New launches and near-possession homes in Gorai, Borivali West and S.V. Road, Dahisar East: House of Hiranandani, Sethia Marine View, Empire Greens.',
         'codes': ['AAL-LX-001', 'AAL-NP-006', 'AAL-NP-003'],
         'intro': [
             'Borivali West and neighbouring Dahisar East combine the convenience of Mumbai’s western suburbs with rare open views of the Gorai Creek and mangroves. Gorai in Borivali West is seeing a new wave of high-rise residential launches, while S.V. Road in Dahisar East offers homes within walking distance of the railway station and Metro.',
@@ -152,7 +153,10 @@ def collect():
             b = p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None)
             pg = b.new_page(viewport={'width': 1366, 'height': 900})
             pg.goto(f'http://127.0.0.1:{port}/index.html', wait_until='domcontentloaded')
-            pg.wait_for_function('typeof renderProjectPage === "function" && document.getElementById("lx-tiles") && document.getElementById("lx-tiles").children.length > 0', timeout=30000)
+            pg.wait_for_function('typeof renderProjectPage === "function" && document.getElementById("fp-grid") && document.getElementById("fp-grid").children.length > 0', timeout=30000)
+            # Listings/About/Services/FAQ/Blog live in tools/sections.html (not on the home page); inject them to render
+            sections = open(os.path.join(ROOT, 'tools', 'sections.html'), encoding='utf-8').read()
+            pg.evaluate('(h) => { document.querySelector("footer").insertAdjacentHTML("beforebegin", h); renderProjectTiles(); }', sections)
             data = pg.evaluate('JSON.parse(JSON.stringify(LUXURY_LISTINGS.concat(NEW_PROJECTS, RESALE_LISTINGS)))')
             rendered = {}
             for p_ in data:
@@ -328,7 +332,8 @@ def main():
         rel_html = f'<section class="static-related"><h2>More {"Properties" if cat == "resale" else "Projects"} You May Like</h2>{cards_row(related)}</section>'
         body = f'<div id="project-page" class="page active"><div id="project-root">{body_html}</div>{rel_html}</div>'
         path = f'/projects/{p["slug"]}/'
-        title = TITLES.get(code, f'{p["name"]}, {p["area"]}') + ' | A&A Landgate'
+        title = TITLES.get(code, f'{p["name"]}, {p["area"]}')
+        if len(title) <= 50: title += ' | A&A Landgate'  # Google shows the site name separately; keep titles ~65 chars
         desc = (p.get('summary') or p['intro'])
         if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
         imgs = [SITE + '/' + p['media']['dir'].lstrip('/') + ph[0] for ph in p['media']['photos'][:6]]
