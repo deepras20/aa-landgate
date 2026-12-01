@@ -16,6 +16,8 @@ Commit the generated files; the GitHub Action deploys them to Hostinger.
 import hashlib, html, json, os, re, socket, subprocess, sys, threading, time, datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tools_content import TOOLS, HUB
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SITE = 'https://www.aalandgate.com'
@@ -59,8 +61,6 @@ SECTION_PAGES = {
             'Answers to common questions on buying, selling, brokerage, RERA, home loans and documentation for property in Mumbai, Thane and Mira-Bhayandar.'),
     'blog': ('/blog/', 'Real Estate Blog – Mumbai Property Guides & Market Insights | A&A Landgate',
              'Guides on stamp duty, carpet area, documents, NRI buying, Mumbai Metro and property prices from A&A Landgate.'),
-    'tools': ('/tools/', 'Free Property Calculators: EMI, Stamp Duty & Rent vs Buy | A&A Landgate',
-              'Free calculators for Mumbai home buyers: home loan EMI, Maharashtra stamp duty & registration, rent vs buy, budget planner and total cost of buying.'),
     'sell': ('/sell/', 'Sell Your Property in Mira Road & Mumbai | A&A Landgate',
              'Sell your flat or commercial property in Mira Road, Mumbai or Thane with A&A Landgate: free valuation, verified buyers and full paperwork support.'),
     'contact': ('/contact/', 'Contact A&A Landgate | Real Estate Consultants, Mira Road East',
@@ -185,7 +185,7 @@ def collect():
 def build_assets(parts, src, code_slug, data):
     css = parts['css']
     # static pages never use the SPA's hidden-page system for their own content
-    css += '\n/* static pages */\n.page.active{display:block;}\n.static-faq dt{font-weight:600;color:var(--navy);margin:1rem 0 0.35rem;font-size:15px;}\n.static-faq dd{font-size:14.5px;line-height:1.7;color:var(--text);}\n.static-related{max-width:1200px;margin:0 auto;padding:0 3rem 4rem;}\n.static-related h2{font-family:Cinzel,serif;color:var(--navy);font-size:1.3rem;margin-bottom:1.25rem;}\n.area-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}\n.area-points div{background:var(--cream);border:1px solid rgba(201,168,76,0.18);padding:1rem 1.1rem;font-size:14px;line-height:1.6;color:var(--text);}\n.area-points b{display:block;font-family:Cinzel,serif;color:var(--navy);font-size:13px;letter-spacing:1px;margin-bottom:4px;}\n@media(max-width:768px){.static-related{padding:0 1rem 3rem;}.area-points{grid-template-columns:1fr;}}\n'
+    css += '\n/* static pages */\n.page.active{display:block;}\n.static-faq dt{font-weight:600;color:var(--navy);margin:1rem 0 0.35rem;font-size:15px;}\n.static-faq dd{font-size:14.5px;line-height:1.7;color:var(--text);}\n.static-related{max-width:1200px;margin:0 auto;padding:0 3rem 4rem;}\n.static-related h2{font-family:Cinzel,serif;color:var(--navy);font-size:1.3rem;margin-bottom:1.25rem;}\n.area-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}\n.area-points div{background:var(--cream);border:1px solid rgba(201,168,76,0.18);padding:1rem 1.1rem;font-size:14px;line-height:1.6;color:var(--text);}\n.tool-content{background:var(--white,#fff);}\n.tool-content .pd-card a{color:var(--navy);font-weight:600;}\n.tool-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}\n.tool-related a{display:block;border:1px solid rgba(201,168,76,0.3);padding:1rem 1.1rem;text-decoration:none;color:var(--navy);font-size:14px;line-height:1.5;}\n.tool-related a b{display:block;font-family:Cinzel,serif;font-size:13px;margin-bottom:4px;}\n.tool-related a:hover{border-color:var(--gold);}\na.tool-ov-card{display:block;text-decoration:none;}\n.area-points b{display:block;font-family:Cinzel,serif;color:var(--navy);font-size:13px;letter-spacing:1px;margin-bottom:4px;}\n@media(max-width:768px){.static-related{padding:0 1rem 3rem;}.area-points{grid-template-columns:1fr;}}\n'
     css_v = hashlib.md5(css.encode()).hexdigest()[:8]
     w('/assets/css/site.css', css)
 
@@ -213,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('panel-emi')) { var t = (location.hash || '').slice(1); if (['emi','stamp','rvb','budget','totalcost'].indexOf(t) > -1) switchTool(t); }
   if (document.getElementById('cat-luxury')) { var h = (location.hash || '').slice(1); if (['luxury','new','resale'].indexOf(h) > -1) showListingCat(h); }
 });""")
+    js.append(open(os.path.join(ROOT, '_build', 'tools_extra.js'), encoding='utf-8').read())
     js = '\n'.join(js) + '\n'
     js_v = hashlib.md5(js.encode()).hexdigest()[:8]
     w('/assets/js/static.js', js)
@@ -232,7 +233,7 @@ def shell(parts, css_v, js_v, *, path, title, desc, body, og_image='/og-image.jp
 <script>window.addEventListener('load',function(){{setTimeout(function(){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-95P11Z55SS';document.head.appendChild(s);}},1200);}});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-95P11Z55SS');
 function aaTrack(n,p){{try{{gtag('event',n,p||{{}});}}catch(e){{}}}}
-document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https:\/\/(wa\.me|api\.whatsapp\.com)/.test(h))aaTrack('whatsapp_click',{{link_url:h.split('?')[0]}});else if(/^tel:/.test(h))aaTrack('phone_click',{{link_url:h}});}},true);</script>
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https:\\/\\/(wa\\.me|api\\.whatsapp\\.com)/.test(h))aaTrack('whatsapp_click',{{link_url:h.split('?')[0]}});else if(/^tel:/.test(h))aaTrack('phone_click',{{link_url:h}});}},true);</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -384,6 +385,77 @@ def main():
                        'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/projects/' + p['slug'] + '/', 'name': p['name']} for i, p in enumerate(data)]})
         w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=title, desc=desc, body=sec, ld=ld))
         urls.append((path, 0.9 if key == 'listings' else 0.8 if key == 'tools' else 0.7))
+
+    # ---- calculator pages (/tools/ hub + one page per calculator)
+    panel_src = open(os.path.join(ROOT, '_build', 'sections.html'), encoding='utf-8').read() + open(os.path.join(ROOT, '_build', 'tools_extra.html'), encoding='utf-8').read()
+    def panel(key):
+        m = re.search(r'<div class="tools-wrap" id="panel-%s"[^>]*>' % key, panel_src); i = m.start(); depth = 0
+        for t in re.finditer(r'<div\b|</div>', panel_src[i:]):
+            depth += 1 if t.group(0) == '<div' else -1
+            if depth == 0:
+                h = panel_src[i:i + t.end()]
+                return fix_links(re.sub(r'(id="panel-%s" style="[^"]*?);?display:none;?' % key, r'\1', h, count=1), code_slug)
+    by_key = {t['key']: t for t in TOOLS}
+    def tool_card(t):
+        return (f'<a class="tool-ov-card" href="/tools/{t["slug"]}/"><div class="tool-ov-icon">{t["icon"]}</div>'
+                f'<h4>{t["name"]}</h4><p>{t["card"]}</p><div class="tool-ov-link">Use Calculator →</div></a>')
+    def faq_html(qas):
+        return '<dl class="static-faq">' + ''.join(f'<dt>{esc(q)}</dt><dd>{esc(a)}</dd>' for q, a in qas) + '</dl>'
+    def webapp(t, path):
+        return {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': html.unescape(t['name']), 'url': SITE + path,
+                'description': html.unescape(t['desc']), 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any',
+                'browserRequirements': 'Requires JavaScript', 'inLanguage': 'en-IN', 'isAccessibleForFree': True,
+                'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'provider': ORG}
+    for t in TOOLS:
+        path = f'/tools/{t["slug"]}/'
+        qas = [(html.unescape(q), html.unescape(a)) for q, a in t['faqs']]
+        wrap = lambda h: re.sub(r'(<table class="pd-table">.*?</table>)', r'<div class="pd-table-wrap">\1</div>', h, flags=re.S)
+        secs = ''.join(f'<section class="pd-card"><h2 style="font-family:Cinzel,serif;color:var(--navy);font-size:1.15rem;margin-bottom:1rem;">{h}</h2>{wrap(b)}</section>' for h, b in t['sections'])
+        rel = ''.join(f'<a href="/tools/{by_key[k]["slug"]}/"><b>{by_key[k]["icon"]} {by_key[k]["name"]}</b>{by_key[k]["card"]}</a>' for k in t['related'])
+        arts = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u in t['articles'])
+        body = f'''<div class="page active" style="background:var(--navy);">
+<div class="page-header" style="padding-top:8.5rem;">
+  <div class="pd-crumb" style="color:rgba(255,255,255,0.6);margin-bottom:0.75rem;"><a href="/" style="color:inherit;">Home</a> &nbsp;›&nbsp; <a href="/tools/" style="color:inherit;">Calculators</a> &nbsp;›&nbsp; {t["name"]}</div>
+  <span class="section-tag-light">Free · No Sign-Up · Updated {datetime.date.today().strftime("%b %Y")}</span>
+  <h1>{t["h1"]}</h1>
+  <p>{t["lead"]}</p>
+</div>
+{panel(t["key"])}
+</div>
+<div class="tool-content pd-wrap"><div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:1.5rem;">
+{secs}
+<section class="pd-card"><h2 style="font-family:Cinzel,serif;color:var(--navy);font-size:1.15rem;margin-bottom:1rem;">Frequently Asked Questions</h2>{faq_html(qas)}</section>
+<section class="pd-card"><h2 style="font-family:Cinzel,serif;color:var(--navy);font-size:1.15rem;margin-bottom:1rem;">More Free Calculators</h2><div class="tool-related">{rel}</div>
+  <p style="margin-top:1.25rem;font-size:14px;">Further reading:</p><ul style="font-size:14px;line-height:1.9;">{arts}</ul>
+  <p style="margin-top:0.75rem;font-size:14px;"><a href="/tools/">See all property calculators →</a></p></section>
+<section class="pd-cta"><p>Looking for a home in Mira Road, Bhayandar, Borivali or Dahisar? MahaRERA-registered projects, 0% brokerage on new projects.</p>
+  <div class="pd-cta-btns"><a class="pd-btn-line" href="/listings/" style="text-decoration:none;display:inline-block;">Browse Listings</a>
+  <a class="pd-btn-line" href="/contact/" style="text-decoration:none;display:inline-block;">Talk to an Advisor</a></div></section>
+<p style="font-size:12px;color:var(--muted);">Results are estimates for guidance only, based on rules checked in {datetime.date.today().strftime("%B %Y")}. They are not financial, tax or legal advice.</p>
+</div></div>'''
+        ld = [breadcrumb([('Home', '/'), ('Calculators', '/tools/'), (html.unescape(t['name']), path)]), webapp(t, path), faq_ld(qas)]
+        ttl = html.unescape(t['title']); ttl = ttl + ' | A&A Landgate' if len(ttl) <= 50 else ttl
+        w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=ttl, desc=html.unescape(t['desc']), body=body, ld=ld))
+        urls.append((path, 0.8))
+    # hub
+    hub_q = HUB['faqs']
+    body = f'''<div class="page active" style="background:var(--navy);min-height:60vh;">
+<div class="page-header" style="padding-top:8.5rem;">
+  <div class="pd-crumb" style="color:rgba(255,255,255,0.6);margin-bottom:0.75rem;"><a href="/" style="color:inherit;">Home</a> &nbsp;›&nbsp; Calculators</div>
+  <span class="section-tag-light">Completely Free · No Login Required</span>
+  <h1>{HUB["h1"]}</h1>
+  <p>{HUB["lead"]}</p>
+</div>
+<div class="tools-wrap" style="padding-top:2rem;"><div class="tools-overview">{"".join(tool_card(t) for t in TOOLS)}</div></div>
+</div>
+<div class="tool-content pd-wrap"><div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:1.5rem;">
+<section class="pd-card"><h2 style="font-family:Cinzel,serif;color:var(--navy);font-size:1.15rem;margin-bottom:1rem;">Frequently Asked Questions</h2>{faq_html(hub_q)}</section>
+</div></div>'''
+    ld = [breadcrumb([('Home', '/'), ('Calculators', '/tools/')]), faq_ld(hub_q),
+          {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Free property calculators',
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': html.unescape(t['name']), 'url': SITE + '/tools/' + t['slug'] + '/'} for i, t in enumerate(TOOLS)]}]
+    w('/tools/index.html', shell(parts, css_v, js_v, path='/tools/', title=HUB['title'], desc=HUB['desc'], body=body, ld=ld))
+    urls.append(('/tools/', 0.8))
 
     # ---- area pages
     for a in AREAS:

@@ -938,5 +938,12 @@ footer { padding-bottom: 6rem; }
 .static-related h2{font-family:Cinzel,serif;color:var(--navy);font-size:1.3rem;margin-bottom:1.25rem;}
 .area-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .area-points div{background:var(--cream);border:1px solid rgba(201,168,76,0.18);padding:1rem 1.1rem;font-size:14px;line-height:1.6;color:var(--text);}
+.tool-content{background:var(--white,#fff);}
+.tool-content .pd-card a{color:var(--navy);font-weight:600;}
+.tool-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.tool-related a{display:block;border:1px solid rgba(201,168,76,0.3);padding:1rem 1.1rem;text-decoration:none;color:var(--navy);font-size:14px;line-height:1.5;}
+.tool-related a b{display:block;font-family:Cinzel,serif;font-size:13px;margin-bottom:4px;}
+.tool-related a:hover{border-color:var(--gold);}
+a.tool-ov-card{display:block;text-decoration:none;}
 .area-points b{display:block;font-family:Cinzel,serif;color:var(--navy);font-size:13px;letter-spacing:1px;margin-bottom:4px;}
 @media(max-width:768px){.static-related{padding:0 1rem 3rem;}.area-points{grid-template-columns:1fr;}}

@@ -1343,25 +1343,25 @@ footer { padding-bottom: 6rem; }
         <button class="btn-primary" onclick="location.href='/tools/'">Explore All Free Tools →</button>
       </div>
       <div class="tools-mini-grid">
-        <a class="tools-mini-card" href="/tools/#emi" style="display:block;color:inherit;text-decoration:none;">
+        <a class="tools-mini-card" href="/tools/emi-calculator/" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">🏦</span>
           <h5>EMI Calculator</h5>
           <p>Monthly instalment &amp; total interest for any home loan amount and tenure</p>
           <div class="tools-mini-link">Use Tool →</div>
         </a>
-        <a class="tools-mini-card" href="/tools/#stamp" style="display:block;color:inherit;text-decoration:none;">
+        <a class="tools-mini-card" href="/tools/stamp-duty-calculator-maharashtra/" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">📋</span>
           <h5>Stamp Duty</h5>
           <p>Exact stamp duty &amp; registration charges across Maharashtra</p>
           <div class="tools-mini-link">Use Tool →</div>
         </a>
-        <a class="tools-mini-card" href="/tools/#rvb" style="display:block;color:inherit;text-decoration:none;">
+        <a class="tools-mini-card" href="/tools/rent-vs-buy-calculator/" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">⚖️</span>
           <h5>Rent vs Buy</h5>
           <p>See when buying becomes cheaper than renting — with break-even year</p>
           <div class="tools-mini-link">Use Tool →</div>
         </a>
-        <a class="tools-mini-card" href="/tools/#budget" style="display:block;color:inherit;text-decoration:none;">
+        <a class="tools-mini-card" href="/tools/home-budget-calculator/" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">🏡</span>
           <h5>Budget Planner</h5>
           <p>Discover which BHK fits your income, savings and preferred area</p>
@@ -1472,6 +1472,16 @@ footer { padding-bottom: 6rem; }
             <li><a href="/listings/#resale" style="color:inherit;text-decoration:none;">Resale Homes</a></li>
             <li><a href="/areas/mira-road-bhayandar/" style="color:inherit;text-decoration:none;">Mira Road &amp; Bhayandar</a></li>
             <li><a href="/areas/borivali-west-dahisar/" style="color:inherit;text-decoration:none;">Borivali &amp; Dahisar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Free Calculators</h4>
+          <ul>
+            <li><a href="/tools/emi-calculator/" style="color:inherit;text-decoration:none;">EMI Calculator</a></li>
+            <li><a href="/tools/home-loan-eligibility-calculator/" style="color:inherit;text-decoration:none;">Loan Eligibility</a></li>
+            <li><a href="/tools/gst-on-property-calculator/" style="color:inherit;text-decoration:none;">GST on Property</a></li>
+            <li><a href="/tools/stamp-duty-calculator-maharashtra/" style="color:inherit;text-decoration:none;">Stamp Duty</a></li>
+            <li><a href="/tools/carpet-area-calculator/" style="color:inherit;text-decoration:none;">Carpet Area</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -2663,7 +2673,7 @@ function calcStampDuty() {
   var type = document.getElementById('sd-type').value;
   if (!val) { alert('Please enter property value.'); return; }
   var sdPct, metro, regAmt;
-  /* Maharashtra Stamp Duty Rates (verified Nov 2026) */
+  /* Maharashtra Stamp Duty Rates (verified Dec 2026) */
   /* Women's 1% concession applies only to residential property owned solely by women */
   var womanRate = (gender === 'female' && type === 'residential');
   if (loc === 'mumbai') {
@@ -2678,8 +2688,12 @@ function calcStampDuty() {
     sdPct = womanRate ? 0.05 : 0.06;
     metro = 0.01;
     regAmt = Math.min(val * 0.01, 30000);
+  } else if (loc === 'rural') {
+    sdPct = womanRate ? 0.03 : 0.04; /* gram panchayat areas */
+    metro = 0;
+    regAmt = Math.min(val * 0.01, 30000);
   } else {
-    sdPct = womanRate ? 0.06 : 0.07;
+    sdPct = womanRate ? 0.05 : 0.06; /* other municipal corporations: 5% + 1% LBT */
     metro = 0;
     regAmt = Math.min(val * 0.01, 30000);
   }

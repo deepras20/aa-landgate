@@ -1,0 +1,215 @@
+<!-- Extra calculators for the /tools/ pages (logic in _build/tools_extra.js). Same markup as the panels in sections.html. -->
+
+  <!-- ======= GST ON PROPERTY ======= -->
+  <div class="tools-wrap" id="panel-gst" style="padding-top:1.5rem;">
+    <div class="tool-panel t-open">
+      <div>
+        <div class="calc-card">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">GST on Property Calculator</div>
+          <div class="calc-field">
+            <label class="calc-label" for="gst-value">Agreement Value (₹)</label>
+            <input class="calc-input" id="gst-value" type="number" placeholder="e.g. 8000000" min="100000" step="50000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="gst-status">Construction Status</label>
+            <select class="calc-select" id="gst-status">
+              <option value="uc">Under construction (no OC yet)</option>
+              <option value="ready">Ready to move (OC / completion certificate received)</option>
+              <option value="resale">Resale from an owner</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="gst-type">Property Type</label>
+            <select class="calc-select" id="gst-type">
+              <option value="res">Residential flat</option>
+              <option value="com-res">Shop / office inside a residential project</option>
+              <option value="com">Shop / office in a commercial project</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="gst-carpet">Carpet Area (sq ft)</label>
+            <input class="calc-input" id="gst-carpet" type="number" placeholder="e.g. 620" min="100" step="1">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="gst-city">City</label>
+            <select class="calc-select" id="gst-city">
+              <option value="metro">Metro: Mumbai region (MMR), Delhi NCR, Bengaluru, etc.</option>
+              <option value="nonmetro">Any other city or town</option>
+            </select>
+          </div>
+          <button class="calc-btn" onclick="calcGST()">Calculate GST</button>
+        </div>
+        <div class="calc-result-panel" id="gst-result">
+          <div class="calc-result-eyebrow">Your GST Estimate</div>
+          <div class="cr-metric">
+            <div class="cr-value cr-gold" id="gst-amount">—</div>
+            <div class="cr-label">GST Payable</div>
+          </div>
+          <div class="cr-breakdown">
+            <div class="cr-b-item"><div class="cr-b-val" id="gst-rate">—</div><div class="cr-b-label">GST Rate</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="gst-cat">—</div><div class="cr-b-label">Category</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="gst-total">—</div><div class="cr-b-label">Value + GST</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="gst-itc">—</div><div class="cr-b-label">Input Tax Credit</div></div>
+          </div>
+          <p class="calc-note" id="gst-note">Indicative only. GST is charged on each instalment paid before the occupancy certificate. Confirm the rate on your developer's demand letter.</p>
+        </div>
+      </div>
+      <div class="tool-desc">
+        <h3>Who Pays GST on a Flat?</h3>
+        <p>GST applies only when you buy from a developer <strong>before</strong> the building gets its occupancy certificate (OC). Ready-to-move flats with an OC, and resale flats bought from an owner, carry no GST.</p>
+        <ul>
+          <li>Affordable homes (carpet up to 60 sq m in metros, value up to ₹45 lakh): 1%</li>
+          <li>All other under-construction flats: 5%</li>
+          <li>Neither rate allows input tax credit (ITC)</li>
+          <li>GST is in addition to stamp duty and registration</li>
+        </ul>
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Want to Avoid GST?</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">Ask us about ready-to-move and OC-received homes in Mira Road and Borivali, where no GST applies.</p>
+          <a class="btn-primary" href="/listings/" style="font-size:9px;padding:0.7rem 1.5rem;display:inline-block;text-decoration:none;">See Ready Homes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= HOME LOAN ELIGIBILITY ======= -->
+  <div class="tools-wrap" id="panel-elig" style="padding-top:1.5rem;">
+    <div class="tool-panel t-open">
+      <div>
+        <div class="calc-card">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Home Loan Eligibility Calculator</div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-income">Net Monthly Income (₹, take-home)</label>
+            <input class="calc-input" id="el-income" type="number" placeholder="e.g. 100000" min="10000" step="1000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-emi">Existing Monthly EMIs (₹)</label>
+            <input class="calc-input" id="el-emi" type="number" placeholder="e.g. 10000 (0 if none)" min="0" step="500">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-rate">Home Loan Interest Rate (%)</label>
+            <input class="calc-input" id="el-rate" type="number" placeholder="e.g. 8.5" min="5" max="15" step="0.05">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-tenure">Loan Tenure (Years)</label>
+            <input class="calc-input" id="el-tenure" type="number" placeholder="e.g. 20" min="5" max="30">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-foir">Share of Income the Bank Allows for EMIs (FOIR)</label>
+            <select class="calc-select" id="el-foir">
+              <option value="0.4">40% (cautious)</option>
+              <option value="0.5" selected>50% (typical)</option>
+              <option value="0.55">55%</option>
+              <option value="0.6">60% (higher incomes)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="el-value">Property Value (₹, optional)</label>
+            <input class="calc-input" id="el-value" type="number" placeholder="e.g. 9000000" min="0" step="50000">
+          </div>
+          <button class="calc-btn" onclick="calcElig()">Check Eligibility</button>
+        </div>
+        <div class="calc-result-panel" id="el-result">
+          <div class="calc-result-eyebrow">Your Estimated Eligibility</div>
+          <div class="cr-metric">
+            <div class="cr-value cr-gold" id="el-loan">—</div>
+            <div class="cr-label">Estimated Loan Amount</div>
+          </div>
+          <div class="cr-breakdown">
+            <div class="cr-b-item"><div class="cr-b-val" id="el-maxemi">—</div><div class="cr-b-label">Max EMI You Can Take</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="el-income-loan">—</div><div class="cr-b-label">Loan by Income</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="el-ltv">—</div><div class="cr-b-label">Loan Limit by Property Value</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="el-down">—</div><div class="cr-b-label">Down Payment Needed</div></div>
+          </div>
+          <p class="calc-note" id="el-note">Indicative only. Banks also check your credit score, age, job stability and the property's legal papers.</p>
+        </div>
+      </div>
+      <div class="tool-desc">
+        <h3>How Much Home Loan Can You Get?</h3>
+        <p>Banks look at two limits and lend the lower of them: how much EMI your income can carry, and a maximum share of the property's value.</p>
+        <ul>
+          <li>Income: total EMIs usually capped at 40–60% of take-home pay (FOIR)</li>
+          <li>Property value: up to 90% for homes up to ₹30 lakh, 80% up to ₹75 lakh, 75% above that</li>
+          <li>A credit score of 750+ gets the best rates</li>
+          <li>Adding an earning co-applicant can raise your eligibility</li>
+        </ul>
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Get Pre-Approved</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">We work with leading banks and housing finance companies and help you compare offers.</p>
+          <a class="btn-primary" href="/contact/" style="font-size:9px;padding:0.7rem 1.5rem;display:inline-block;text-decoration:none;">Get Free Loan Advice</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CARPET AREA CONVERTER ======= -->
+  <div class="tools-wrap" id="panel-carpet" style="padding-top:1.5rem;">
+    <div class="tool-panel t-open">
+      <div>
+        <div class="calc-card">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Carpet Area Calculator</div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-area">Area You Have</label>
+            <input class="calc-input" id="ca-area" type="number" placeholder="e.g. 1000" min="50" step="1">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-unit">Unit</label>
+            <select class="calc-select" id="ca-unit">
+              <option value="sqft">Square feet (sq ft)</option>
+              <option value="sqm">Square metres (sq m)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-type">This Area Is</label>
+            <select class="calc-select" id="ca-type">
+              <option value="super">Super built-up area (saleable area)</option>
+              <option value="built">Built-up area</option>
+              <option value="carpet">Carpet area (RERA)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-wall">Walls &amp; Balcony Added to Carpet (%)</label>
+            <input class="calc-input" id="ca-wall" type="number" value="15" min="0" max="40" step="1">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-load">Loading for Common Areas (%)</label>
+            <input class="calc-input" id="ca-load" type="number" value="25" min="0" max="60" step="1">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label" for="ca-rate">Price (₹ per sq ft of the area you entered, optional)</label>
+            <input class="calc-input" id="ca-rate" type="number" placeholder="e.g. 12000" min="0" step="100">
+          </div>
+          <button class="calc-btn" onclick="calcCarpet()">Convert Area</button>
+        </div>
+        <div class="calc-result-panel" id="ca-result">
+          <div class="calc-result-eyebrow">Your Area Breakdown</div>
+          <div class="cr-metric">
+            <div class="cr-value cr-gold" id="ca-carpet">—</div>
+            <div class="cr-label">Carpet Area (usable space)</div>
+          </div>
+          <div class="cr-breakdown">
+            <div class="cr-b-item"><div class="cr-b-val" id="ca-built">—</div><div class="cr-b-label">Built-Up Area</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="ca-super">—</div><div class="cr-b-label">Super Built-Up Area</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="ca-eff">—</div><div class="cr-b-label">Carpet as % of Super</div></div>
+            <div class="cr-b-item"><div class="cr-b-val" id="ca-crate">—</div><div class="cr-b-label">Effective Price per Carpet sq ft</div></div>
+          </div>
+          <p class="calc-note">Estimates based on the percentages above. The exact RERA carpet area is printed in your agreement and on the MahaRERA project page.</p>
+        </div>
+      </div>
+      <div class="tool-desc">
+        <h3>Know What You Are Really Paying For</h3>
+        <p>Carpet area is the space inside your walls that you can actually use. Built-up area adds the walls and balcony. Super built-up area also adds a share of lobbies, lifts, staircases and amenities.</p>
+        <ul>
+          <li>Under RERA, developers must state the carpet area in the agreement</li>
+          <li>Walls and balcony usually add 10–20% to the carpet area</li>
+          <li>Common-area loading in Mumbai projects is often 25–40%</li>
+          <li>Always compare flats on price per carpet sq ft</li>
+        </ul>
+        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Comparing Projects?</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">Every listing on our site shows RERA carpet areas, so you can compare homes like for like.</p>
+          <a class="btn-primary" href="/listings/" style="font-size:9px;padding:0.7rem 1.5rem;display:inline-block;text-decoration:none;">Browse Listings</a>
+        </div>
+      </div>
+    </div>
+  </div>
