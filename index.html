@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-95P11Z55SS"></script>
+<script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-95P11Z55SS';document.head.appendChild(s);},1200);});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-95P11Z55SS');
 function aaTrack(n,p){try{gtag('event',n,p||{});}catch(e){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https:\/\/(wa\.me|api\.whatsapp\.com)/.test(h))aaTrack('whatsapp_click',{link_url:h.split('?')[0]});else if(/^tel:/.test(h))aaTrack('phone_click',{link_url:h});},true);</script>
@@ -1549,7 +1549,6 @@ footer { padding-bottom: 6rem; }
   <span>WhatsApp</span>
 </a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
 <script>
 var navMap = {home:0, listings:1, project:1, about:2, sell:3, services:4, blog:5, tools:6, faq:7, contact:8};
 var blogPages = ['b1','b2','b3','b4','b5','b6'];
@@ -2979,10 +2978,15 @@ function searchGo(page) {
 }
 
 var chartInited = false;
+var chartLibLoading = false;
 function initChart() {
   if (chartInited) return;
   var canvas = document.getElementById('priceChart');
   if (!canvas) return;
+  if (typeof Chart === 'undefined') {   // load Chart.js only when the chart is needed
+    if (!chartLibLoading) { chartLibLoading = true; var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'; sc.onload = initChart; document.head.appendChild(sc); }
+    return;
+  }
   chartInited = true;
   var labels = ['2020','2021','2022','2023','2024','2025'];
   var ctx = canvas.getContext('2d');
@@ -3058,7 +3062,13 @@ function initChart() {
 }
 
 // Init chart on first load (home page is active by default)
-window.addEventListener('load', function() { setTimeout(initChart, 200); });
+window.addEventListener('load', function() {
+  var cv = document.getElementById('priceChart');
+  if (cv && 'IntersectionObserver' in window) {
+    var chartIo = new IntersectionObserver(function(en) { if (en[0].isIntersecting) { chartIo.disconnect(); initChart(); } }, { rootMargin: '400px 0px' });
+    chartIo.observe(cv);
+  } else { setTimeout(initChart, 200); }
+});
 
 // Hash-based routing — allows direct links like /#blog, /#contact etc.
 // Used by standalone blog pages so "Back to Blog" shows the blog section
