@@ -228,6 +228,11 @@ def shell(parts, css_v, js_v, *, path, title, desc, body, og_image='/og-image.jp
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-95P11Z55SS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-95P11Z55SS');
+function aaTrack(n,p){{try{{gtag('event',n,p||{{}});}}catch(e){{}}}}
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^https:\/\/(wa\.me|api\.whatsapp\.com)/.test(h))aaTrack('whatsapp_click',{{link_url:h.split('?')[0]}});else if(/^tel:/.test(h))aaTrack('phone_click',{{link_url:h}});}},true);</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">

@@ -148,6 +148,7 @@ function submitListingEnquiry(evt) {
   document.getElementById('np-done-wa').href = wa;
   document.getElementById('np-form').style.display = 'none';
   document.getElementById('np-done').style.display = 'block';
+  if (window.aaTrack) aaTrack('generate_lead', { form: 'property_enquiry', property_code: code });
   window.open(wa, '_blank', 'noopener');
   return false;
 }
@@ -196,6 +197,7 @@ function submitLead(evt, p) {
   };
 
   // Open WhatsApp with full details
+  if (window.aaTrack) aaTrack('generate_lead', { form: isSell ? 'sell' : 'contact' });
   window.open(waLink(lead), '_blank', 'noopener');
   ok.style.display = 'block';
   btn.textContent = isSell ? 'Sent via WhatsApp ✓' : 'Sent via WhatsApp ✓';

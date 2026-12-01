@@ -6,6 +6,9 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Old article replaced by the 2026 market update
+RewriteRule ^blog/mumbai-real-estate-prices-q1-2025/?$ https://www.aalandgate.com/blog/mumbai-property-prices-2026/ [L,R=301]
+
 # Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
