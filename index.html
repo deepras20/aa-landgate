@@ -1122,13 +1122,13 @@ footer { padding-bottom: 6rem; }
     <li><a class="active" href="/" onclick="showPage('home');return false;">Home</a></li>
     <li><a href="/listings/" onclick="showPage('listings');return false;">Listings</a></li>
     <li><a href="/about/" onclick="showPage('about');return false;">About Us</a></li>
-    <li><a href="/#sell" onclick="showPage('sell');return false;">Sell Property</a></li>
+    <li><a href="/sell/">Sell Property</a></li>
 
     <li><a href="/services/" onclick="showPage('services');return false;">Services</a></li>
     <li><a href="/blog/" onclick="showPage('blog');return false;">Blog</a></li>
-    <li><a href="/#tools" onclick="showPage('tools');return false;">Free Tools</a></li>
+    <li><a href="/tools/">Free Tools</a></li>
     <li><a href="/faq/" onclick="showPage('faq');return false;">FAQ</a></li>
-    <li><a href="/#contact" onclick="showPage('contact');return false;">Contact Us</a></li>
+    <li><a href="/contact/">Contact Us</a></li>
   </ul>
   <div class="nav-right">
     <button class="nav-search-btn" onclick="openSearch()" aria-label="Search">
@@ -1335,33 +1335,33 @@ footer { padding-bottom: 6rem; }
         <h2 class="section-h2">Plan Smarter<br>with Our Free<br>Property Tools</h2>
         <p>Calculate your EMI, estimate Maharashtra stamp duty, compare renting vs buying, and find the right BHK for your budget — all in seconds.</p>
         <p class="tools-sub">Built specifically for Mumbai, Thane, Navi Mumbai &amp; Mira-Bhayandar. No registration, no cost.</p>
-        <button class="btn-primary" onclick="showPage('tools')">Explore All Free Tools →</button>
+        <button class="btn-primary" onclick="location.href='/tools/'">Explore All Free Tools →</button>
       </div>
       <div class="tools-mini-grid">
-        <div class="tools-mini-card" onclick="showPage('tools')">
+        <a class="tools-mini-card" href="/tools/#emi" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">🏦</span>
           <h5>EMI Calculator</h5>
           <p>Monthly instalment &amp; total interest for any home loan amount and tenure</p>
           <div class="tools-mini-link">Use Tool →</div>
-        </div>
-        <div class="tools-mini-card" onclick="showPage('tools')">
+        </a>
+        <a class="tools-mini-card" href="/tools/#stamp" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">📋</span>
           <h5>Stamp Duty</h5>
           <p>Exact stamp duty &amp; registration charges across Maharashtra</p>
           <div class="tools-mini-link">Use Tool →</div>
-        </div>
-        <div class="tools-mini-card" onclick="showPage('tools')">
+        </a>
+        <a class="tools-mini-card" href="/tools/#rvb" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">⚖️</span>
           <h5>Rent vs Buy</h5>
           <p>See when buying becomes cheaper than renting — with break-even year</p>
           <div class="tools-mini-link">Use Tool →</div>
-        </div>
-        <div class="tools-mini-card" onclick="showPage('tools')">
+        </a>
+        <a class="tools-mini-card" href="/tools/#budget" style="display:block;color:inherit;text-decoration:none;">
           <span class="tmc-icon">🏡</span>
           <h5>Budget Planner</h5>
           <p>Discover which BHK fits your income, savings and preferred area</p>
           <div class="tools-mini-link">Use Tool →</div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1400,161 +1400,7 @@ footer { padding-bottom: 6rem; }
 
 
 <!-- ============================================================ SELL YOUR PROPERTY PAGE ============================================================ -->
-<div id="sell-page" class="page">
-  <div class="page-header" style="padding-top:5.5rem;">
-    <span class="section-tag-light">Sell With Confidence</span>
-    <h1>Sell Your Property with<br><span style="color:var(--gold);">Maharashtra's Trusted Advisors</span></h1>
-    <p>Whether it's a 1 RK, a family flat, a shop or a bungalow — we help you find genuine buyers and get the right price.</p>
-  </div>
-
-  <!-- Sell Property Form - Same Layout as Contact Us -->
-  <div class="contact-content" style="background: #fff;">
-    <div class="contact-inner">
-      <div class="contact-grid">
-        <!-- Info Panel - Left Side (Blue Background) -->
-        <div class="contact-info" style="background: var(--navy);">
-          <h3>Why Sell with<br>A&amp;A Landgate</h3>
-          <p>Selling a property is a big decision. We give every seller — whatever the property's value — honest price advice, active marketing and personal follow-up until the sale is registered.</p>
-          
-          <div class="c-detail">
-            <div class="c-icon">✓</div>
-            <div class="c-text"><strong>All Property Types</strong>Flats, Shops, Offices &amp; Plots</div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">✓</div>
-            <div class="c-text"><strong>Buyer Reach</strong>Local Families, Investors &amp; NRIs</div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">✓</div>
-            <div class="c-text"><strong>Fair Price Guidance</strong>Based on Recent Registered Deals</div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">✓</div>
-            <div class="c-text"><strong>Seller Advantage</strong>Free Marketing &amp; Confidential Sales</div>
-          </div>
-          
-        </div>
-
-        <!-- Sell Form - Right Side (White Background) -->
-        <div class="contact-form">
-          <form id="sell-form" class="lead-form" data-lead-type="Sell" novalidate onsubmit="return submitLead(event, 'sell')">
-          <input type="text" name="website" id="sell-website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-          <div class="form-group"><label for="sell-name">Full Name *</label><input type="text" id="sell-name" autocomplete="name" placeholder="Your full name" required></div>
-          <div class="form-row" style="margin-bottom:0;">
-            <div class="form-group"><label for="sell-phone">Contact Number *</label><input type="tel" id="sell-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
-            <div class="form-group"><label for="sell-email">Email ID (optional)</label><input type="email" id="sell-email" autocomplete="email"></div>
-          </div>
-          <div class="form-group">
-            <label for="sell-location">Property Location</label>
-            <input type="text" id="sell-location" placeholder="e.g. Mira Road, Thane West, Bandra">
-          </div>
-          <div class="checkbox-group">
-            <span class="checkbox-label">Property Type</span>
-            <div class="checkbox-grid">
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="1RK"><span>1 RK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="1BHK"><span>1 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="2BHK"><span>2 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="3BHK"><span>3 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="4BHK+"><span>4 BHK+</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="Bungalow/Villa"><span>Bungalow / Villa</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="Shop/Office"><span>Shop / Office</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="sell-prop" value="Plot"><span>Plot / Land</span></label>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="sell-range">Expected Price / Value Range</label>
-            <select id="sell-range">
-              <option value="">&#8212; Select Expected Price Range &#8212;</option>
-              <option>Under &#8377; 25 Lakh</option>
-              <option>&#8377; 25 Lakh &#8211; &#8377; 50 Lakh</option>
-              <option>&#8377; 50 Lakh &#8211; &#8377; 1 Crore</option>
-              <option>&#8377; 1 Crore &#8211; &#8377; 2 Crore</option>
-              <option>&#8377; 2 Crore &#8211; &#8377; 5 Crore</option>
-              <option>Above &#8377; 5 Crore</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="sell-message">Property Description</label>
-            <textarea id="sell-message" placeholder="Carpet area, floor, age of building, parking, ownership status, etc."></textarea>
-          </div>
-          <button type="submit" class="submit-btn" id="sell-submit">Submit Property &#8594;</button>
-          <div class="success-msg" id="sell-success" role="status">&#10003; Thank you! We've received your property details and will contact you within 24 hours.</div>
-          <div class="error-msg" id="sell-error" role="alert"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Content Below Form -->
-  <div class="sell-content">
-    <div class="sell-inner">
-      <div class="sell-specialty-grid">
-        <div class="sell-specialty">
-          <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.75rem;">Our Specialty</span>
-          <h2>Every Property Deserves the Right Buyer</h2>
-          <p>A&amp;A Landgate helps owners sell every kind of property — compact 1 RK and 1 BHK flats, family homes, shops, offices, plots and premium residences. Big or small, every listing gets the same attention.</p>
-          <p>We price your property using recent registered deals in your area, market it actively online and through our buyer network, and screen enquiries so you only meet serious, genuine buyers.</p>
-          <p>Whether it's a flat in Mira Road, a shop in Thane or a sea-facing apartment in Bandra — we work to find the right buyer and close at the right price.</p>
-        </div>
-        <div class="sell-how">
-          <span style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.75rem;">How We Sell</span>
-          <h2>Our Sales Process</h2>
-          <div class="sell-steps">
-            <div class="sell-step"><div class="sell-step-dot"></div><div class="sell-step-text"><strong>Strong Digital Presence</strong><span>Listings promoted across Google, property portals and social media — reaching serious buyers across India and abroad.</span></div></div>
-            <div class="sell-step"><div class="sell-step-dot"></div><div class="sell-step-text"><strong>Curated Buyer Database</strong><span>A growing network of genuine home-buyers, investors and NRIs actively looking for property in Maharashtra.</span></div></div>
-            <div class="sell-step"><div class="sell-step-dot"></div><div class="sell-step-text"><strong>Professional Property Showcases</strong><span>Good photographs, video walkthroughs and clear property details that attract genuine, qualified enquiries.</span></div></div>
-            <div class="sell-step"><div class="sell-step-dot"></div><div class="sell-step-text"><strong>End-to-End Advisory</strong><span>Pricing, positioning, negotiation, and closing handled personally by our senior partners — from day one to registration.</span></div></div>
-            <div class="sell-step"><div class="sell-step-dot"></div><div class="sell-step-text"><strong>Confidential Marketing Available</strong><span>For sellers requiring discretion, we offer off-market listing services with full confidentiality.</span></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sell FAQ -->
-  <div class="sell-faq">
-    <div class="sell-faq-inner">
-      <div class="sell-faq-header">
-        <div class="section-eyebrow" style="justify-content:center;">Seller Questions</div>
-        <h2 class="section-h2-dark" style="text-align:center;margin-top:0.5rem;">Frequently Asked Questions</h2>
-      </div>
-      <div style="background:#fff;border:1px solid rgba(201,168,76,0.15);padding:0 2rem;">
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">How do I list my property for sale with A&amp;A Landgate? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">Email complete property details — carpet area, exact location, floor, parking, ownership status, and expected price — to info@aalandgate.com or call / WhatsApp +91 96532 36410. Alternatively, fill in the form above and we will contact you within 24 hours.</div>
-        </div>
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">What types of properties do you represent? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">All of them — from 1 RK and 1 BHK flats to large family homes, premium apartments, shops, offices and plots across Mumbai, Thane, Navi Mumbai and the wider Maharashtra market. Once we receive your details, we personally inspect the property and suggest a realistic price.</div>
-        </div>
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">Do you charge for marketing and photography? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">No. All marketing costs — including photography, digital promotion, and video walkthroughs — are borne entirely by us. Our remuneration comes only through brokerage commission payable on successful completion of the sale.</div>
-        </div>
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">How long does it take to sell a property? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">Exceptional properties in strong locations with competitive pricing may sell within 1–3 months. In most cases, sellers should expect a maximum timeline of up to 6 months, depending on pricing strategy, market conditions, and property type.</div>
-        </div>
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">Can I sell my property if I am an NRI or outside Mumbai? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">Absolutely. We have extensive experience with NRI and outstation sellers. We manage viewings, marketing, and negotiations end-to-end, keeping you fully informed at each stage while handling all on-ground coordination in full compliance with FEMA guidelines.</div>
-        </div>
-        <div class="faq-item" style="border-bottom:1px solid rgba(0,0,0,0.06);">
-          <div class="faq-q sell-faq-q" onclick="toggleFaq(this)" style="color:var(--navy);">What is your brokerage commission for sellers? <span class="faq-icon">+</span></div>
-          <div class="faq-a sell-faq-a" style="color:var(--muted);">Our brokerage commission for resale residential transactions depends on the complexity of the project. Commercial and plot transactions may vary — please speak with our team for a detailed breakdown.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA Strip -->
-  <div style="background:var(--navy);padding:4rem 3rem;text-align:center;border-top:1px solid var(--border-gold);">
-    <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:#fff;margin-bottom:0.5rem;">Thinking of Selling Your Property?</p>
-    <p style="font-size:13px;color:#fff;margin-bottom:2rem;">No obligation. Honest price advice. Personal attention from day one.</p>
-    <button class="btn-primary" onclick="showPage('contact')">Request a Private Consultation &#8594;</button>
-  </div>
-</div><!-- /sell-page -->
+<!-- /sell-page -->
 
 
 <!-- ============================================================ BROKERAGE PAGE ============================================================ -->
@@ -1585,88 +1431,7 @@ footer { padding-bottom: 6rem; }
 
 
 <!-- ============================================================ CONTACT PAGE ============================================================ -->
-<div id="contact-page" class="page">
-  <div class="page-header" style="padding-top:5.5rem;">
-    <span class="section-tag-light">Let's Connect</span>
-    <h1>Contact A&amp;A Landgate</h1>
-    <p>Our experts are ready to assist you. Fill in the form and we'll respond within 24 hours.</p>
-  </div>
-  <div class="contact-content">
-    <div class="contact-inner">
-      <div class="contact-grid">
-        <!-- Info Panel -->
-        <div class="contact-info">
-          <h3>We'd Love to<br>Hear From You</h3>
-          <p>Whether you're looking to buy, sell, invest, or simply explore — our team is ready to help you find the right property for your budget anywhere in Maharashtra.</p>
-          <div class="c-detail">
-            <div class="c-icon">&#128205;</div>
-            <div class="c-text"><strong>Office Address</strong>Shop No 2, D Wing, Happy Home Estate IV, Poonam Sagar Complex, Mira Road East, Thane - 401107, Maharashtra</div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">&#128222;</div>
-            <div class="c-text"><strong>Phone / WhatsApp</strong><a href="tel:+919653236410" style="color:#fff;text-decoration:none;">+91 96532 36410</a><br><a href="https://wa.me/919653236410" target="_blank" rel="noopener" class="wa-inline">Chat on 96532 36410 &#8594;</a></div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">&#9993;</div>
-            <div class="c-text"><strong>Email</strong>info@aalandgate.com</div>
-          </div>
-          <div class="c-detail">
-            <div class="c-icon">&#128336;</div>
-            <div class="c-text"><strong>Working Hours</strong>9:00 AM – 9:00 PM, All Days</div>
-          </div>
-        </div>
-
-        <!-- Contact Form -->
-        <div class="contact-form">
-          <form id="contact-form" class="lead-form" data-lead-type="Buy / Enquiry" novalidate onsubmit="return submitLead(event, 'contact')">
-          <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
-          <div class="form-group"><label for="contact-name">Full Name *</label><input type="text" id="contact-name" autocomplete="name" placeholder="Your full name" required></div>
-          <div class="form-row" style="margin-bottom:0;">
-            <div class="form-group"><label for="contact-phone">Contact Number *</label><input type="tel" id="contact-phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></div>
-            <div class="form-group"><label for="contact-email">Email ID (optional)</label><input type="email" id="contact-email" autocomplete="email"></div>
-          </div>
-          <div class="form-group">
-            <label for="contact-location">Property Location</label>
-            <input type="text" id="contact-location" placeholder="e.g. Mira Road, Thane West, Bandra">
-          </div>
-          <div class="checkbox-group">
-            <span class="checkbox-label">Property Interested In</span>
-            <div class="checkbox-grid">
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="1RK"><span>1 RK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="1BHK"><span>1 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="2BHK"><span>2 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="3BHK"><span>3 BHK</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="4BHK+"><span>4 BHK+</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="Bungalow/Villa"><span>Bungalow / Villa</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="Shop/Office"><span>Shop / Office</span></label>
-              <label class="checkbox-item"><input type="checkbox" name="contact-prop" value="Plot"><span>Plot / Land</span></label>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="contact-range">Budget Range</label>
-            <select id="contact-range">
-              <option value="">&#8212; Select Budget Range &#8212;</option>
-              <option>Under &#8377; 25 Lakh</option>
-              <option>&#8377; 25 Lakh &#8211; &#8377; 50 Lakh</option>
-              <option>&#8377; 50 Lakh &#8211; &#8377; 1 Crore</option>
-              <option>&#8377; 1 Crore &#8211; &#8377; 2 Crore</option>
-              <option>&#8377; 2 Crore &#8211; &#8377; 5 Crore</option>
-              <option>Above &#8377; 5 Crore</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" placeholder="Tell us about possession timeline, loan requirement, or anything else on your mind..."></textarea>
-          </div>
-          <button type="submit" class="submit-btn" id="contact-submit">Send Enquiry &#8594;</button>
-          <div class="success-msg" id="contact-success" role="status">&#10003; Thank you! We've received your enquiry and will contact you within 24 hours.</div>
-          <div class="error-msg" id="contact-error" role="alert"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</div><!-- /contact-page -->
+<!-- /contact-page -->
 
 <!-- ==================== SERVICES PAGE ==================== -->
 <style>
@@ -1679,502 +1444,7 @@ footer { padding-bottom: 6rem; }
 
 
 <!-- ==================== FREE TOOLS PAGE ==================== -->
-<div id="tools-page" class="page" style="background:var(--navy);min-height:100vh;">
-
-  <!-- Page Header -->
-  <div class="page-header" style="padding-top:7rem;">
-    <span class="section-tag-light">Completely Free · No Login Required</span>
-    <h1>Free Real Estate Tools</h1>
-    <p>Smart calculators built for home buyers in Mumbai, Thane, Navi Mumbai &amp; Mira-Bhayandar. Plan your budget, estimate costs, and make confident decisions.</p>
-  </div>
-
-  <!-- Overview cards -->
-  <div class="tools-wrap" style="padding-top:2rem;padding-bottom:0;">
-    <div class="tools-overview">
-      <div class="tool-ov-card" onclick="switchTool('emi')">
-        <div class="tool-ov-icon">🏦</div>
-        <h4>EMI Calculator</h4>
-        <p>Find your monthly instalment and total interest for any home loan amount and tenure.</p>
-        <div class="tool-ov-link">Use Tool →</div>
-      </div>
-      <div class="tool-ov-card" onclick="switchTool('stamp')">
-        <div class="tool-ov-icon">📋</div>
-        <h4>Stamp Duty Calculator</h4>
-        <p>Calculate exact stamp duty &amp; registration charges for any Maharashtra property purchase.</p>
-        <div class="tool-ov-link">Use Tool →</div>
-      </div>
-      <div class="tool-ov-card" onclick="switchTool('rvb')">
-        <div class="tool-ov-icon">⚖️</div>
-        <h4>Rent vs Buy Analyzer</h4>
-        <p>Compare the total cost of renting vs buying over time and find your break-even point.</p>
-        <div class="tool-ov-link">Use Tool →</div>
-      </div>
-      <div class="tool-ov-card" onclick="switchTool('budget')">
-        <div class="tool-ov-icon">🏡</div>
-        <h4>Budget Planner</h4>
-        <p>Enter your income and savings to discover your maximum budget and the right BHK for you.</p>
-        <div class="tool-ov-link">Use Tool →</div>
-      </div>
-      <div class="tool-ov-card" onclick="switchTool('totalcost')">
-        <div class="tool-ov-icon">🧮</div>
-        <h4>Total Acquisition Cost</h4>
-        <p>Enter carpet area, rate per sq ft and all charges to get the full &amp; final cost of the property.</p>
-        <div class="tool-ov-link">Use Tool →</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tab navigation -->
-  <div class="tools-wrap" style="padding-top:0;padding-bottom:0;">
-    <div class="tools-tabs-nav">
-      <button class="tools-tab-btn t-active" id="tab-emi" onclick="switchTool('emi')">🏦 EMI Calculator</button>
-      <button class="tools-tab-btn" id="tab-stamp" onclick="switchTool('stamp')">📋 Stamp Duty</button>
-      <button class="tools-tab-btn" id="tab-rvb" onclick="switchTool('rvb')">⚖️ Rent vs Buy</button>
-      <button class="tools-tab-btn" id="tab-budget" onclick="switchTool('budget')">🏡 Budget Planner</button>
-      <button class="tools-tab-btn" id="tab-totalcost" onclick="switchTool('totalcost')">🧮 Total Cost</button>
-    </div>
-  </div>
-
-  <!-- ======= EMI CALCULATOR ======= -->
-  <div class="tools-wrap" id="panel-emi" style="padding-top:1.5rem;">
-    <div class="tool-panel t-open">
-      <div>
-        <div class="calc-card">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Home Loan EMI Calculator</div>
-          <div class="calc-field">
-            <label class="calc-label">Loan Amount (₹)</label>
-            <input class="calc-input" id="emi-loan" type="number" placeholder="e.g. 5000000" min="100000" max="100000000" step="50000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Annual Interest Rate (%)</label>
-            <input class="calc-input" id="emi-rate" type="number" placeholder="e.g. 8.5" min="5" max="20" step="0.05">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Loan Tenure (Years)</label>
-            <input class="calc-input" id="emi-tenure" type="number" placeholder="e.g. 20" min="1" max="30">
-          </div>
-          <button class="calc-btn" onclick="calcEMI()">Calculate EMI</button>
-        </div>
-        <div class="calc-result-panel" id="emi-result">
-          <div class="calc-result-eyebrow">Your Loan Summary</div>
-          <div class="cr-metric">
-            <div class="cr-value cr-gold" id="emi-monthly">—</div>
-            <div class="cr-label">Monthly EMI</div>
-          </div>
-          <div class="cr-breakdown">
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="emi-principal">—</div>
-              <div class="cr-b-label">Principal Amount</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="emi-interest">—</div>
-              <div class="cr-b-label">Total Interest</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="emi-total">—</div>
-              <div class="cr-b-label">Total Payment</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="emi-int-pct">—</div>
-              <div class="cr-b-label">Interest as % of Loan</div>
-            </div>
-          </div>
-          <p class="calc-note">Indicative figures. Actual EMI may vary based on your bank's processing and disbursement schedule. Speak with our home loan advisors for the best bank rate.</p>
-        </div>
-      </div>
-      <div class="tool-desc">
-        <h3>Plan Your Home Loan Before You Apply</h3>
-        <p>Your EMI (Equated Monthly Instalment) is the fixed amount you pay every month until your loan is fully repaid. It includes both principal and interest.</p>
-        <p>Use this calculator to find a comfortable EMI for your budget, compare different loan amounts and tenures, and understand the full cost of borrowing before you approach a bank.</p>
-        <ul>
-          <li>A longer tenure lowers your EMI but increases total interest paid</li>
-          <li>Even a 0.25% lower interest rate saves ₹2–5 lakhs over 20 years on a ₹50L loan</li>
-          <li>Most lenders cap EMI at 40–50% of monthly net income</li>
-          <li>Pre-payment reduces your outstanding principal and saves future interest</li>
-        </ul>
-        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Need the Best Home Loan Rate?</div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">We work with 10+ banks and NBFCs. Our advisors compare rates for you and get pre-approval done quickly.</p>
-          <button class="btn-primary" onclick="showPage('contact')" style="font-size:9px;padding:0.7rem 1.5rem;">Get Free Loan Advice</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======= STAMP DUTY CALCULATOR ======= -->
-  <div class="tools-wrap" id="panel-stamp" style="padding-top:1.5rem;display:none;">
-    <div class="tool-panel t-open">
-      <div>
-        <div class="calc-card">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Maharashtra Stamp Duty Calculator</div>
-          <div class="calc-field">
-            <label class="calc-label">Property Value / Agreement Value (₹)</label>
-            <input class="calc-input" id="sd-value" type="number" placeholder="e.g. 7500000" min="100000" step="50000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Location</label>
-            <select class="calc-select" id="sd-location">
-              <option value="mumbai">Mumbai Municipal Area (BMC)</option>
-              <option value="mmr">MMR — Thane, Navi Mumbai, Mira Road, KDMC</option>
-              <option value="pune">Pune Municipal Area (PMC / PCMC)</option>
-              <option value="mah">Rest of Maharashtra</option>
-            </select>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Buyer Gender</label>
-            <select class="calc-select" id="sd-gender">
-              <option value="male">Male</option>
-              <option value="female">Female, sole owner (1% concession)</option>
-              <option value="joint">Joint (Male + Female)</option>
-            </select>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Property Type</label>
-            <select class="calc-select" id="sd-type">
-              <option value="residential">Residential</option>
-              <option value="commercial">Commercial</option>
-            </select>
-          </div>
-          <button class="calc-btn" onclick="calcStampDuty()">Calculate Charges</button>
-        </div>
-        <div class="calc-result-panel" id="sd-result">
-          <div class="calc-result-eyebrow">Total Acquisition Charges</div>
-          <div class="cr-metric">
-            <div class="cr-value cr-gold" id="sd-total">—</div>
-            <div class="cr-label">Total Government Charges</div>
-          </div>
-          <div class="cr-breakdown">
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="sd-stamp">—</div>
-              <div class="cr-b-label">Stamp Duty</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="sd-reg">—</div>
-              <div class="cr-b-label">Registration Charges</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="sd-metro">—</div>
-              <div class="cr-b-label">Metro / Local Cess</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="sd-pct">—</div>
-              <div class="cr-b-label">Effective Rate (%)</div>
-            </div>
-          </div>
-          <p class="calc-note">Based on current Maharashtra government rates (2024–25). Rates are subject to revision; always verify with your legal advisor or the Sub-Registrar office before registration.</p>
-        </div>
-      </div>
-      <div class="tool-desc">
-        <h3>Understand Your True Property Cost</h3>
-        <p>Stamp duty and registration charges are mandatory government fees paid when you register a property in Maharashtra. They can add 6–9% to your purchase cost — a significant amount that many buyers overlook.</p>
-        <p>Maharashtra stamp duty rates vary by:</p>
-        <ul>
-          <li>Location — Mumbai rates differ from MMR and rest of Maharashtra</li>
-          <li>Gender — women buying residential property in their sole name get a 1% concession; if a man is a joint owner, the full rate applies</li>
-          <li>A 1% metro cess is included in the rates for Mumbai, Thane, Pune and Nagpur</li>
-          <li>Registration is 1% of agreement value (max ₹30,000 for most residential)</li>
-          <li>The women’s concession does not apply to commercial property</li>
-        </ul>
-        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Need Help with Registration?</div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">We guide you through the full registration process — from stamp duty payment to final handover — so nothing is missed.</p>
-          <button class="btn-primary" onclick="showPage('contact')" style="font-size:9px;padding:0.7rem 1.5rem;">Talk to Our Team</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======= RENT vs BUY ======= -->
-  <div class="tools-wrap" id="panel-rvb" style="padding-top:1.5rem;display:none;">
-    <div class="tool-panel t-open">
-      <div>
-        <div class="calc-card">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Rent vs Buy Analyzer</div>
-          <div class="calc-field">
-            <label class="calc-label">Property Purchase Price (₹)</label>
-            <input class="calc-input" id="rvb-price" type="number" placeholder="e.g. 8000000" step="100000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Down Payment (%)</label>
-            <input class="calc-input" id="rvb-down" type="number" placeholder="e.g. 20" min="10" max="100" step="1">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Home Loan Interest Rate (%)</label>
-            <input class="calc-input" id="rvb-rate" type="number" placeholder="e.g. 8.75" min="5" max="15" step="0.05">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Monthly Rent You Pay (₹)</label>
-            <input class="calc-input" id="rvb-rent" type="number" placeholder="e.g. 25000" step="500">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Annual Rent Increase (%)</label>
-            <input class="calc-input" id="rvb-rentinc" type="number" placeholder="e.g. 5" min="0" max="20" step="0.5">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Analysis Period (Years)</label>
-            <input class="calc-input" id="rvb-years" type="number" placeholder="e.g. 10" min="1" max="30">
-          </div>
-          <button class="calc-btn" onclick="calcRvB()">Compare Now</button>
-        </div>
-        <div class="calc-result-panel" id="rvb-result">
-          <div class="calc-result-eyebrow">Over Your Analysis Period</div>
-          <div class="cr-metric">
-            <div class="cr-value" id="rvb-verdict">—</div>
-            <div class="cr-label">Financial Verdict</div>
-          </div>
-          <div class="cr-breakdown">
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="rvb-buy-cost">—</div>
-              <div class="cr-b-label">Total Cost of Buying</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="rvb-rent-cost">—</div>
-              <div class="cr-b-label">Total Cost of Renting</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="rvb-emi">—</div>
-              <div class="cr-b-label">Monthly EMI</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="rvb-break">—</div>
-              <div class="cr-b-label">Break-even Year</div>
-            </div>
-          </div>
-          <p class="calc-note">Analysis excludes property appreciation, tax benefits on home loan interest (Sec 24), principal deductions (Sec 80C), maintenance, and investment returns on down payment. Full financial planning should include all factors.</p>
-        </div>
-      </div>
-      <div class="tool-desc">
-        <h3>Is Buying Always Better Than Renting?</h3>
-        <p>In Mumbai's market, the answer depends on the rent-to-price ratio, your loan terms, and how long you plan to stay. This tool compares the actual cash outflow of both paths over time.</p>
-        <ul>
-          <li>In Mumbai, rent-to-price ratios are often 2–3% — buying can take 10+ years to break even on cash flows alone</li>
-          <li>Buying builds equity; renting preserves liquidity and flexibility</li>
-          <li>EMI payments stop after tenure; rent continues rising every year</li>
-          <li>Tax benefits on home loans significantly improve buying economics</li>
-          <li>Property appreciation of 5–8% per year has been the historical norm in MMR</li>
-        </ul>
-        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Want a Personalised Analysis?</div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">Our advisors factor in tax benefits, property appreciation, and your life plan to give a complete picture.</p>
-          <button class="btn-primary" onclick="showPage('contact')" style="font-size:9px;padding:0.7rem 1.5rem;">Book a Free Consultation</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======= BUDGET PLANNER ======= -->
-  <div class="tools-wrap" id="panel-budget" style="padding-top:1.5rem;display:none;">
-    <div class="tool-panel t-open">
-      <div>
-        <div class="calc-card">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem;">Property Budget Planner</div>
-          <div class="calc-field">
-            <label class="calc-label">Monthly Household Income (₹)</label>
-            <input class="calc-input" id="bp-income" type="number" placeholder="e.g. 100000" step="5000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Existing Monthly EMIs / Obligations (₹)</label>
-            <input class="calc-input" id="bp-emi" type="number" placeholder="e.g. 15000" step="1000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Available Down Payment (₹)</label>
-            <input class="calc-input" id="bp-dp" type="number" placeholder="e.g. 1500000" step="50000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Home Loan Interest Rate (%)</label>
-            <input class="calc-input" id="bp-rate" type="number" placeholder="e.g. 8.75" min="5" max="15" step="0.05">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Preferred Area</label>
-            <select class="calc-select" id="bp-area">
-              <option value="mira">Mira Road / Mira-Bhayandar</option>
-              <option value="thane">Thane West / Thane East</option>
-              <option value="navimumbai">Navi Mumbai / Kharghar / Panvel</option>
-              <option value="andheri">Andheri / Goregaon / Malad</option>
-              <option value="powai">Powai / Vikhroli / Mulund</option>
-              <option value="bandra">Bandra / Juhu / Santacruz</option>
-            </select>
-          </div>
-          <button class="calc-btn" onclick="calcBudget()">Find My Budget</button>
-        </div>
-        <div class="calc-result-panel" id="bp-result">
-          <div class="calc-result-eyebrow">Your Property Budget</div>
-          <div class="cr-metric">
-            <div class="cr-value cr-gold" id="bp-max-budget">—</div>
-            <div class="cr-label">Maximum Property Budget</div>
-          </div>
-          <div class="cr-breakdown">
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="bp-max-loan">—</div>
-              <div class="cr-b-label">Max Home Loan Eligible</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="bp-emi-out">—</div>
-              <div class="cr-b-label">Max Monthly EMI</div>
-            </div>
-          </div>
-          <div id="bp-bhk-advice" style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);">
-            <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.75rem;">BHK Recommendation for Your Area</div>
-            <div id="bp-bhk-text" style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.8;"></div>
-          </div>
-          <p class="calc-note">Banks typically limit new home loan EMIs to 40–50% of gross income. This planner uses 40% as a conservative limit. Actual loan eligibility depends on credit score, existing obligations, and the lender's criteria.</p>
-        </div>
-      </div>
-      <div class="tool-desc">
-        <h3>Know Your Numbers Before You House-Hunt</h3>
-        <p>Many buyers start searching for a home without knowing their actual budget — and either fall in love with something unaffordable, or under-spend on a property they could have stretched for.</p>
-        <p>This planner shows you:</p>
-        <ul>
-          <li>How much home loan you're likely to qualify for</li>
-          <li>The maximum property price you can comfortably target</li>
-          <li>Which BHK configurations are realistic in your chosen area</li>
-          <li>An EMI that keeps your finances balanced</li>
-        </ul>
-        <p>Once you know your budget, you can narrow your search and negotiate from a position of knowledge.</p>
-        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Ready to Start Searching?</div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">We'll match you with verified properties that fit your exact budget — no wasted site visits.</p>
-          <button class="btn-primary" onclick="showPage('listings')" style="font-size:9px;padding:0.7rem 1.5rem;">Browse Matching Listings</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======= TOTAL ACQUISITION COST CALCULATOR ======= -->
-  <div class="tools-wrap" id="panel-totalcost" style="padding-top:1.5rem;display:none;">
-    <div class="tool-panel t-open">
-      <div>
-        <div class="calc-card">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:1.5rem;">Full &amp; Final Property Cost Calculator</div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.5rem;">Property Details</div>
-          <div class="calc-field">
-            <label class="calc-label">Carpet Area (sq ft)</label>
-            <input class="calc-input" id="tc-area" type="number" placeholder="e.g. 650" min="100" oninput="tcAutoCalc()">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Rate per sq ft (₹)</label>
-            <input class="calc-input" id="tc-rate" type="number" placeholder="e.g. 10500" min="1000" oninput="tcAutoCalc()">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Agreement / Base Value (₹) <span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;">— auto-filled from above, or enter directly</span></label>
-            <input class="calc-input" id="tc-base" type="number" placeholder="e.g. 6825000" min="100000" oninput="tcBaseOverride(); tcUpdateLive()">
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.75rem;margin-top:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.5rem;">Government Charges</div>
-          <div class="calc-field">
-            <label class="calc-label">Stamp Duty (%)</label>
-            <input class="calc-input" id="tc-stamp" type="number" placeholder="e.g. 6" min="0" max="15" step="0.5" value="6" oninput="tcUpdateLive()">
-            <div class="calc-live-amt" id="tc-stamp-amt"></div>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Registration Charges (%)</label>
-            <input class="calc-input" id="tc-reg" type="number" placeholder="e.g. 1" min="0" max="5" step="0.1" value="1" oninput="tcUpdateLive()">
-            <div class="calc-live-amt" id="tc-reg-amt"></div>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Metro / Local Body Cess (%) <span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;">— 1% for Mumbai, 0 otherwise</span></label>
-            <input class="calc-input" id="tc-cess" type="number" placeholder="e.g. 0 or 1" min="0" max="5" step="0.5" value="0" oninput="tcUpdateLive()">
-            <div class="calc-live-amt" id="tc-cess-amt"></div>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">GST (%) <span style="font-size:10px;color:rgba(255,255,255,0.4);font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;">— 5% under-construction, 0 for ready-to-move</span></label>
-            <input class="calc-input" id="tc-gst" type="number" placeholder="e.g. 5 or 0" min="0" max="12" step="0.5" value="0" oninput="tcUpdateLive()">
-            <div class="calc-live-amt" id="tc-gst-amt"></div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.75rem;margin-top:1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:0.5rem;">Other Charges (Optional)</div>
-          <div class="calc-field">
-            <label class="calc-label">Brokerage / Agent Fee (₹)</label>
-            <input class="calc-input" id="tc-brok" type="number" placeholder="e.g. 100000" min="0" step="1000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Home Loan Processing Fee (₹)</label>
-            <input class="calc-input" id="tc-proc" type="number" placeholder="e.g. 20000" min="0" step="1000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Parking Charges (₹)</label>
-            <input class="calc-input" id="tc-park" type="number" placeholder="e.g. 300000" min="0" step="10000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Legal / Documentation (₹)</label>
-            <input class="calc-input" id="tc-legal" type="number" placeholder="e.g. 25000" min="0" step="1000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Society / Corpus Fund (₹)</label>
-            <input class="calc-input" id="tc-corpus" type="number" placeholder="e.g. 50000" min="0" step="5000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Interior / Modular Kitchen Budget (₹)</label>
-            <input class="calc-input" id="tc-interior" type="number" placeholder="e.g. 500000" min="0" step="10000">
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Any Other Charges (₹)</label>
-            <input class="calc-input" id="tc-other" type="number" placeholder="e.g. 0" min="0" step="1000">
-          </div>
-
-          <button class="calc-btn" onclick="calcTotalCost()">Calculate Full &amp; Final Cost</button>
-        </div>
-
-        <div class="calc-result-panel" id="tc-result">
-          <div class="calc-result-eyebrow">Full &amp; Final Acquisition Cost</div>
-          <div class="cr-metric" style="margin-bottom:1.75rem;">
-            <div class="cr-value cr-gold" id="tc-grand-total">—</div>
-            <div class="cr-label">Total Amount You Will Pay</div>
-          </div>
-
-          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.75rem;">Detailed Breakdown</div>
-          <div id="tc-lines" style="border:1px solid rgba(255,255,255,0.07);"></div>
-
-          <div class="cr-breakdown" style="margin-top:1.25rem;">
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="tc-allincost">—</div>
-              <div class="cr-b-label">All-In Cost per sq ft</div>
-            </div>
-            <div class="cr-b-item">
-              <div class="cr-b-val" id="tc-govt-total">—</div>
-              <div class="cr-b-label">Total Govt Charges</div>
-            </div>
-          </div>
-          <p class="calc-note">Registration charges in Maharashtra are 1% of agreement value with a cap of ₹30,000 for most residential properties. Verify all rates with your legal advisor before registration.</p>
-        </div>
-      </div>
-
-      <div class="tool-desc">
-        <h3>Know Every Rupee Before You Sign</h3>
-        <p>The price you negotiate with the builder or seller is just the starting point. By the time you get possession, the actual amount paid is typically 10–20% higher once government charges, brokerage, loan fees, and other costs are added.</p>
-        <p>This calculator gives you the complete picture — every cost, itemised — so there are no surprises at registration.</p>
-        <ul>
-          <li>Stamp duty in Maharashtra ranges from 4–7% depending on location and buyer gender</li>
-          <li>Registration is 1% of agreement value (capped at ₹30,000 for most residential)</li>
-          <li>GST of 5% applies on under-construction projects; nil for ready-to-move</li>
-          <li>Brokerage is typically 1–2% of the property value</li>
-          <li>Parking, corpus fund and interior costs can add ₹5–15 lakhs or more</li>
-          <li>Mumbai's 6% stamp duty includes a 1% metro cess</li>
-        </ul>
-        <div style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);padding:1.25rem;margin-top:1rem;">
-          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem;">Want Us to Check the Numbers?</div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.6;">Our advisors review all charges on the builder's cost sheet and flag anything that looks incorrect — before you pay.</p>
-          <button class="btn-primary" onclick="showPage('contact')" style="font-size:9px;padding:0.7rem 1.5rem;">Get a Free Cost Review</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA -->
-  <div class="tools-wrap" style="padding-top:4rem;">
-    <div style="background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%,rgba(11,31,58,0.6) 100%);border:1px solid rgba(201,168,76,0.25);padding:3rem 2.5rem;text-align:center;">
-      <div class="section-eyebrow" style="margin-bottom:0.75rem;">Still Have Questions?</div>
-      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-weight:700;color:#fff;margin-bottom:1rem;">Our Experts Are Here to Help</h2>
-      <p style="font-size:14px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 2rem;line-height:1.8;">These tools give you a great starting point. For exact figures, personalised advice, or a detailed financial plan — speak with our consultants.</p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <button class="btn-primary" onclick="showPage('contact')">Book a Free Consultation</button>
-        <a href="https://wa.me/919653236410" target="_blank" rel="noopener" style="font-family:'Cinzel',serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.9rem 2rem;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;transition:all .2s;" onmouseover="this.style.borderColor='#C9A84C';this.style.color='#C9A84C'" onmouseout="this.style.borderColor='rgba(255,255,255,0.4)';this.style.color='#fff'">WhatsApp Us</a>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /tools-page -->
+<!-- /tools-page -->
 
 
 <!-- ==================== FOOTER ==================== -->
@@ -2203,8 +1473,8 @@ footer { padding-bottom: 6rem; }
           <h4>Services</h4>
           <ul>
 <li><a href="/services/" onclick="showPage('services');return false;" style="color:inherit;text-decoration:none;">All Services</a></li>
-<li><a href="/#sell" onclick="showPage('sell');return false;" style="color:inherit;text-decoration:none;">Sell Your Property</a></li>
-<li><a href="/#contact" onclick="showPage('contact');return false;" style="color:inherit;text-decoration:none;">NRI Investment &amp; Advisory</a></li>
+<li><a href="/sell/" style="color:inherit;text-decoration:none;">Sell Your Property</a></li>
+<li><a href="/contact/" style="color:inherit;text-decoration:none;">NRI Investment &amp; Advisory</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -2212,7 +1482,7 @@ footer { padding-bottom: 6rem; }
           <ul>
 <li><a href="/about/" onclick="showPage('about');return false;" style="color:inherit;text-decoration:none;">About Us</a></li>
 <li><a href="/blog/" onclick="showPage('blog');return false;" style="color:inherit;text-decoration:none;">Blog</a></li>
-<li><a href="/#tools" onclick="showPage('tools');return false;" style="color:inherit;text-decoration:none;">Free Tools</a></li>
+<li><a href="/tools/" style="color:inherit;text-decoration:none;">Free Tools</a></li>
 <li><a href="/faq/" onclick="showPage('faq');return false;" style="color:inherit;text-decoration:none;">FAQ</a></li>
           </ul>
         </div>
@@ -2223,7 +1493,7 @@ footer { padding-bottom: 6rem; }
             <li>info@aalandgate.com</li>
             <li><a href="tel:+919653236410" style="color:inherit;text-decoration:none;">+91 96532 36410</a></li>
             <li><a href="https://wa.me/919653236410" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">WhatsApp us</a></li>
-            <li><a href="/#contact" onclick="showPage('contact');return false;" style="color:inherit;text-decoration:none;">Book a Consultation</a></li>
+            <li><a href="/contact/" style="color:inherit;text-decoration:none;">Book a Consultation</a></li>
           </ul>
         </div>
       </div>
@@ -2234,7 +1504,7 @@ footer { padding-bottom: 6rem; }
         <a href="/" onclick="showPage('home');return false;">Home</a>
         <a href="/blog/" onclick="showPage('blog');return false;">Blog</a>
         <a href="/faq/" onclick="showPage('faq');return false;">FAQ</a>
-        <a href="/#contact" onclick="showPage('contact');return false;">Contact</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </div>
@@ -2292,7 +1562,7 @@ function closeMobileMenu() {
 }
 
 // Sections that have their own crawlable page: always open the real URL (never a # link)
-var REAL_URL = { listings: '/listings/', about: '/about/', services: '/services/', faq: '/faq/', blog: '/blog/' };
+var REAL_URL = { listings: '/listings/', about: '/about/', services: '/services/', faq: '/faq/', blog: '/blog/', sell: '/sell/', contact: '/contact/', tools: '/tools/' };
 function projectUrl(p) { return p && p.slug ? '/projects/' + p.slug + '/' : null; }
 function showPage(name) {
   closeMobileMenu();

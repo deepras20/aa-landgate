@@ -39,8 +39,10 @@ Blog articles are added every Sunday automatically via a Claude scheduled task.
 Google can't index `/#...` URLs, so each listing and section also exists as a real page.
 After adding or editing a listing in `index.html` (give it a unique `slug`), run:
 
-    pip install playwright && python3 tools/build_static.py
+    pip install playwright && python3 _build/build_static.py
 
 This regenerates `/projects/<slug>/`, `/listings/`, `/about/`, `/services/`, `/faq/`, `/blog/`,
 `/areas/*/`, `assets/css/site.css`, `assets/js/static.js` and `sitemap.xml`. Commit them all.
-New area pages and page titles are configured at the top of `tools/build_static.py`.
+New area pages and page titles are configured at the top of `_build/build_static.py`.
+The Listings, About, Services, FAQ, Blog, Tools, Sell and Contact page content is edited in `_build/sections.html`
+(it is no longer part of the home page).
