@@ -40,13 +40,14 @@ TITLES = {
     'AAL-NP-005': 'Sonam Mira Crest Mira Road | Ready to Move 2 BHK, OC Received',
     'AAL-NP-006': 'Sethia Marine View Borivali West | Sea-Facing 1 BHK & Jodi Flats',
     'AAL-NP-007': 'Akash Angarika Bhayandar East | 1, 2 & 3 BHK & Offices',
+    'AAL-NP-008': 'JP North Codename Endgame Mira Road East | 2, 3 & 4 BHK',
     'AAL-RS-001': 'Sea-View 2,400 sq ft Furnished Flat for Sale in Versova',
     'AAL-RS-002': '2 BHK Flat for Sale in Beverly Park, Mira Road East | 1,024 sq ft',
 }
 LOCALITY = {  # schema addressLocality
     'AAL-LX-001': 'Borivali West', 'AAL-NP-002': 'Mira Road East', 'AAL-NP-003': 'Dahisar East',
     'AAL-NP-004': 'Mira Road East', 'AAL-NP-005': 'Mira Road East', 'AAL-NP-006': 'Borivali West',
-    'AAL-NP-007': 'Bhayandar East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East',
+    'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East',
 }
 CAT_NAME = {'luxury': 'Luxury Collection', 'new': 'New Projects', 'resale': 'Resale'}
 
@@ -73,7 +74,7 @@ AREAS = [
         'title': 'New Projects & Flats in Mira Road & Bhayandar | A&A Landgate',
         'h1': 'New Projects & Flats in Mira Road East & Bhayandar East',
         'desc': 'MahaRERA-registered new projects, ready-to-move and resale flats in Mira Road East & Bhayandar East: Sunteck, Sonam, Akash. 0% brokerage on new projects.',
-        'codes': ['AAL-NP-002', 'AAL-NP-004', 'AAL-NP-005', 'AAL-NP-007', 'AAL-RS-002'],
+        'codes': ['AAL-NP-002', 'AAL-NP-004', 'AAL-NP-005', 'AAL-NP-007', 'AAL-NP-008', 'AAL-RS-002'],
         'intro': [
             'Mira Road East and Bhayandar East, together known as Mira-Bhayandar, have become one of the most active home-buying markets on Mumbai’s western edge. The area sits just north of Dahisar on the Western Express Highway, with Mira Road and Bhayandar stations on the Western Railway line and the new Metro Line 9 corridor running through it.',
             'Buyers here get far more space for their budget than in the western suburbs further south, along with established neighbourhoods such as Beverly Park, Kashigaon and Indralok, good schools, hospitals and markets. New launches range from compact 1 BHKs to large higher-floor homes in some of the tallest towers in the locality.',
