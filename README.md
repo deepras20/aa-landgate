@@ -46,3 +46,21 @@ This regenerates `/projects/<slug>/`, `/listings/`, `/about/`, `/services/`, `/f
 New area pages and page titles are configured at the top of `_build/build_static.py`.
 The Listings, About, Services, FAQ, Blog, Tools, Sell and Contact page content is edited in `_build/sections.html`
 (it is no longer part of the home page).
+
+## Search fields for every listing
+
+Every listing (luxury, new project, resale) should carry these so people find it under any name,
+both on Google and in the site's own search box:
+
+- `aka` – other names buyers type, e.g. `['JP North Endgame', 'JP North End Game']` (new and luxury
+  projects). Shown on the page as "Also known as", added to the schema as `alternateName`, used by
+  site search, and used to write an automatic "Is X the same as Y?" FAQ.
+- `keys` – extra hidden search words (locality, landmarks, short names), used by site search only.
+  Resale listings use `keys` instead of `aka`.
+- `metaDesc` – optional hand-written Google snippet. If it's missing, the build writes one from
+  the name, first alias, developer, area, configuration, MahaRERA number and 0% brokerage.
+- `faqs` – optional `[[question, answer], …]` added to the page's FAQ and FAQ schema.
+- A title in `TITLES` in `_build/build_static.py` that starts with the name people search most.
+
+Site search entries for listings are generated automatically from the listing data, so a new
+listing never needs a hand-written search entry.

@@ -304,9 +304,34 @@ def project_faqs(p):
     else:
         qas.append((f'What is the price of {n}?', 'Prices are shared on enquiry, as they depend on the floor, view and current offers. Contact A&A Landgate for the latest price sheet and payment plans.'))
         qas.append((f'Does A&A Landgate charge brokerage for {n}?', 'No. A&A Landgate charges 0% brokerage to buyers on new projects.'))
-    qas.extend((q, a) for q, a in (p.get('faqs') or []))
+    custom = p.get('faqs') or []
+    custom_q = ' '.join(q.lower() for q, a in custom)
+    dev = p.get('developer') or ''
+    if cat != 'resale' and dev and 'owner' not in dev.lower() and dev.lower() not in n.lower() and 'developer' not in custom_q:
+        qas.append((f'Who is the developer of {n}?', f'{n} is developed by {dev}.'))
+    aka = p.get('aka') or []
+    if aka and 'same as' not in custom_q:
+        names = ', '.join(aka[:-1]) + (' and ' if len(aka) > 1 else '') + aka[-1]
+        qas.append((f'Is {aka[0]} the same as {n}?', f"Yes. {names} {'are other names' if len(aka) > 1 else 'is another name'} people use when searching for {n} at {p['location']}."))
+    qas.extend((q, a) for q, a in custom)
     qas.append((f'How can I book a site visit to {n}?', 'Tap Enquire Now on this page or WhatsApp A&A Landgate on +91 96532 36410, and we will arrange a site visit.'))
     return qas
+
+def auto_desc(p):
+    """Search-snippet text for listings without a hand-written metaDesc: leads with the name and its
+    aliases, then developer, location, configuration, MahaRERA and the 0% brokerage offer."""
+    if p.get('cat') == 'resale':
+        return p.get('summary') or p['intro']
+    n, dev, aka = p['name'], p.get('developer') or '', p.get('aka') or []
+    head = n + (f' ({aka[0]})' if aka else '') + (f' by {dev}' if dev and dev.lower() not in n.lower() else '') + f", {p['area']}"
+    parts = [head + '.', f"{p['config']}.", f"MahaRERA {p['rera'].split('|')[0].strip()}." if p.get('rera') else '', '0% brokerage – enquire now.']
+    out = ''
+    for part in parts:
+        if part and len(out) + len(part) + 1 <= 158: out = (out + ' ' + part).strip()
+    if len(out) < 90:
+        extra = p.get('summary') or ''
+        if extra and len(out) + len(extra) + 1 <= 158: out += ' ' + extra
+    return out
 
 def card(p):
     lux = p.get('cat') == 'luxury'
@@ -352,7 +377,7 @@ def main():
         path = f'/projects/{p["slug"]}/'
         title = TITLES.get(code, f'{p["name"]}, {p["area"]}')
         if len(title) <= 50: title += ' | A&A Landgate'  # Google shows the site name separately; keep titles ~65 chars
-        desc = (p.get('metaDesc') or p.get('summary') or p['intro'])
+        desc = p.get('metaDesc') or auto_desc(p)
         if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
         imgs = [SITE + '/' + p['media']['dir'].lstrip('/') + ph[0] for ph in p['media']['photos'][:6]]
         place = {'@context': 'https://schema.org', '@type': 'Apartment' if cat == 'resale' else 'ApartmentComplex',

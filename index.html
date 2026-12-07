@@ -498,7 +498,7 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .np-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border: none; background: rgba(255,255,255,0.9); color: var(--navy); font-size: 20px; line-height: 1; cursor: pointer; }
 .np-arrow.prev { left: 8px; } .np-arrow.next { right: 8px; }
 .np-sound { position: absolute; right: 10px; bottom: 10px; z-index: 2; border: none; background: rgba(0,0,0,0.6); color: #fff; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; padding: 6px 10px; cursor: pointer; }
-.np-dots { display: flex; gap: 8px; margin-top: 1rem; }
+.np-dots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; max-width: 100%; justify-content: center; }
 .np-dot { width: 8px; height: 8px; padding: 0; border: 1px solid var(--gold); background: transparent; cursor: pointer; transition: all .25s; }
 .np-dot.on { width: 24px; background: var(--gold); }
 .np-tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); border: 1px solid var(--border-gold); padding: 6px 10px; }
@@ -1760,6 +1760,8 @@ function enquireListing(propertyRef) {
 var NEW_PROJECTS = [
   {
     code: 'AAL-NP-002',
+    aka: ['Sunteck Sky Park', 'Sunteck SkyPark Mira Road', 'Sky Park Mira Road'],
+    keys: 'sunteck skypark higher league beverly park mira bhayandar 2 3 bhk',
     slug: 'sunteck-skypark-mira-road-east',
     summary: 'Higher-floor 2 & 3 Bed SkyDeck residences at the tallest towers of Mira-Bhayandar, with an infinity pool about 50 ft up and a European-style retail avenue.',
     developer: 'Sunteck Realty',
@@ -1824,6 +1826,8 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-003',
+    aka: ['Empire Greens Dahisar', 'Empire Realty Dahisar East'],
+    keys: 'empire greens sv road dahisar east 1 2 3 bhk',
     slug: 'empire-greens-dahisar-east',
     summary: '1, 2 & 3 BHK homes across two 14-storey wings on S.V. Road, with a rooftop café, cineplex lounge and Dahisar rail and metro within walking distance.',
     developer: 'Empire Realty',
@@ -1891,6 +1895,8 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-004',
+    aka: ['Sunteck Belvedere', 'Belvedere Park Mira Road', 'Sunteck Belvedere Park Mira Bhayandar'],
+    keys: 'sunteck belvedere park western express highway mira road deck',
     slug: 'sunteck-belvedere-park-mira-road-east',
     summary: '2 & 3 Bed deck residences in a 50-storey tower on the Western Express Highway, beside one of Mumbai’s largest green landscapes.',
     developer: 'Sunteck Realty',
@@ -1949,6 +1955,8 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-005',
+    aka: ['Sonam Miracrest', 'Mira Crest Mira Road', 'Sonam Mira Crest Kashigaon'],
+    keys: 'sonam miracrest kashigaon ready to move oc received 2 bhk jodi',
     slug: 'sonam-mira-crest-mira-road-east',
     summary: 'OC received – ready-to-move 2 BHK homes on the 25th to 30th floors of Mira-Bhayandar’s first twin tower, with a sky bridge and sky gym.',
     developer: 'Sonam Group',
@@ -2016,6 +2024,8 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-006',
+    aka: ['Sethia Marineview', 'Sethia Marine View Gorai', 'Sethia Gorai Borivali'],
+    keys: 'sethia marine view gorai creek sea facing borivali west 1 bhk jodi',
     slug: 'sethia-marine-view-borivali-west',
     summary: 'Sea-facing 1 BHK & Jodi deck apartments beside Gorai Creek, nearing possession in 2026 – only a few homes left.',
     developer: 'Sethia Infrastructure',
@@ -2086,6 +2096,8 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-007',
+    aka: ['Shubh Angarika', 'Akash Angarika Bhayandar', 'K.D Empire Bhayandar'],
+    keys: 'akash angarika shubh angarika kd empire indralok ramdev park bhayandar east',
     slug: 'akash-angarika-bhayandar-east',
     summary: '1, 2 & 3 BHK apartments and offices in a G + 22 landmark tower opposite Ramdev Park Garden, with exclusive terrace amenities.',
     developer: 'K.D Empire',
@@ -2143,6 +2155,7 @@ var NEW_PROJECTS = [
   },
   {
     code: 'AAL-NP-008',
+    keys: 'jp north end game endgame codename jp infra kashimira',
     slug: 'jp-north-codename-endgame-mira-road-east',
     aka: ['JP North Endgame', 'JP North End Game', 'JP Codename Endgame', 'JP Infra Endgame'],
     metaDesc: 'JP North Endgame (JP Codename Endgame) by JP Infra, Mira Road East – 2, 3 & 4 BHK in twin 38-storey towers. MahaRERA PM1330002600945. 0% brokerage.',
@@ -2214,6 +2227,8 @@ var NEW_PROJECTS = [
 var LUXURY_LISTINGS = [
   {
     code: 'AAL-LX-001',
+    aka: ['Hiranandani Gorai', 'House of Hiranandani Gorai', 'Hiranandani Borivali West'],
+    keys: 'hiranandani gorai creek mangroves borivali west luxury deck pre-launch',
     slug: 'house-of-hiranandani-borivali-west',
     summary: 'Luxury 2 & 3 BHK deck apartments in the tallest towers of the vicinity, with lifetime views of the mangroves and Gorai Creek – pre-launch booking now open.',
     cat: 'luxury',
@@ -2266,6 +2281,7 @@ var LUXURY_LISTINGS = [
 var RESALE_LISTINGS = [
   {
     code: 'AAL-RS-001',
+    keys: 'versova sea view flat for sale furnished resale andheri west 2400 sq ft celebrity',
     summary: 'Fully furnished 2,400 sq ft sea-view residence in Versova with marble-finish floors, a hand-painted ceiling and a wide sea-facing balcony. Asking price on inquiry.',
     slug: 'versova-sea-view-luxury-residence',
     cat: 'resale',
@@ -2324,6 +2340,7 @@ var RESALE_LISTINGS = [
   },
   {
     code: 'AAL-RS-002',
+    keys: 'beverly park 2 bhk resale flat for sale mira road east seven eleven club 1024 sq ft',
     summary: 'Spacious 2 BHK of 1,024 sq ft in Beverly Park, near Seven Eleven Club, with CCTV security and 24-hour water supply. Asking price on inquiry.',
     slug: '2-bhk-beverly-park-mira-road-east',
     cat: 'resale',
@@ -2973,16 +2990,6 @@ var SEARCH_INDEX = [
   { tag: 'Page', title: 'Blog & Insights', sub: 'Mumbai market trends, stamp duty, NRI guide', page: 'blog' },
   { tag: 'Page', title: 'FAQ', sub: 'Brokerage, process, NRI, documents, timelines', page: 'faq' },
   { tag: 'Page', title: 'Contact Us', sub: 'Call, WhatsApp, or fill enquiry form', page: 'contact' },
-  { tag: 'Resale', title: 'Spacious 2 BHK – Beverly Park (AAL-RS-002)', sub: 'Beverly Park, Mira Road (E) · 2 BHK · 1,024 sq ft · near Seven Eleven Club', page: 'project/AAL-RS-002' },
-  { tag: 'Resale', title: 'Celebrity Versova Luxury Residence (AAL-RS-001)', sub: 'Versova, Mumbai · 2,400 sq ft · Fully furnished · Sea view', page: 'project/AAL-RS-001' },
-  { tag: 'New Project', title: 'Sonam Mira Crest (AAL-NP-005)', sub: 'Kashigaon, Mira Road (E) · 2 BHK · OC received · Ready to move', page: 'project/AAL-NP-005' },
-  { tag: 'New Project', title: 'Sethia Marine View (AAL-NP-006)', sub: 'Gorai Road, Borivali (W) · 1, 2 & Jodi BHK sea-facing decks · Nearing possession 2026', page: 'project/AAL-NP-006' },
-  { tag: 'New Project', title: 'Akash Angarika – K.D Empire (AAL-NP-007)', sub: 'Indralok, opp. Ramdev Park, Bhayandar (E) · 1, 2 & 3 BHK & offices · New launch', page: 'project/AAL-NP-007' },
-  { tag: 'New Project', title: 'JP North Endgame (Codename Endgame) – JP Infra (AAL-NP-008)', sub: 'JP North, Kashimira, Mira Road (E) · 2, 3 & 4 BHK · Twin G + 7P + 38 towers · New launch', page: 'project/AAL-NP-008', keys: 'jp north end game endgame codename jp infra kashimira' },
-  { tag: 'Luxury Collection', title: 'House of Hiranandani – New Launch (AAL-LX-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-LX-001' },
-  { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
-  { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
-  { tag: 'New Project', title: 'Sunteck Belvedere Park (AAL-NP-004)', sub: 'Western Express Highway, Mira Road (E) · 2 & 3 Bed Deck Residences · Coming soon', page: 'project/AAL-NP-004' },
   { tag: 'Blog', title: 'Mumbai Real Estate Prices: Q1 2025 Report', sub: 'Market trends & analysis', page: 'blog' },
   { tag: 'Blog', title: '10 Things to Check Before Buying a Flat in Mumbai', sub: 'Buyer guide', page: 'blog' },
   { tag: 'Blog', title: 'Is Now a Good Time to Invest in Mumbai Property? (2026 Update)', sub: 'Investment insights', page: 'blog' },
@@ -3017,6 +3024,24 @@ var SEARCH_INDEX = [
   { tag: 'Tool', title: 'Property Budget Planner', sub: 'Find the right BHK for your budget and income', page: 'tools' },
   { tag: 'Tool', title: 'Total Acquisition Cost Calculator', sub: 'Full and final property cost — carpet area, rate, stamp duty, GST, registration, brokerage', page: 'tools' },
 ];
+// Listing entries are generated from the listing data, so every current and future listing is searchable by
+// its name, developer, location, configuration, code and any aliases (aka) / extra search words (keys).
+(function() {
+  var CAT_TAG = { luxury: 'Luxury Collection', resale: 'Resale' };
+  LUXURY_LISTINGS.concat(NEW_PROJECTS, RESALE_LISTINGS).forEach(function(p) {
+    var cat = p.cat || 'new';
+    var dev = p.developer && !/owner/i.test(p.developer) && p.name.toLowerCase().indexOf(p.developer.toLowerCase()) === -1 ? ' – ' + p.developer : '';
+    var status = '';
+    (p.facts || []).forEach(function(f) { if (!status && /^(project status|status)$/i.test(f[0])) status = f[1]; });
+    SEARCH_INDEX.unshift({
+      tag: CAT_TAG[cat] || 'New Project',
+      title: p.name + dev + ' (' + p.code + ')',
+      sub: [p.location, p.config, status || p.tag].filter(Boolean).join(' · '),
+      page: 'project/' + p.code,
+      keys: [(p.aka || []).join(' '), p.keys || '', p.developer || '', p.area || '', p.slug || ''].join(' ')
+    });
+  });
+})();
 
 function openSearch() {
   var overlay = document.getElementById('search-overlay');
