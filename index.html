@@ -315,6 +315,7 @@ nav {
 .villa-card-img svg { display: block; width: 100%; height: 100%; }
 .villa-card-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
 .villa-card:hover .villa-card-img img { transform: scale(1.05); }
+.villa-card-img video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0B1F3A; }
 .villa-card-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,0) 50%, rgba(11,31,58,0.55) 100%); pointer-events: none; }
 .villa-badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: var(--navy); font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; font-weight: 700; }
 .villa-badge-new { position: absolute; top: 14px; right: 14px; background: rgba(11,31,58,0.85); border: 1px solid var(--border-gold); color: var(--gold); font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 10px; }
@@ -1187,7 +1188,7 @@ footer { padding-bottom: 6rem; }
       <!-- RIGHT: Featured Skyline Photograph -->
       <div class="villa-card">
         <div class="villa-card-img">
-          <img src="/assets/img/home/skyline.jpg" width="900" height="447" alt="Mumbai skyline — homes for every budget with A&amp;A Landgate" loading="eager" />
+          <video id="heroVideo" class="villa-card-video" muted loop playsinline preload="none" poster="/assets/video/home-hero-poster.jpg" width="640" height="312" aria-label="Walkthrough of a premium sample apartment" data-src="/assets/video/home-hero.mp4"></video>
           <div class="villa-card-overlay"></div>
           <div class="villa-badge">Every Budget</div>
           <div class="villa-badge-new">MahaRERA Registered</div>
@@ -3281,5 +3282,19 @@ window.addEventListener('load', function() {
 })();
 </script>
 <!-- AA-MOTION END -->
+<script>
+/* Home hero video: start after the page has loaded so it never slows the first paint */
+window.addEventListener('load', function() {
+  var v = document.getElementById('heroVideo');
+  if (!v || !v.dataset.src) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  setTimeout(function() {
+    v.src = v.dataset.src;
+    var p = v.play();
+    if (p && p.catch) p.catch(function() {});
+  }, 400);
+});
+</script>
 </body>
 </html>
