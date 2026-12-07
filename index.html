@@ -542,6 +542,7 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-crumb { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 1.1rem; }
 .pd-crumb a { color: var(--gold-light); cursor: pointer; text-decoration: none; }
 .pd-crumb a:hover { text-decoration: underline; }
+.pd-aka { font-size: 12.5px !important; letter-spacing: 0.5px; color: rgba(255,255,255,0.75) !important; font-style: normal !important; margin-top: 0.5rem; }
 .pd-hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.25rem; }
 .pd-pill { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #fff; border: 1px solid var(--border-gold); padding: 7px 12px; }
 .pd-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.5rem; }
@@ -2143,6 +2144,12 @@ var NEW_PROJECTS = [
   {
     code: 'AAL-NP-008',
     slug: 'jp-north-codename-endgame-mira-road-east',
+    aka: ['JP North Endgame', 'JP North End Game', 'JP Codename Endgame', 'JP Infra Endgame'],
+    metaDesc: 'JP North Endgame (JP Codename Endgame) by JP Infra, Mira Road East – 2, 3 & 4 BHK in twin 38-storey towers. MahaRERA PM1330002600945. 0% brokerage.',
+    faqs: [['Is JP North Endgame the same as JP Codename Endgame?', 'Yes. JP North Endgame, JP North End Game and JP Codename Endgame are names used for the same new launch by JP Infra inside the JP North township at Kashimira, Mira Road (East). Tower 1 is registered with MahaRERA as “Codename Endgame – Tower 1” (PM1330002600945).'],
+           ['Who is the developer of JP North Endgame?', 'JP North Endgame is developed by JP Infra. The MahaRERA promoter for Tower 1 is JP Infra Realty Pvt. Ltd.'],
+           ['How many towers and floors does JP North Endgame have?', 'The project is planned as two towers of ground + 7 podium levels + 38 residential floors, offering 2, 3 and 4 BHK apartments.'],
+           ['How far is JP North Endgame from the Western Express Highway?', 'The project is about 800 m from the Western Express Highway at Kashimira, with GCC Club about 1.7 km away.']],
     summary: 'Premium 2, 3 & 4 BHK residences in twin G + 7P + 38 storey towers at JP North, Kashimira – the newest launch by JP Infra.',
     developer: 'JP Infra',
     name: 'JP North Codename Endgame',
@@ -2474,6 +2481,7 @@ function renderProjectPage(p) {
       '<span class="section-tag-light">' + npEsc(p.tag || 'New Launch') + ' · ' + npEsc(p.status) + '</span>' +
       '<h1>' + npEsc(p.name) + '</h1>' +
       '<p>' + npEsc(p.config) + ' · ' + npEsc(p.location) + '</p>' +
+      (p.aka && p.aka.length ? '<p class="pd-aka">Also known as ' + p.aka.map(npEsc).join(' · ') + '</p>' : '') +
       '<div class="pd-hero-meta"><span class="np-code"><small>PROPERTY CODE</small>' + p.code + '</span><span class="pd-pill">' + (p.rera ? 'MahaRERA ' + p.rera : npEsc(p.pricePill || '')) + '</span></div>' +
       '<div class="pd-hero-cta"><button class="np-enquire" type="button" onclick="' + enquire + '">&#128242; Enquire Now</button>' +
       '<button class="pd-btn-ghost" type="button" onclick="shareProject(\'' + p.code + '\')">Share Project</button></div>' +
@@ -2970,7 +2978,7 @@ var SEARCH_INDEX = [
   { tag: 'New Project', title: 'Sonam Mira Crest (AAL-NP-005)', sub: 'Kashigaon, Mira Road (E) · 2 BHK · OC received · Ready to move', page: 'project/AAL-NP-005' },
   { tag: 'New Project', title: 'Sethia Marine View (AAL-NP-006)', sub: 'Gorai Road, Borivali (W) · 1, 2 & Jodi BHK sea-facing decks · Nearing possession 2026', page: 'project/AAL-NP-006' },
   { tag: 'New Project', title: 'Akash Angarika – K.D Empire (AAL-NP-007)', sub: 'Indralok, opp. Ramdev Park, Bhayandar (E) · 1, 2 & 3 BHK & offices · New launch', page: 'project/AAL-NP-007' },
-  { tag: 'New Project', title: 'JP North Codename Endgame – JP Infra (AAL-NP-008)', sub: 'JP North, Kashimira, Mira Road (E) · 2, 3 & 4 BHK · Twin G + 7P + 38 towers · New launch', page: 'project/AAL-NP-008' },
+  { tag: 'New Project', title: 'JP North Endgame (Codename Endgame) – JP Infra (AAL-NP-008)', sub: 'JP North, Kashimira, Mira Road (E) · 2, 3 & 4 BHK · Twin G + 7P + 38 towers · New launch', page: 'project/AAL-NP-008', keys: 'jp north end game endgame codename jp infra kashimira' },
   { tag: 'Luxury Collection', title: 'House of Hiranandani – New Launch (AAL-LX-001)', sub: 'Gorai, Borivali West · Luxury 2 & 3 BHK Deck Apartments · Pre-Launch', page: 'project/AAL-LX-001' },
   { tag: 'New Project', title: 'Sunteck SkyPark – The Higher League (AAL-NP-002)', sub: 'Beverly Park Road, Mira Road (E) · Higher-floor 2 & 3 Bed SkyDeck Residences', page: 'project/AAL-NP-002' },
   { tag: 'New Project', title: 'Empire Greens (AAL-NP-003)', sub: 'S.V. Road, Dahisar (E) · 1, 2 & 3 BHK · Empire Realty', page: 'project/AAL-NP-003' },
@@ -3034,9 +3042,18 @@ function runSearch(q) {
   var box = document.getElementById('search-results');
   q = q.trim().toLowerCase();
   if (!q) { renderSearchHint(); return; }
-  var hits = SEARCH_INDEX.filter(function(item) {
-    return (item.title + ' ' + item.sub + ' ' + item.tag + ' ' + item.page).toLowerCase().indexOf(q) !== -1;
-  });
+  // Word-based match: every word typed must appear (spaces/punctuation ignored, so "end game" = "endgame").
+  var squash = function(t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, ''); };
+  var words = q.split(/[^a-z0-9]+/).filter(Boolean);
+  var qs = squash(q);
+  var hits = SEARCH_INDEX.map(function(item) {
+    var title = squash(item.title), hay = squash(item.title + ' ' + item.sub + ' ' + item.tag + ' ' + item.page + ' ' + (item.keys || ''));
+    if (hay.indexOf(qs) === -1 && !words.every(function(w) { return hay.indexOf(w) !== -1; })) return null;
+    var score = (title.indexOf(qs) !== -1 ? 100 : 0) + (squash(item.keys || '').indexOf(qs) !== -1 ? 60 : 0) +
+                words.filter(function(w) { return title.indexOf(w) !== -1; }).length * 10 +
+                (/project|luxury|resale/i.test(item.tag) ? 5 : 0);
+    return { item: item, score: score };
+  }).filter(Boolean).sort(function(a, b) { return b.score - a.score; }).map(function(h) { return h.item; });
   if (!hits.length) {
     box.innerHTML = '<p class="search-no-result">No results for "<em>' + q.replace(/</g,'&lt;') + '</em>" — try another keyword</p>';
     return;

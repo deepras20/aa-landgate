@@ -40,7 +40,7 @@ TITLES = {
     'AAL-NP-005': 'Sonam Mira Crest Mira Road | Ready to Move 2 BHK, OC Received',
     'AAL-NP-006': 'Sethia Marine View Borivali West | Sea-Facing 1 BHK & Jodi Flats',
     'AAL-NP-007': 'Akash Angarika Bhayandar East | 1, 2 & 3 BHK & Offices',
-    'AAL-NP-008': 'JP North Codename Endgame Mira Road East | 2, 3 & 4 BHK',
+    'AAL-NP-008': 'JP North Endgame Mira Road East | Codename Endgame 2, 3, 4 BHK',
     'AAL-RS-001': 'Sea-View 2,400 sq ft Furnished Flat for Sale in Versova',
     'AAL-RS-002': '2 BHK Flat for Sale in Beverly Park, Mira Road East | 1,024 sq ft',
 }
@@ -304,6 +304,7 @@ def project_faqs(p):
     else:
         qas.append((f'What is the price of {n}?', 'Prices are shared on enquiry, as they depend on the floor, view and current offers. Contact A&A Landgate for the latest price sheet and payment plans.'))
         qas.append((f'Does A&A Landgate charge brokerage for {n}?', 'No. A&A Landgate charges 0% brokerage to buyers on new projects.'))
+    qas.extend((q, a) for q, a in (p.get('faqs') or []))
     qas.append((f'How can I book a site visit to {n}?', 'Tap Enquire Now on this page or WhatsApp A&A Landgate on +91 96532 36410, and we will arrange a site visit.'))
     return qas
 
@@ -351,7 +352,7 @@ def main():
         path = f'/projects/{p["slug"]}/'
         title = TITLES.get(code, f'{p["name"]}, {p["area"]}')
         if len(title) <= 50: title += ' | A&A Landgate'  # Google shows the site name separately; keep titles ~65 chars
-        desc = (p.get('summary') or p['intro'])
+        desc = (p.get('metaDesc') or p.get('summary') or p['intro'])
         if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
         imgs = [SITE + '/' + p['media']['dir'].lstrip('/') + ph[0] for ph in p['media']['photos'][:6]]
         place = {'@context': 'https://schema.org', '@type': 'Apartment' if cat == 'resale' else 'ApartmentComplex',
@@ -360,6 +361,7 @@ def main():
                              'addressRegion': 'Maharashtra', 'addressCountry': 'IN'},
                  'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in (p.get('amenities') or [])[:12]],
                  'provider': ORG}
+        if p.get('aka'): place['alternateName'] = p['aka']
         if not place['amenityFeature']: del place['amenityFeature']
         ld = [breadcrumb([('Home', '/'), ('Listings', '/listings/'), (CAT_NAME[cat], '/listings/#' + cat), (p['name'], path)]), place, faq_ld(qas)]
         tile = '/' + p['media']['dir'].lstrip('/') + p['media']['tile']

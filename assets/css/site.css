@@ -362,6 +362,7 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-crumb { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 1.1rem; }
 .pd-crumb a { color: var(--gold-light); cursor: pointer; text-decoration: none; }
 .pd-crumb a:hover { text-decoration: underline; }
+.pd-aka { font-size: 12.5px !important; letter-spacing: 0.5px; color: rgba(255,255,255,0.75) !important; font-style: normal !important; margin-top: 0.5rem; }
 .pd-hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.25rem; }
 .pd-pill { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #fff; border: 1px solid var(--border-gold); padding: 7px 12px; }
 .pd-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.5rem; }
