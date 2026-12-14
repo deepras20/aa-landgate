@@ -43,17 +43,18 @@ TITLES = {
     'AAL-NP-008': 'JP North Endgame Mira Road East | Codename Endgame 2, 3, 4 BHK',
     'AAL-RS-001': 'Sea-View 2,400 sq ft Furnished Flat for Sale in Versova',
     'AAL-RS-002': '2 BHK Flat for Sale in Beverly Park, Mira Road East | 1,024 sq ft',
+    'AAL-RS-003': 'Godrej Woodsville Hinjewadi 2 BHK Resale | 25th Floor, Hill View',
 }
 LOCALITY = {  # schema addressLocality
     'AAL-LX-001': 'Borivali West', 'AAL-NP-002': 'Mira Road East', 'AAL-NP-003': 'Dahisar East',
     'AAL-NP-004': 'Mira Road East', 'AAL-NP-005': 'Mira Road East', 'AAL-NP-006': 'Borivali West',
-    'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East',
+    'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East', 'AAL-RS-003': 'Hinjewadi, Pune',
 }
 CAT_NAME = {'luxury': 'Luxury Collection', 'new': 'New Projects', 'resale': 'Resale'}
 
 SECTION_PAGES = {
     'listings': ('/listings/', 'Property Listings in Mira Road, Borivali & Mumbai | A&A Landgate',
-                 'Browse MahaRERA-registered luxury homes, new projects and resale flats in Mira Road, Bhayandar, Borivali, Dahisar and Mumbai. 0% brokerage on new projects.'),
+                 'Browse MahaRERA-registered luxury homes, new projects and resale flats in Mira Road, Bhayandar, Borivali, Mumbai and Pune. 0% brokerage on new projects.'),
     'about': ('/about/', 'About A&A Landgate | Real Estate Consultants in Mira Road, Mumbai',
               'A&A Landgate is a RERA-registered real estate consultancy in Mira Road East serving buyers, sellers and investors across Mumbai, Thane and Navi Mumbai.'),
     'services': ('/services/', 'Real Estate Services in Mumbai & Mira Road | A&A Landgate',
