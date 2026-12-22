@@ -45,11 +45,12 @@ TITLES = {
     'AAL-RS-002': '2 BHK Flat for Sale in Beverly Park, Mira Road East | 1,024 sq ft',
     'AAL-RS-003': 'Godrej Woodsville Hinjewadi 2 BHK Resale | 750 sq ft, 2 Decks',
     'AAL-RS-004': 'Hiranandani Cloverdale Thane West 2 BHK Resale | 555 sq ft',
+    'AAL-RS-005': 'Hiranandani Cloverdale 1+1 BHK Jodi Flat, Thane West | 910 sq ft',
 }
 LOCALITY = {  # schema addressLocality
     'AAL-LX-001': 'Borivali West', 'AAL-NP-002': 'Mira Road East', 'AAL-NP-003': 'Dahisar East',
     'AAL-NP-004': 'Mira Road East', 'AAL-NP-005': 'Mira Road East', 'AAL-NP-006': 'Borivali West',
-    'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East', 'AAL-RS-003': 'Hinjewadi, Pune', 'AAL-RS-004': 'Thane West',
+    'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East', 'AAL-RS-003': 'Hinjewadi, Pune', 'AAL-RS-004': 'Thane West', 'AAL-RS-005': 'Thane West',
 }
 CAT_NAME = {'luxury': 'Luxury Collection', 'new': 'New Projects', 'resale': 'Resale'}
 
