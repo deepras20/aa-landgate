@@ -492,6 +492,8 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .sx-vids video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1F3A; object-fit: contain; }
 .sx-vids figure.sx-vert video { aspect-ratio: 9 / 16; max-height: 640px; }
 .sx-vids figcaption { padding: 0.6rem 0.8rem; font-size: 13px; color: #fff; }
+.sx-more { margin-top: 1.4rem; font-size: 14px; }
+.sx-more a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
 .sx-rera { margin-top: 1.4rem; font-size: 12.5px; letter-spacing: 1px; color: var(--muted); }
 .sx-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.8rem; padding: 1.1rem 1.3rem; background: var(--cream); border: 1px solid rgba(201,168,76,0.35); }
 .sx-cta span { font-size: 14.5px; color: var(--navy); }

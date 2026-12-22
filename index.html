@@ -672,6 +672,8 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .sx-vids video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1F3A; object-fit: contain; }
 .sx-vids figure.sx-vert video { aspect-ratio: 9 / 16; max-height: 640px; }
 .sx-vids figcaption { padding: 0.6rem 0.8rem; font-size: 13px; color: #fff; }
+.sx-more { margin-top: 1.4rem; font-size: 14px; }
+.sx-more a { color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); }
 .sx-rera { margin-top: 1.4rem; font-size: 12.5px; letter-spacing: 1px; color: var(--muted); }
 .sx-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.8rem; padding: 1.1rem 1.3rem; background: var(--cream); border: 1px solid rgba(201,168,76,0.35); }
 .sx-cta span { font-size: 14.5px; color: var(--navy); }
@@ -1519,6 +1521,8 @@ footer { padding-bottom: 6rem; }
             <li><a href="/listings/#resale" style="color:inherit;text-decoration:none;">Resale Homes</a></li>
             <li><a href="/areas/mira-road-bhayandar/" style="color:inherit;text-decoration:none;">Mira Road &amp; Bhayandar</a></li>
             <li><a href="/areas/borivali-west-dahisar/" style="color:inherit;text-decoration:none;">Borivali &amp; Dahisar</a></li>
+            <li><a href="/areas/hinjewadi-pune/" style="color:inherit;text-decoration:none;">Hinjewadi, Pune</a></li>
+            <li><a href="/projects/hiranandani-krisala-township-north-hinjewadi-pune/" style="color:inherit;text-decoration:none;">Hiranandani × Krisala Township</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -2320,11 +2324,16 @@ var LUXURY_LISTINGS = [
   },
   {
     code: 'AAL-LX-002',
-    aka: ['Hiranandani Krisala Township', 'Krisala Hiranandani Township', 'Hiranandani Hinjewadi', 'Hiranandani Pune Township', 'Hiranandani Krishala'],
+    aka: ['Hiranandani Krisala Township', 'Krisala Hiranandani Township', 'Hiranandani Hinjewadi', 'Hiranandani Pune Township', 'Krisala Hiranandani Hinjewadi', 'Hiranandani Krishala'],
     keys: 'hiranandani krisala krishala township north hinjewadi hinjawadi darumbre pune everlyn arcadia icon colosseum polo racecourse 2 3 4 bhk duplex luxury new launch virtual connect',
     slug: 'hiranandani-krisala-township-north-hinjewadi-pune',
     summary: 'Hiranandani × Krisala – a 105-acre resort-style township in North Hinjewadi, Pune, with four sectors: Everlyn, Arcadia, Icon and Colosseum. 2, 3 & 4 BHK from ₹75.99 Lacs.',
     metaDesc: 'Hiranandani × Krisala Township, North Hinjewadi, Pune – Sectors Everlyn, Arcadia, Icon & Colosseum. 2, 3 & 4 BHK and duplexes from ₹75.99 Lacs onwards.',
+    priceAnswer: 'Tentative starting prices: Sector Arcadia 2 BHK from ₹75.99 Lacs, Sector Colosseum 2 BHK from ₹93.99 Lacs, Sector Everlyn 3 BHK from ₹1.01 Cr, Sector Icon 3 BHK Ultra from ₹1.37 Cr, and 4 BHK from ₹1.63 Cr (Icon) or ₹1.85 Cr (Colosseum). Floor rise, view premium, taxes and other charges are extra.',
+    faqs: [['What are the sectors in Hiranandani × Krisala Township?', 'The township is being released in sectors: Everlyn (2 & 3 BHK premium, the wellness-led heart of the township), Arcadia (premium 2 & 3 BHK), Icon (ultra-premium 3 & 4 BHK and 3 BHK duplexes) and Colosseum (premium 2, 3 & 4 BHK in an intergenerational community).'],
+           ['How big is Hiranandani × Krisala Township in Hinjewadi?', 'It is a 105-acre integrated township in North Hinjewadi, Pune, planned with TERI with over 40% open spaces, and includes a racecourse for polo and equestrian sport, a school, healthcare, community markets, a transit hub and a helipad.'],
+           ['Which sector of Hiranandani × Krisala should I choose?', 'Arcadia has the lowest entry price (2 BHK from ₹75.99 Lacs); Colosseum offers 2, 3 and 4 BHK with the widest choice; Everlyn is the tranquil, wellness-focused sector; and Icon has the largest ultra-premium homes and duplexes. A&A Landgate can compare them for your budget in a Virtual Connect.'],
+           ['Can I see Hiranandani × Krisala Township without visiting Pune?', 'Yes. Book a Virtual Connect – a live online presentation of the township and all four sectors with A&A Landgate, covering walkthroughs, floor plans, prices and current offers.']],
     cat: 'luxury',
     developer: 'Hiranandani Communities × Krisala Developers',
     name: 'Hiranandani × Krisala Township',
@@ -2864,6 +2873,42 @@ function renderTileGrid(list, boxId, countId) {
 // NEW PROJECT: full detail page — identical layout for every project.
 // Section order: Announcement · Key Details · Highlights · Residences* · Feature band ·
 // Amenities* · Floor/Master Layout* · Unit Plans* · Location & Connectivity · Developer* · CTA · RERA   (*only if provided)
+function sectorView(p, id) {
+  // A single-sector version of a multi-sector listing, used for its own crawlable page.
+  var x = p.sectors.filter(function(s) { return s.id === id; })[0];
+  var others = p.sectors.filter(function(s) { return s.id === 'township'; });
+  var q = Object.assign({}, p), reraNo = '';
+  (x.facts || []).forEach(function(f) { if (/rera/i.test(f[0]) && /^P/.test(f[1])) reraNo = f[1]; });
+  var cfg = x.prices.map(function(r) { return r[0]; });
+  q._sector = id; q.parentSlug = p.slug; q.parentName = p.name;
+  q.name = x.name + ' – Hiranandani × Krisala';
+  q.config = cfg.join(', ') + ' · Sector ' + x.name;
+  q.status = 'Sector ' + x.name + ' · North Hinjewadi';
+  q.headline = ('Sector ' + x.name + ' – Hiranandani × Krisala Township, North Hinjewadi ✨').toUpperCase().replace('✨', '✨');
+  q.intro = x.text;
+  q.openLine = x.tagline || p.openLine;
+  q.facts = [['Property Code', p.code + ' · ' + x.name], ['Sector', x.title], ['Developers', p.developer]]
+    .concat((x.facts || []).filter(function(f) { return !/rera/i.test(f[0]); }))
+    .concat([['Starting Price', x.prices[0][2]], ['Township', '105 acres · Hiranandani × Krisala'], ['Location', p.location],
+             ['MahaRERA No.', reraNo || 'Shared on enquiry'], ['Presentation', 'Virtual Connect available']]);
+  q.highlights = (x.highlights || []).slice(0, 5).map(function(h) { return ['✨', h, '']; })
+    .concat([['💎', 'Price From:', x.prices[0][2] + ' (tentative)']]);
+  q.band = { title: 'Sector ' + x.name + ' – Configurations & Prices', big: x.prices[0][2].replace(' onwards', '').replace(' Lacs', ' L'), bigLabel: 'onwards · tentative',
+    points: x.prices.map(function(r) { return ['🏡', '<strong>' + npEsc(r[0]) + '</strong> – ' + npEsc(r[1]) + ' · ' + npEsc(r[2])]; }),
+    chips: ['Sector ' + x.name].concat(cfg).concat(['North Hinjewadi']) };
+  q.residencesTitle = 'About Hiranandani × Krisala Township';
+  q.sectors = [Object.assign({}, x, { noLink: true })].concat(others);
+  q.sectorsKicker = 'Hiranandani × Krisala Township';
+  q.sectorsTitle = 'Sector ' + x.name + ' – Prices, Photos & Videos';
+  q.rera = reraNo;
+  q.aka = ['Krisala Hiranandani ' + x.name, 'Hiranandani Krisala ' + x.name, 'Hiranandani ' + x.name + ' Hinjewadi', 'Krisala ' + x.name + ' Pune'];
+  q.virtualConnect = 'See Sector ' + x.name + ' without travelling – book a Virtual Connect, a live online presentation with our team covering the township, ' + x.name + ' floor plans, prices and current offers, at a time that suits you.';
+  q.opportunity = 'Book a Virtual Connect or a site visit for Sector ' + x.name + ' at Hiranandani × Krisala.';
+  q.ctaChips = cfg.concat(['Virtual Connect']);
+  q.pricePill = 'From ' + x.prices[0][2];
+  return q;
+}
+
 function renderSectors(p, enquire) {
   var m = p.media, e = npEsc;
   var tabs = p.sectors.map(function(x, i) {
@@ -2888,13 +2933,15 @@ function renderSectors(p, enquire) {
         '<p class="pd-map-note">Typical unit plans from the developer’s floor plan booklet; tap a plan to enlarge.</p>' : '') +
       (x.videos ? '<h4>Videos</h4><div class="sx-vids">' + x.videos.map(function(v) {
           return '<figure class="' + (v[3] === 'v' ? 'sx-vert' : '') + '"><video controls playsinline preload="none" poster="' + m.dir + v[1] + '" src="' + m.dir + v[0] + '"></video><figcaption>' + e(v[2]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
+      (x.prices && !x.noLink && !p._sector ? '<p class="sx-more"><a href="/projects/' + p.slug + '/' + x.id + '/">View the full Sector ' + e(x.name) + ' page – prices, floor plans &amp; FAQs →</a></p>' : '') +
       (x.rera ? '<p class="sx-rera">MahaRERA: ' + e(x.rera) + '</p>' : '') +
       '<div class="sx-cta"><span>&#128421; See ' + e(x.name) + ' live with our team in a Virtual Connect presentation.</span>' +
         '<button class="np-enquire" type="button" onclick="' + vc + '">Arrange a Virtual Connect</button></div>' +
     '</div>';
   }).join('');
+  var back = p._sector ? '<p class="sx-more" style="text-align:center;margin:-0.6rem 0 1.4rem;"><a href="/projects/' + p.parentSlug + '/">← Explore all four sectors of ' + e(p.parentName) + '</a></p>' : '';
   return '<section class="pd-sectors" id="sectors"><div class="sx-head"><span class="section-tag">' + e(p.sectorsKicker || 'Explore the Township') + '</span><h2>' + e(p.sectorsTitle || 'Choose Your Sector') + '</h2></div>' +
-    '<div class="sx-tabs" role="tablist">' + tabs + '</div>' + panels + '</section>';
+    back + '<div class="sx-tabs" role="tablist">' + tabs + '</div>' + panels + '</section>';
 }
 
 function sxShow(btn) {

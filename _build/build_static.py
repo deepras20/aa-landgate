@@ -74,6 +74,30 @@ SECTION_PAGES = {
 
 AREAS = [
     {
+        'slug': 'hinjewadi-pune',
+        'title': 'Flats & New Projects in Hinjewadi, Pune | A&A Landgate',
+        'h1': 'Flats & New Projects in Hinjewadi, Pune',
+        'desc': 'Hiranandani × Krisala Township (Everlyn, Arcadia, Icon, Colosseum) in North Hinjewadi and resale flats at Godrej Woodsville, Hinjewadi Phase 1, Pune.',
+        'codes': ['AAL-LX-002', 'AAL-RS-003'],
+        'intro': [
+            'Hinjewadi is Pune’s largest IT hub, home to the Rajiv Gandhi Infotech Park and thousands of technology jobs. That employment base has made Hinjewadi and the growth corridor to its north one of the most active home-buying and rental markets in western Pune.',
+            'North Hinjewadi, around Darumbre and the Kasarsai belt, is where the next wave of planned development is happening. The biggest name here is the 105-acre Hiranandani × Krisala Township, being released in four sectors – Everlyn, Arcadia, Icon and Colosseum – with homes from 2 BHK to 4 BHK and duplexes, and its own racecourse for polo and equestrian sport.',
+            'Below are the Hinjewadi homes we currently represent, from new-launch sectors with sector-wise price lists to a high-floor resale flat at Godrej Woodsville. Can’t travel to Pune? We offer a Virtual Connect – a live online presentation of the project with our team.'
+        ],
+        'points': [
+            ('IT hub', 'Rajiv Gandhi Infotech Park (Phases 1–3) and Blue Ridge SEZ make Hinjewadi one of India’s largest technology employment centres.'),
+            ('Metro', 'Pune Metro Line 3 (Hinjewadi – Shivajinagar) is the upcoming metro link for the area, with Hinjawadi Phase 1 station about 5–11 km from the Hiranandani × Krisala Township.'),
+            ('Road access', 'The Mumbai–Pune Expressway and Mumbai–Bengaluru Highway are close by, putting Mumbai within easy reach.'),
+            ('Everyday life', 'Xion Mall, D Mart, Ruby Hall Clinic, Lifepoint Hospital, schools such as VIBGYOR and Mahindra International, and Balewadi High Street nearby.'),
+        ],
+        'faqs': [
+            ('Which new projects are available in Hinjewadi?', 'We represent the Hiranandani × Krisala Township in North Hinjewadi, with four sectors: Everlyn, Arcadia, Icon and Colosseum. Tentative prices start from ₹75.99 Lacs for a 2 BHK in Sector Arcadia.'),
+            ('What is the price of Hiranandani Krisala Township, Hinjewadi?', 'Tentative starting prices: Arcadia 2 BHK from ₹75.99 Lacs, Colosseum 2 BHK from ₹93.99 Lacs, Everlyn 3 BHK from ₹1.01 Cr and Icon 3 BHK Ultra from ₹1.37 Cr. Floor rise, view premium, taxes and other charges are extra.'),
+            ('Are there resale flats in Hinjewadi?', 'Yes. We have a 750 sq ft 2 BHK with two decks on the 25th floor of Godrej Woodsville, Hinjewadi Phase 1, with a hill view.'),
+            ('Can I see a Hinjewadi project without travelling to Pune?', 'Yes. Book a Virtual Connect – a live online presentation with A&A Landgate covering walkthroughs, floor plans, prices and offers.'),
+        ],
+    },
+    {
         'slug': 'mira-road-bhayandar',
         'title': 'New Projects & Flats in Mira Road & Bhayandar | A&A Landgate',
         'h1': 'New Projects & Flats in Mira Road East & Bhayandar East',
@@ -172,6 +196,12 @@ def collect():
             rendered = {}
             for p_ in data:
                 rendered[p_['code']] = pg.evaluate('(c) => { renderProjectPage(findProject(c)); return document.getElementById("project-root").innerHTML; }', p_['code'])
+            sectors = []
+            for p_ in data:
+                for x in p_.get('sectors') or []:
+                    if not x.get('prices'): continue
+                    q = pg.evaluate('([c, id]) => { const q = sectorView(findProject(c), id); renderProjectPage(q); return JSON.parse(JSON.stringify(Object.assign(q, {_html: document.getElementById("project-root").innerHTML}))); }', [p_['code'], x['id']])
+                    sectors.append(q)
             parts = pg.evaluate('''() => {
                 const o = id => { const e = document.getElementById(id); return e ? e.outerHTML : ''; };
                 const q = sel => { const e = document.querySelector(sel); return e ? e.outerHTML : ''; };
@@ -184,7 +214,7 @@ def collect():
             b.close()
     finally:
         httpd.shutdown()
-    return data, rendered, parts
+    return data, rendered, parts, sectors
 
 # --------------------------------------------------------------------------- shared assets
 def build_assets(parts, src, code_slug, data):
@@ -307,7 +337,7 @@ def project_faqs(p):
     if cat == 'resale':
         qas.append((f'What is the asking price of this {n} home?', 'The asking price is shared on inquiry. Contact A&A Landgate for the price, documents and a site visit.'))
     else:
-        qas.append((f'What is the price of {n}?', 'Prices are shared on enquiry, as they depend on the floor, view and current offers. Contact A&A Landgate for the latest price sheet and payment plans.'))
+        qas.append((f'What is the price of {n}?', p.get('priceAnswer') or 'Prices are shared on enquiry, as they depend on the floor, view and current offers. Contact A&A Landgate for the latest price sheet and payment plans.'))
         qas.append((f'Does A&A Landgate charge brokerage for {n}?', 'No. A&A Landgate charges 0% brokerage to buyers on new projects.'))
     custom = p.get('faqs') or []
     custom_q = ' '.join(q.lower() for q, a in custom)
@@ -320,6 +350,38 @@ def project_faqs(p):
         qas.append((f'Is {aka[0]} the same as {n}?', f"Yes. {names} {'are other names' if len(aka) > 1 else 'is another name'} people use when searching for {n} at {p['location']}."))
     qas.extend((q, a) for q, a in custom)
     qas.append((f'How can I book a site visit to {n}?', 'Tap Enquire Now on this page or WhatsApp A&A Landgate on +91 96532 36410, and we will arrange a site visit.'))
+    return qas
+
+def video_ld(p, sectors, published='2026-12-22'):
+    """VideoObject markup for the walkthrough/launch films on a project page."""
+    out, seen, d = [], set(), '/' + p['media']['dir'].lstrip('/')
+    for x in sectors or []:
+        for v in x.get('videos') or []:
+            if v[0] in seen: continue
+            seen.add(v[0])
+            out.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': f"{v[2]} – {p['name']}",
+                        'description': f"{v[2]} for {p['name']}, {p['location']}. Presented by A&A Landgate.",
+                        'thumbnailUrl': SITE + d + v[1], 'contentUrl': SITE + d + v[0], 'uploadDate': published})
+    return out
+
+SECTOR_TITLES = {
+    'everlyn': 'Krisala Hiranandani Everlyn Hinjewadi | 3 BHK Price & Floor Plans',
+    'arcadia': 'Krisala Hiranandani Arcadia Hinjewadi | 2 & 3 BHK Price List',
+    'icon': 'Krisala Hiranandani Icon Hinjewadi | 3 & 4 BHK Ultra & Duplex Price',
+    'colosseum': 'Krisala Hiranandani Colosseum Hinjewadi | 2, 3 & 4 BHK Price',
+}
+
+def sector_faqs(q):
+    x = q['sectors'][0]; n = f"Sector {x['name']} at Hiranandani × Krisala"; tw = q['parentName']
+    rows = '; '.join(f'{r[0]} ({r[1]}) – {r[2]}' for r in x['prices'])
+    qas = [(f"What is the price of {x['name']} at Hiranandani × Krisala, Hinjewadi?", f"Tentative starting prices for Sector {x['name']} are: {rows}. Floor rise, view premium, taxes and other charges are extra."),
+           (f'What configurations are available in {n}?', f"Sector {x['name']} offers {', '.join(r[0] for r in x['prices'])}, with carpet areas from {x['prices'][0][1]} to {x['prices'][-1][1]}."),
+           (f'Where is {n} located?', f"{x['name']} is a sector of {tw}, a 105-acre township at {q['location']}."),
+           (f'What is the MahaRERA number of {n}?', f"{n} is registered with MahaRERA under {q['rera']}; verify it on maharera.maharashtra.gov.in." if q.get('rera') else f"The MahaRERA registration details for {n} are shared on enquiry."),
+           (f"Is Krisala Hiranandani {x['name']} the same as Hiranandani {x['name']}?", f"Yes. Krisala Hiranandani {x['name']}, Hiranandani Krisala {x['name']} and Hiranandani {x['name']} Hinjewadi all refer to Sector {x['name']} of the Hiranandani × Krisala Township in North Hinjewadi, Pune."),
+           (f"Can I see {x['name']} without visiting Pune?", 'Yes. Book a Virtual Connect – a live online presentation of the township and this sector with A&A Landgate, covering walkthroughs, floor plans, prices and offers.'),
+           (f'Does A&A Landgate charge brokerage for {n}?', 'No. A&A Landgate charges 0% brokerage to buyers on new projects.'),
+           (f'How can I book a site visit to {n}?', 'Tap Enquire Now on this page or WhatsApp A&A Landgate on +91 96532 36410, and we will arrange a site visit or a Virtual Connect.')]
     return qas
 
 def auto_desc(p):
@@ -354,7 +416,7 @@ def cards_row(items):
 # --------------------------------------------------------------------------- build
 def main():
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    data, rendered, parts = collect()
+    data, rendered, parts, sector_views = collect()
     code_slug = {p['code']: p['slug'] for p in data}
     for p in data:
         for oc in p.get('oldCodes', []): code_slug[oc] = p['slug']
@@ -394,9 +456,40 @@ def main():
         if p.get('aka'): place['alternateName'] = p['aka']
         if not place['amenityFeature']: del place['amenityFeature']
         ld = [breadcrumb([('Home', '/'), ('Listings', '/listings/'), (CAT_NAME[cat], '/listings/#' + cat), (p['name'], path)]), place, faq_ld(qas)]
+        if p.get('sectors'): ld += video_ld(p, p['sectors'])
         tile = '/' + p['media']['dir'].lstrip('/') + p['media']['tile']
         w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=title, desc=desc, body=body, og_image=tile, ld=ld))
         urls.append((path, 0.9 if cat != 'resale' else 0.8))
+
+    # ---- sector pages of multi-sector listings (e.g. /projects/<township>/everlyn/)
+    for q in sector_views:
+        x = q['sectors'][0]; parent = q['parentSlug']; path = f"/projects/{parent}/{x['id']}/"
+        body_html = fix_links(q['_html'], code_slug)
+        qas = sector_faqs(q)
+        faq_html = '<section class="pd-card"><h3>Frequently Asked Questions</h3><dl class="static-faq">' + ''.join(f'<dt>{esc(a)}</dt><dd>{esc(b_)}</dd>' for a, b_ in qas) + '</dl></section>'
+        body_html = body_html.replace('<section class="pd-cta">', faq_html + '<section class="pd-cta">', 1)
+        sibs = [y for y in sector_views if y['parentSlug'] == parent and y['sectors'][0]['id'] != x['id']]
+        sib_html = ''.join(f'<a href="/projects/{parent}/{y["sectors"][0]["id"]}/"><b>Sector {esc(y["sectors"][0]["name"])}</b>{esc(", ".join(r[0] for r in y["sectors"][0]["prices"]))} · from {esc(y["sectors"][0]["prices"][0][2])}</a>' for y in sibs)
+        rel_html = (f'<section class="static-related"><h2>Other Sectors of {esc(q["parentName"])}</h2><div class="tool-related">{sib_html}'
+                    f'<a href="/projects/{parent}/"><b>All four sectors</b>Township overview, location & videos</a></div></section>')
+        body = f'<div id="project-page" class="page active"><div id="project-root">{body_html}</div>{rel_html}</div>'
+        title = SECTOR_TITLES.get(x['id'], f"{q['name']}, {q['area']}")
+        rows = ', '.join(f"{r[0]} {r[2].replace(' onwards', '')}" for r in x['prices'][:2])
+        desc = f"Krisala Hiranandani {x['name']}, North Hinjewadi, Pune: {rows} onwards. Floor plans, photos & videos. Book a Virtual Connect."
+        if len(desc) > 158: desc = f"Krisala Hiranandani {x['name']}, North Hinjewadi, Pune: {rows} onwards. Floor plans, photos & videos."
+        if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
+        d = '/' + q['media']['dir'].lstrip('/')
+        imgs = [SITE + d + ph[0] for ph in (x.get('photos') or [])[:6]] or [SITE + d + ph[0] for ph in q['media']['photos'][:6]]
+        place = {'@context': 'https://schema.org', '@type': 'ApartmentComplex', 'name': f"Sector {x['name']}, {q['parentName']}", 'alternateName': q['aka'],
+                 'description': x['text'], 'url': SITE + path, 'image': imgs,
+                 'address': {'@type': 'PostalAddress', 'streetAddress': q['location'], 'addressLocality': LOCALITY.get(q['code'], q['area']), 'addressRegion': 'Maharashtra', 'addressCountry': 'IN'},
+                 'containedInPlace': {'@type': 'Place', 'name': q['parentName'], 'url': SITE + f'/projects/{parent}/'},
+                 'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in (x.get('highlights') or [])[:12]], 'provider': ORG}
+        ld = [breadcrumb([('Home', '/'), ('Listings', '/listings/'), (CAT_NAME[q.get('cat', 'new')], '/listings/#' + q.get('cat', 'new')), (q['parentName'], f'/projects/{parent}/'), (f"Sector {x['name']}", path)]),
+              place, faq_ld(qas)] + video_ld(q, [x])
+        og = d + (x['photos'][0][0] if x.get('photos') else q['media']['tile'])
+        w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=title, desc=desc, body=body, og_image=og, ld=ld))
+        urls.append((path, 0.9))
 
     # ---- section pages
     for key, (path, title, desc) in SECTION_PAGES.items():
