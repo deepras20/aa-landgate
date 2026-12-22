@@ -639,6 +639,50 @@ footer { background: #04101E; border-top: 1px solid var(--border-gold); padding:
 .pd-unit-area { align-self: flex-start; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--navy); background: var(--gold-pale); padding: 4px 8px; }
 .pd-unit-area small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
 @media (max-width: 1024px) { .pd-units { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Sector tabs (multi-sector townships) */
+.pd-sectors { max-width: 1200px; margin: 3rem auto 0; background: #fff; border: 1px solid rgba(201,168,76,0.25); padding: 2.2rem 2.2rem 2.4rem; }
+.sx-head { text-align: center; margin-bottom: 1.4rem; }
+.sx-head h2 { font-family: 'Cinzel', serif; color: var(--navy); font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-top: 0.4rem; }
+.sx-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; border-bottom: 1px solid var(--border-gold); padding-bottom: 1.2rem; margin-bottom: 1.8rem; }
+.sx-tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0.7rem 1.3rem; background: var(--cream); border: 1px solid rgba(201,168,76,0.35); color: var(--navy); font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.sx-tab small { font-family: Inter, sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 1.5px; color: var(--gold); }
+.sx-tab:hover { border-color: var(--gold); }
+.sx-tab.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.sx-panel { display: none; }
+.sx-panel.on { display: block; }
+.sx-intro { margin-bottom: 1.6rem; }
+.sx-kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.sx-intro h3 { font-family: 'Cinzel', serif; color: var(--navy); font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 0.3rem 0 0.5rem; }
+.sx-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; color: var(--navy); margin-bottom: 0.6rem; }
+.sx-intro p { font-size: 15px; line-height: 1.75; color: var(--text); }
+.sx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 1.1rem; }
+.sx-facts div { background: var(--cream); border: 1px solid rgba(201,168,76,0.2); padding: 0.7rem 0.9rem; }
+.sx-facts small { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.sx-facts b { font-size: 14px; color: var(--navy); }
+.sx-panel h4 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--navy); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.75rem; }
+.sx-panel h4::after { content: ''; flex: 1; height: 1px; background: var(--border-gold); }
+.sx-price td b { color: var(--navy); }
+.sx-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sx-gal a { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
+.sx-gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.sx-gal a:hover img { transform: scale(1.04); }
+.sx-gal span { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem 0.7rem 0.5rem; background: linear-gradient(transparent, rgba(11,31,58,0.85)); color: #fff; font-size: 12px; letter-spacing: 0.5px; }
+.sx-vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.sx-vids figure { margin: 0; background: #0B1F3A; }
+.sx-vids video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1F3A; object-fit: contain; }
+.sx-vids figure.sx-vert video { aspect-ratio: 9 / 16; max-height: 640px; }
+.sx-vids figcaption { padding: 0.6rem 0.8rem; font-size: 13px; color: #fff; }
+.sx-rera { margin-top: 1.4rem; font-size: 12.5px; letter-spacing: 1px; color: var(--muted); }
+.sx-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.8rem; padding: 1.1rem 1.3rem; background: var(--cream); border: 1px solid rgba(201,168,76,0.35); }
+.sx-cta span { font-size: 14.5px; color: var(--navy); }
+.pd-vc { display: flex; gap: 1.1rem; align-items: flex-start; background: linear-gradient(135deg, #0B1F3A, #16325c); border-color: var(--gold); }
+.pd-vc h3 { color: var(--gold) !important; margin-bottom: 0.5rem !important; }
+.pd-vc h3::after { background: rgba(201,168,76,0.4) !important; }
+.pd-vc p { color: rgba(255,255,255,0.88); font-size: 14.5px; line-height: 1.7; margin-bottom: 1rem; }
+.pd-vc-ic { font-size: 2rem; line-height: 1; }
+@media (max-width: 900px) { .sx-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sx-vids { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .pd-sectors { padding: 1.4rem 1rem 1.6rem; margin-top: 2rem; } .sx-tab { padding: 0.55rem 0.8rem; font-size: 12px; letter-spacing: 1px; flex: 1 1 40%; } .sx-cta { flex-direction: column; align-items: stretch; text-align: center; } }
+
 .pd-yt { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; padding: 11px 18px; background: #c4302b; color: #fff; text-decoration: none; font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: background .2s; }
 .pd-yt:hover { background: #a32520; }
 .pd-table-wrap { overflow-x: auto; }
@@ -2273,6 +2317,145 @@ var LUXURY_LISTINGS = [
     reraNote: 'The project is registered as “Shoden Developers Private Limited of HOH” under MahaRERA registration no. PR1180002602042.',
     media: { dir: 'assets/listings/AAL-NP-001/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg',
              photos: [['photo-1.jpg', 'Welcome Coastal Road', 'PHOTO'], ['photo-2.jpg', 'Hello Mangroves', 'PHOTO']] }
+  },
+  {
+    code: 'AAL-LX-002',
+    aka: ['Hiranandani Krisala Township', 'Krisala Hiranandani Township', 'Hiranandani Hinjewadi', 'Hiranandani Pune Township', 'Hiranandani Krishala'],
+    keys: 'hiranandani krisala krishala township north hinjewadi hinjawadi darumbre pune everlyn arcadia icon colosseum polo racecourse 2 3 4 bhk duplex luxury new launch virtual connect',
+    slug: 'hiranandani-krisala-township-north-hinjewadi-pune',
+    summary: 'Hiranandani × Krisala – a 105-acre resort-style township in North Hinjewadi, Pune, with four sectors: Everlyn, Arcadia, Icon and Colosseum. 2, 3 & 4 BHK from ₹75.99 Lacs.',
+    metaDesc: 'Hiranandani × Krisala Township, North Hinjewadi, Pune – Sectors Everlyn, Arcadia, Icon & Colosseum. 2, 3 & 4 BHK and duplexes from ₹75.99 Lacs onwards.',
+    cat: 'luxury',
+    developer: 'Hiranandani Communities × Krisala Developers',
+    name: 'Hiranandani × Krisala Township',
+    area: 'North Hinjewadi, Pune',
+    location: 'Darumbre, North Hinjewadi, Pune 410506',
+    config: '2, 3 & 4 BHK Residences & Duplexes · 4 Sectors',
+    badge: 'NEW LAUNCH',
+    tag: 'New Launch',
+    status: 'Luxury Township · 105 Acres',
+    headline: 'HIRANANDANI × KRISALA TOWNSHIP – NORTH HINJEWADI, PUNE ✨',
+    intro: 'Experience elevated township living at Hiranandani × Krisala – a 105-acre, nature-inspired, resort-style township in North Hinjewadi, Pune, with its own racecourse for polo and equestrian sport. Choose from four distinct sectors – Everlyn, Arcadia, Icon and Colosseum – each with its own character, configurations and price point. 🏡🌿',
+    openLine: 'Four sectors. One iconic township. Find the home that fits you!!',
+    virtualConnect: 'Can’t visit Pune right now? Book a Virtual Connect – a live online presentation of the township and all four sectors with our team, including walkthroughs, floor plans, pricing and current offers. We’ll schedule it at a time that suits you.',
+    facts: [['Property Code', 'AAL-LX-002'], ['Developers', 'Hiranandani Communities × Krisala Developers'],
+            ['Project Type', 'Integrated Township · New Launch'], ['Township Size', '105 acres'],
+            ['Sectors', 'Everlyn · Arcadia · Icon · Colosseum'], ['Configurations', '2, 3 & 4 BHK, 3 BHK Duplex'],
+            ['Carpet Area', '750 – 1,600 sq ft (sector-wise)'], ['Starting Price', '₹75.99 Lacs onwards'],
+            ['Location', 'Darumbre, North Hinjewadi, Pune 410506'], ['Signature Feature', 'Racecourse for polo & equestrian'],
+            ['Sustainability', 'TERI-guided planning · aiming for IGBC certification'], ['Presentation', 'Virtual Connect available']],
+    highlights: [
+      ['🌿', '105-Acre Resort-Style Township', '– set among hills, forests and lakes in North Hinjewadi'],
+      ['🏇', 'Racecourse for Polo & Equestrian', '– a rare sporting address within the township'],
+      ['🏙️', 'Four Sectors, Four Lifestyles', '– Everlyn, Arcadia, Icon and Colosseum'],
+      ['🌳', 'Over 40% Open Spaces', '– TERI-guided planning, aiming for IGBC certification'],
+      ['🏫', 'Township Infrastructure', '– school, healthcare, community markets, transit hub and helipad'],
+      ['💎', 'Prices From:', '₹75.99 Lacs onwards (tentative)']
+    ],
+    residencesTitle: 'The Township',
+    residences: 'Hiranandani Communities, building landmark townships since 1989, has partnered with Pune’s Krisala Developers on a 105-acre integrated township in North Hinjewadi. Planned with TERI under scientific sustainability frameworks, it keeps over 40% of the land as open space, with landscaped parks, wide internal roads and resort-style amenities. The township is being released in sectors: Everlyn, the tranquil, wellness-led heart of the township; Arcadia, premium 2 and 3 BHK homes; Icon, ultra-premium 3 and 4 BHK residences and duplexes; and Colosseum, an intergenerational community of premium 2, 3 and 4 bed homes. Explore each sector in the tabs below.',
+    band: { title: 'Sector-wise Starting Prices', big: '₹75.99 L', bigLabel: 'onwards · tentative',
+      points: [['🌿', '<strong>Everlyn</strong> – 3 BHK from ₹1.01 Cr'],
+               ['🏙️', '<strong>Arcadia</strong> – 2 BHK from ₹75.99 Lacs'],
+               ['👑', '<strong>Icon</strong> – 3 BHK Ultra from ₹1.37 Cr'],
+               ['🏛️', '<strong>Colosseum</strong> – 2 BHK from ₹93.99 Lacs'],
+               ['📌', 'Floor rise, view premium, taxes and other charges extra']],
+      chips: ['105 Acres', '4 Sectors', '2, 3 & 4 BHK', 'Duplexes', 'Polo & Equestrian', 'North Hinjewadi'] },
+    amenitiesTitle: 'Township Amenities',
+    amenities: ['Racecourse for Polo & Equestrian', 'Helipad', 'School', 'Healthcare', 'Community Markets', 'Entrance Plaza with F&B Outlets',
+                'Bus Station & Integrated Transit Hub', 'EV Charging for Bikes & Cars', 'Evening Party Lawn', 'Community Hall', 'Community Garden',
+                'Temple', 'Leisure Park', 'Picnic Zone', 'Food Truck Zone', 'Jogging Track', 'Outdoor Gym', 'Play Courts', 'Pet Park',
+                'Senior Citizen Plaza', 'Air Purification Towers', 'Outdoor Air Quality Monitoring', 'CCTV Surveillance & Security', 'Fire Station'],
+    locationPoints: [['📍', '<strong>Address:</strong> Krisala × Hiranandani Township, Darumbre, North Hinjewadi, Pune, Maharashtra – 410 506'],
+                     ['🚇', '<strong>Hinjawadi Phase 1 Metro Station</strong> (Pune Metro Line 3, upcoming) about 5–11 km'],
+                     ['💻', '<strong>Rajiv Gandhi Infotech Park</strong> (Phases 1–3) and Symbiosis Centre for IT about 11–15 km'],
+                     ['🛣️', '<strong>Mumbai–Pune Expressway</strong> about 20 minutes · Pune Railway Station about 35 minutes · Pune Airport about 50 minutes'],
+                     ['🏙️', '<strong>Navi Mumbai Airport</strong> about 70 minutes · South Mumbai about 100 minutes']],
+    nearby: [['Vasundhara Hospital', '1.2 km'], ['Kasarsai Dam', '3 km'], ['Xion Mall', '5–11 km'], ['D Mart Hinjawadi', '5–11 km'],
+             ['Courtyard by Marriott', '5–11 km'], ['Lifepoint Hospital', '11–15 km'], ['Ruby Hall Clinic Hinjawadi', '11–15 km'],
+             ['VIBGYOR High School', '16–19 km'], ['Balewadi High Street', '16–19 km'], ['Baner & Aundh', '16–19 km'], ['PCMC', '16–19 km']],
+    mapQuery: 'Krisala Hiranandani Township, Darumbre, Pune 410506',
+    mapNote: 'Distances and travel times are approximate, as given in the developer’s brochure, and depend on traffic.',
+    opportunity: 'Book a Virtual Connect or a site visit to explore all four sectors of Hiranandani × Krisala.',
+    presentedBy: 'Presented by A&A Landgate – Your Trusted Business Partner and Consultant.',
+    ctaChips: ['Everlyn', 'Arcadia', 'Icon', 'Colosseum', 'Virtual Connect'],
+    pricePill: 'From ₹75.99 Lacs onwards',
+    rera: 'PR1260002502438 · PR1260002600818 · PR1260002602967',
+    reraNote: 'Sector Everlyn is registered with MahaRERA under PR1260002502438, Sector Icon under PR1260002600818 and Sector Colosseum under PR1260002602967 (as printed in the developer’s brochures and on its website). MahaRERA details for Sector Arcadia are shared on enquiry. Prices and carpet areas are tentative and as shared by the developer’s team; floor rise, view premium, applicable taxes and other charges are extra. Offers and availability are subject to change.',
+    sectorsKicker: 'Hiranandani × Krisala Township',
+    sectorsTitle: 'Explore the Four Sectors',
+    sectors: [
+      { id: 'everlyn', name: 'Everlyn', kicker: '🌿 Sector', title: 'Sector Everlyn', tagline: 'An Oasis Built for Everyday Peace',
+        text: 'Everlyn is the soul of the township – a tranquil retreat for those who seek balance, beauty and inner calm. Surrounded by lotus ponds, butterfly gardens and wellness zones, it pairs neo-classical towers with a vehicle-free podium, a pedestrian bridge linking podium and ground amenities, and a grand double-height entrance lobby.',
+        facts: [['Towers', '5 towers'], ['Homes', '2 & 3 BHK premium'], ['Carpet Area', '756 – 1,103 sq ft'], ['MahaRERA', 'PR1260002502438']],
+        prices: [['3 BHK Small', '1,045 sq ft', '₹1.01 Cr onwards']],
+        priceNote: 'Currently available configuration as shared by the developer’s team. Prices and carpet areas are tentative; floor rise, view premium, taxes and other charges extra.',
+        highlights: ['Grand double-height entrance lobby', 'Vehicle-free podium', 'Organic-shaped swimming pool & kids’ pool', 'Clubhouse with grand staircase',
+                     'Pedestrian bridge to ground amenities', 'Padel, pickleball & multi-courts', 'Cricket pitch & event lawn', 'Amphitheatre & bonfire for BBQ',
+                     'Yoga lawn, Zen garden & meditation pods', 'Aroma-therapy, butterfly & tropical gardens', 'Star-gazing point & viewing deck', 'Hammock pavilion & pet park'],
+        photos: [['g/ev-21.jpg', 'Everlyn clubhouse'], ['g/ev-22.jpg', 'Grand entrance'], ['g/ev-2627.jpg', 'Everlyn towers'], ['g/ev-51.jpg', 'Neo-classical towers'],
+                 ['g/ev-28.jpg', 'Grand entrance lobby'], ['g/ev-29.jpg', 'Building drop-off with double-height lobby'], ['g/ev-30.jpg', 'Entrance lobby interiors'],
+                 ['g/ev-54.jpg', 'Grand staircase for the club'], ['g/ev-52.jpg', 'Clubhouse'], ['g/ev-53.jpg', 'Organic-shaped swimming pool'],
+                 ['g/ev-40.jpg', 'Vehicle-free podium'], ['g/ev-41.jpg', 'Podium landscape'], ['g/ev-42.jpg', 'Ground amenities'], ['g/ev-43.jpg', 'Pedestrian bridge'],
+                 ['g/ev-55.jpg', 'Gazebo seating'], ['g/ev-38.jpg', 'Everlyn master layout']],
+        plans: [['g/fp-ev-3bhk-1045.jpg', '3 BHK Premium Type B', '1,045'], ['g/fp-ev-3bhk-1103.jpg', '3 BHK Premium Type A', '1,103'],
+                ['g/fp-ev-2bhk-819.jpg', '2 BHK Premium Type A', '819'], ['g/fp-ev-2bhk-756.jpg', '2 BHK Premium Type B', '756']],
+        videos: [['v-everlyn.mp4', 'v-everlyn.jpg', 'Everlyn – walkthrough film']],
+        rera: 'PR1260002502438 (Sector Everlyn)' },
+      { id: 'arcadia', name: 'Arcadia', kicker: '🏙️ Sector', title: 'Sector Arcadia', tagline: 'Premium 2 & 3 BHK Residences',
+        text: 'Arcadia brings premium 2 and 3 BHK homes to the township – smart, efficient layouts in Small and Large formats, with full access to the township’s resort-style amenities, open greens and the polo and equestrian racecourse. It is the most accessible way to own a home at Hiranandani × Krisala.',
+        facts: [['Homes', '2 & 3 BHK premium'], ['Carpet Area', '750 – 1,165 sq ft'], ['Starting Price', '₹75.99 Lacs onwards'], ['MahaRERA', 'Shared on enquiry']],
+        prices: [['2 BHK Small', '750 sq ft', '₹75.99 Lacs onwards'], ['2 BHK Large', '825 sq ft', '₹85.99 Lacs onwards'],
+                 ['3 BHK Small', '1,075 sq ft', '₹1.12 Cr onwards'], ['3 BHK Large', '1,165 sq ft', '₹1.24 Cr onwards']],
+        priceNote: 'Prices and carpet areas are tentative; floor rise, view premium, taxes and other charges extra.',
+        highlights: ['Premium 2 & 3 BHK homes', 'Small and Large layouts to suit every budget', 'Access to township clubhouse and amenities',
+                     'Over 40% open spaces in the township', 'Racecourse for polo & equestrian', 'Township school, healthcare and markets'],
+        photos: [['g/tw-027.jpg', 'Township entrance'], ['g/tw-048.jpg', 'Landscaped arrival'], ['g/tw-059.jpg', 'Township high street'],
+                 ['g/tw-070.jpg', 'Clubhouse & greens'], ['g/tw-080.jpg', 'Residential tower'], ['g/tw-091.jpg', 'Township in the hills']],
+        photoNote: 'Township artist’s impressions from the developer’s film. Arcadia-specific visuals and floor plans are shared in the Virtual Connect presentation.' },
+      { id: 'icon', name: 'Icon', kicker: '👑 Sector', title: 'Sector Icon', tagline: 'Ultra-Premium Residences & Duplexes',
+        text: 'Icon is the township’s ultra-premium address – larger 3 and 4 BHK Ultra homes and 3 BHK duplexes in landmark towers, with arched neo-classical façades, resort-style pool decks and generous lounges. Built for those who want the most space and the finest views at Hiranandani × Krisala.',
+        facts: [['Homes', '3 & 4 BHK Ultra, 3 BHK Duplex'], ['Carpet Area', '1,285 – 1,540 sq ft'], ['Starting Price', '₹1.37 Cr onwards'], ['MahaRERA', 'PR1260002600818']],
+        prices: [['3 BHK Ultra', '1,285 sq ft', '₹1.37 Cr onwards'], ['4 BHK Ultra', '1,540 sq ft', '₹1.63 Cr onwards'], ['3 BHK Duplex', '1,490 sq ft', '₹1.73 Cr onwards']],
+        priceNote: 'Prices and carpet areas are tentative; floor rise, view premium, taxes and other charges extra.',
+        highlights: ['Ultra-premium 3 & 4 BHK homes', '3 BHK duplex residences', 'Landmark neo-classical towers', 'Resort-style pool deck & lounges',
+                     'Lake-facing township views', 'Access to all township amenities'],
+        photos: [['g/ic-210.jpg', 'Icon towers'], ['g/ic-370.jpg', 'Icon tower façade'], ['g/ic-150.jpg', 'Arched neo-classical detailing'],
+                 ['g/ic-110.jpg', 'Façade at golden hour'], ['g/ic-275.jpg', 'Landscaped podium'], ['g/ic-310.jpg', 'Pool lounge'],
+                 ['g/ic-240.jpg', 'Residence living room'], ['g/ic-340.jpg', 'Lounge with a view'], ['g/ic-440.jpg', 'Towers by the lake'], ['g/ic-470.jpg', 'Township at sunrise']],
+        photoNote: 'Artist’s impressions from the developer’s Icon film. Tap a picture to enlarge.',
+        videos: [['video.mp4', 'poster.jpg', 'Icon – launch film', 'v']],
+        rera: 'PR1260002600818 (Sector Icon)' },
+      { id: 'colosseum', name: 'Colosseum', kicker: '🏛️ Sector', title: 'Sector Colosseum', tagline: 'Closer by Choice. Independent by Design.',
+        text: 'Colosseum is an intergenerational community of premium 2, 3 and 4 bed residences, where connection and individuality have equal room. Expect a grand drop-off, double-height entrance lobbies, 360° panoramic views from expansive residential decks, over 500 trees, and a clubhouse with podium and ground-level amenities for every age.',
+        facts: [['Towers', '5 towers'], ['Homes', 'Premium 2, 3 & 4 BHK'], ['Carpet Area', '819 – 1,600 sq ft'], ['MahaRERA', 'PR1260002602967']],
+        prices: [['2 BHK Large', '819 sq ft', '₹93.99 Lacs onwards'], ['3 BHK Small', '1,025 sq ft', '₹1.12 Cr onwards'], ['3 BHK Large', '1,150 sq ft', '₹1.30 Cr onwards'],
+                 ['Premium 3 BHK Ultra', '1,330 sq ft', '₹1.55 Cr onwards'], ['Premium 4 BHK Ultra', '1,600 sq ft', '₹1.85 Cr onwards']],
+        priceNote: 'Prices and carpet areas are tentative; floor rise, view premium, taxes and other charges extra.',
+        highlights: ['Grand drop-off & double-height lobbies', '360° panoramic views', 'Expansive residential decks', '500+ trees',
+                     'Lap pool, kids’ pool & jacuzzi', 'Mini golf, skating rink & pickleball', 'Badminton, squash & gymnasium', 'Mini theatre & library lounge',
+                     'Spa & salon, guest suites', 'Business centre & crèche', 'Musical garden, maze garden & art grove', 'Senior citizen court & sunset deck'],
+        photos: [['g/co-25.jpg', 'Colosseum towers'], ['g/co-15.jpg', 'Aerial view of the towers'], ['g/co-34.jpg', 'Towers at dusk'], ['g/co-31.jpg', 'The architecture of elegance'],
+                 ['g/co-20.jpg', 'Grand drop-off'], ['g/co-21.jpg', 'Entrance lobby'], ['g/co-12.jpg', 'Arched arrival'], ['g/co-08.jpg', 'Residence interiors'],
+                 ['g/co-24.jpg', 'Podium & pool amenities'], ['g/co-22.jpg', 'Colosseum master layout']],
+        plans: [['g/fp-co-2bhk-819.jpg', '2 BHK Large', '819'], ['g/fp-co-3bhk-1028.jpg', '3 BHK Small', '1,028'], ['g/fp-co-3bhk-1150.jpg', '3 BHK Large', '1,150'],
+                ['g/fp-co-3bhk-1331.jpg', '3 BHK Large T3', '1,331'], ['g/fp-co-4bhk-1603.jpg', '4 BHK', '1,603']],
+        videos: [['v-colosseum.mp4', 'v-colosseum.jpg', 'Introducing Colosseum', 'v']],
+        rera: 'PR1260002602967 (Sector Colosseum)' },
+      { id: 'township', name: 'Township & Videos', kicker: '🎬 Explore', title: 'The Township, Location & Videos',
+        text: 'Watch the township film, the drive from Mumbai, a sample flat and the Della show residence, and see the racecourse, clubhouse and green spaces shared by all four sectors.',
+        photos: [['g/ev-07.jpg', 'Township entrance at night'], ['g/co-13.jpg', 'Township aerial with racecourse'], ['g/co-19.jpg', 'A global opportunity in North Hinjewadi'],
+                 ['g/co-32.jpg', 'Polo & equestrian'], ['g/tw-123.jpg', 'Racecourse'], ['g/tw-112.jpg', 'Polo grounds'], ['g/tw-102.jpg', 'Township avenue'],
+                 ['g/tw-134.jpg', 'Township by night'], ['g/tw-144.jpg', 'Pavilion & greens'], ['g/tw-155.jpg', 'Township hospitality block'], ['g/tw-166.jpg', 'Lake & fountains']],
+        videos: [['v-township.mp4', 'v-township.jpg', 'Township film'], ['v-location.mp4', 'v-location.jpg', 'Route from Mumbai to the township'],
+                 ['v-della.mp4', 'v-della.jpg', 'Della Resort at Krisala – show residence'], ['v-sample.mp4', 'v-sample.jpg', 'Sample flat walkthrough', 'v']] }
+    ],
+    media: { dir: 'assets/listings/AAL-LX-002/', tile: 'tile.jpg', video: 'video.mp4', poster: 'poster.jpg',
+             photos: [['photo-1.jpg', 'Colosseum towers', 'ARTIST’S IMPRESSION'], ['photo-2.jpg', 'Everlyn grand entrance', 'ARTIST’S IMPRESSION'],
+                      ['photo-3.jpg', 'Icon tower', 'ARTIST’S IMPRESSION'], ['photo-4.jpg', 'Colosseum entrance lobby', 'ARTIST’S IMPRESSION'],
+                      ['photo-5.jpg', 'Everlyn swimming pool', 'ARTIST’S IMPRESSION'], ['photo-6.jpg', 'Icon pool lounge', 'ARTIST’S IMPRESSION'],
+                      ['photo-7.jpg', 'Everlyn towers', 'ARTIST’S IMPRESSION'], ['photo-8.jpg', 'Township racecourse', 'ARTIST’S IMPRESSION'],
+                      ['photo-9.jpg', 'Residence interiors', 'ARTIST’S IMPRESSION']] }
   }
 ];
 
@@ -2681,6 +2864,49 @@ function renderTileGrid(list, boxId, countId) {
 // NEW PROJECT: full detail page — identical layout for every project.
 // Section order: Announcement · Key Details · Highlights · Residences* · Feature band ·
 // Amenities* · Floor/Master Layout* · Unit Plans* · Location & Connectivity · Developer* · CTA · RERA   (*only if provided)
+function renderSectors(p, enquire) {
+  var m = p.media, e = npEsc;
+  var tabs = p.sectors.map(function(x, i) {
+    return '<button class="sx-tab' + (i ? '' : ' on') + '" type="button" role="tab" aria-selected="' + (i ? 'false' : 'true') + '" data-sx="' + x.id + '" onclick="sxShow(this)"><small>' + e(x.kicker || 'Sector') + '</small>' + e(x.name) + '</button>';
+  }).join('');
+  var panels = p.sectors.map(function(x, i) {
+    var vc = 'openEnquiry(\'' + p.code + '\',\'' + e(p.name + ' – ' + x.name + ' – Virtual Connect').replace(/'/g, "\\'") + '\')';
+    return '<div class="sx-panel' + (i ? '' : ' on') + '" role="tabpanel" id="sector-' + x.id + '" data-sx-panel="' + x.id + '">' +
+      '<div class="sx-intro"><span class="sx-kicker">' + e(x.kicker || 'Sector') + '</span><h3>' + e(x.title || x.name) + '</h3>' +
+        (x.tagline ? '<p class="sx-tagline">' + e(x.tagline) + '</p>' : '') + '<p>' + e(x.text) + '</p>' +
+        (x.facts ? '<div class="sx-facts">' + x.facts.map(function(f) { return '<div><small>' + e(f[0]) + '</small><b>' + e(f[1]) + '</b></div>'; }).join('') + '</div>' : '') + '</div>' +
+      (x.prices ? '<h4>Configurations &amp; Pricing</h4><div class="pd-table-wrap"><table class="pd-table sx-price"><thead><tr><th>Configuration</th><th>Carpet Area</th><th>Price</th></tr></thead><tbody>' +
+        x.prices.map(function(r) { return '<tr><td>' + e(r[0]) + '</td><td>' + e(r[1]) + '</td><td><b>' + e(r[2]) + '</b></td></tr>'; }).join('') + '</tbody></table></div>' +
+        (x.priceNote ? '<p class="pd-map-note">' + e(x.priceNote) + '</p>' : '') : '') +
+      (x.highlights ? '<h4>Highlights</h4><ul class="pd-amen sx-hl">' + x.highlights.map(function(h) { return '<li>' + e(h) + '</li>'; }).join('') + '</ul>' : '') +
+      (x.photos ? '<h4>Photos</h4><div class="sx-gal">' + x.photos.map(function(ph) {
+          return '<a href="' + m.dir + ph[0] + '" target="_blank" rel="noopener"><img src="' + m.dir + ph[0] + '" alt="' + e(p.name + ' ' + x.name + ' – ' + ph[1]) + '" loading="lazy"><span>' + e(ph[1]) + '</span></a>'; }).join('') + '</div>' +
+        '<p class="pd-map-note">' + e(x.photoNote || 'Artist’s impressions from the developer. Tap a picture to enlarge.') + '</p>' : '') +
+      (x.plans ? '<h4>Floor Plans</h4><div class="pd-units">' + x.plans.map(function(u) {
+          return '<a class="pd-unit" href="' + m.dir + u[0] + '" target="_blank" rel="noopener"><span class="pd-unit-img"><img src="' + m.dir + u[0] + '" alt="' + e(p.name + ' ' + x.name + ' ' + u[1] + ' floor plan') + '" loading="lazy"></span>' +
+            '<span class="pd-unit-cfg">' + e(u[1]) + '</span><span class="pd-unit-area">' + e(u[2]) + ' sq ft <small>RERA carpet</small></span></a>'; }).join('') + '</div>' +
+        '<p class="pd-map-note">Typical unit plans from the developer’s floor plan booklet; tap a plan to enlarge.</p>' : '') +
+      (x.videos ? '<h4>Videos</h4><div class="sx-vids">' + x.videos.map(function(v) {
+          return '<figure class="' + (v[3] === 'v' ? 'sx-vert' : '') + '"><video controls playsinline preload="none" poster="' + m.dir + v[1] + '" src="' + m.dir + v[0] + '"></video><figcaption>' + e(v[2]) + '</figcaption></figure>'; }).join('') + '</div>' : '') +
+      (x.rera ? '<p class="sx-rera">MahaRERA: ' + e(x.rera) + '</p>' : '') +
+      '<div class="sx-cta"><span>&#128421; See ' + e(x.name) + ' live with our team in a Virtual Connect presentation.</span>' +
+        '<button class="np-enquire" type="button" onclick="' + vc + '">Arrange a Virtual Connect</button></div>' +
+    '</div>';
+  }).join('');
+  return '<section class="pd-sectors" id="sectors"><div class="sx-head"><span class="section-tag">' + e(p.sectorsKicker || 'Explore the Township') + '</span><h2>' + e(p.sectorsTitle || 'Choose Your Sector') + '</h2></div>' +
+    '<div class="sx-tabs" role="tablist">' + tabs + '</div>' + panels + '</section>';
+}
+
+function sxShow(btn) {
+  var root = btn.closest('.pd-sectors'), id = btn.getAttribute('data-sx');
+  root.querySelectorAll('.sx-tab').forEach(function(t) { var on = t === btn; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  root.querySelectorAll('.sx-panel').forEach(function(pn) {
+    var on = pn.getAttribute('data-sx-panel') === id; pn.classList.toggle('on', on);
+    if (!on) pn.querySelectorAll('video').forEach(function(v) { v.pause(); });
+  });
+  if (history.replaceState) history.replaceState(null, '', '#sector-' + id);
+}
+
 function renderProjectPage(p) {
   var m = p.media;
   var slides = [], thumbs = [];
@@ -2720,6 +2946,8 @@ function renderProjectPage(p) {
         (m.youtube ? '<a class="pd-yt" href="https://youtu.be/' + m.youtube + '" target="_blank" rel="noopener">&#9654; Watch Walkthrough Video</a>' : '') + '</aside>' +
       '<div class="pd-main">' +
         '<section class="pd-card"><h2>' + npEsc(p.headline) + '</h2><p class="pd-lead">' + npEsc(p.intro) + '</p><div class="np-open">' + npEsc(p.openLine) + '</div></section>' +
+        (p.virtualConnect ? '<section class="pd-card pd-vc"><div class="pd-vc-ic">&#128421;</div><div><h3>Virtual Connect</h3><p>' + npEsc(p.virtualConnect) + '</p>' +
+          '<button class="np-enquire" type="button" onclick="openEnquiry(\'' + p.code + '\',\'' + npEsc(p.name + ' – Virtual Connect presentation').replace(/'/g, "\\'") + '\')">&#128197; Arrange a Virtual Connect</button></div></section>' : '') +
         sec('Key Details', '<dl class="pd-facts">' + p.facts.map(function(f) { return '<div class="pd-fact"><dt>' + npEsc(f[0]) + '</dt><dd>' + npEsc(f[1]) + '</dd></div>'; }).join('') + '</dl>') +
         sec(cat === 'resale' ? '✨ Property Highlights' : '✨ Project Highlights', '<ul class="np-hl">' + p.highlights.map(function(h) { return '<li><span class="ic">' + h[0] + '</span><span><strong>' + npEsc(h[1]) + '</strong> ' + npEsc(h[2]) + '</span></li>'; }).join('') + '</ul>') +
         (p.residences ? sec(npEsc(p.residencesTitle || 'The Residences'), '<p class="pd-lead">' + npEsc(p.residences) + '</p>') : '') +
@@ -2757,6 +2985,7 @@ function renderProjectPage(p) {
           : '<div class="np-rera"><strong>PLEASE NOTE</strong><br>' + npEsc(p.reraNote) + '</div>') +
       '</div>' +
     '</div>' +
+    (p.sectors ? renderSectors(p, enquire) : '') +
     '<div class="pd-back"><button class="pd-btn-line" type="button" onclick="backToCat(\'' + cat + '\')">← ' + CAT_BACK[cat] + '</button></div></div>';
 
   document.getElementById('project-root').innerHTML = html;

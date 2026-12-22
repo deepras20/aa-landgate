@@ -34,6 +34,7 @@ def w(path, text):
 # --------------------------------------------------------------------------- page-specific SEO copy
 TITLES = {
     'AAL-LX-001': 'House of Hiranandani Borivali West | Gorai New Launch, 2 & 3 BHK',
+    'AAL-LX-002': 'Hiranandani Krisala Township Hinjewadi | Everlyn, Icon, Colosseum',
     'AAL-NP-002': 'Sunteck SkyPark Mira Road East | 2 & 3 BHK, Floor Plans & RERA',
     'AAL-NP-003': 'Empire Greens Dahisar East | 1, 2 & 3 BHK on S.V. Road',
     'AAL-NP-004': 'Sunteck Belvedere Park Mira Road | 2 & 3 BHK Deck Residences',
@@ -48,7 +49,7 @@ TITLES = {
     'AAL-RS-005': 'Hiranandani Cloverdale 1+1 BHK Jodi Flat, Thane West | 910 sq ft',
 }
 LOCALITY = {  # schema addressLocality
-    'AAL-LX-001': 'Borivali West', 'AAL-NP-002': 'Mira Road East', 'AAL-NP-003': 'Dahisar East',
+    'AAL-LX-001': 'Borivali West', 'AAL-LX-002': 'Hinjewadi, Pune', 'AAL-NP-002': 'Mira Road East', 'AAL-NP-003': 'Dahisar East',
     'AAL-NP-004': 'Mira Road East', 'AAL-NP-005': 'Mira Road East', 'AAL-NP-006': 'Borivali West',
     'AAL-NP-007': 'Bhayandar East', 'AAL-NP-008': 'Mira Road East', 'AAL-RS-001': 'Versova, Andheri West', 'AAL-RS-002': 'Mira Road East', 'AAL-RS-003': 'Hinjewadi, Pune', 'AAL-RS-004': 'Thane West', 'AAL-RS-005': 'Thane West',
 }
@@ -194,7 +195,7 @@ def build_assets(parts, src, code_slug, data):
     w('/assets/css/site.css', css)
 
     fns = ['toggleMenu', 'closeMobileMenu', 'toggleFaq', 'val', 'showErr', 'npEsc', 'showListingCat',
-           'initReel', 'openEnquiry', 'closeEnquiry', 'submitListingEnquiry',
+           'initReel', 'sxShow', 'openEnquiry', 'closeEnquiry', 'submitListingEnquiry',
            'submitLead', 'waLink', 'switchTool', 'inr', 'pct', 'calcEMI', 'calcStampDuty', 'calcRvB', 'calcBudget',
            'tcAutoCalc', 'tcBaseOverride', 'tcUpdateLive', 'calcTotalCost']
     consts = re.search(r"var LEAD_ENDPOINT = [^\n]*\nvar WHATSAPP_FALLBACK = [^\n]*", src).group(0)
@@ -214,6 +215,7 @@ def build_assets(parts, src, code_slug, data):
 document.addEventListener('DOMContentLoaded', function() {
   ['np-name', 'np-phone', 'np-email'].forEach(function(id) { var el = document.getElementById(id); if (el) el.addEventListener('input', function() { el.classList.remove('invalid'); var er = document.getElementById('np-err'); if (er) er.style.display = 'none'; }); });
   document.querySelectorAll('[data-reel]').forEach(initReel);
+  var sxh = (location.hash || '').match(/^#sector-([a-z0-9-]+)$/); if (sxh) { var sxb = document.querySelector('.sx-tab[data-sx="' + sxh[1] + '"]'); if (sxb) { sxShow(sxb); document.getElementById('sectors').scrollIntoView(); } }
   if (document.getElementById('panel-emi')) { var t = (location.hash || '').slice(1); if (['emi','stamp','rvb','budget','totalcost'].indexOf(t) > -1) switchTool(t); }
   if (document.getElementById('cat-luxury')) { var h = (location.hash || '').slice(1); if (['luxury','new','resale'].indexOf(h) > -1) showListingCat(h); }
 });""")
