@@ -64,3 +64,13 @@ both on Google and in the site's own search box:
 
 Site search entries for listings are generated automatically from the listing data, so a new
 listing never needs a hand-written search entry.
+
+## Multi-sector townships (sector tabs)
+
+A listing can carry a `sectors` array (see AAL-LX-002, Hiranandani × Krisala). Each sector becomes a
+tab in a full-width "Explore the Sectors" block below the main grid:
+`{ id, name, kicker, title, tagline, text, facts:[[label,value]], prices:[[config, carpet, price]],
+priceNote, highlights:[...], photos:[[file, caption]], photoNote, plans:[[file, label, sqft]],
+videos:[[file, poster, caption, 'v' for vertical]], rera }` – every part is optional.
+All tab content is in the static HTML (Google can read it); `/projects/<slug>/#sector-<id>` opens a tab.
+`virtualConnect: '...'` adds a "Virtual Connect" card with an enquiry button near the top of the page.
