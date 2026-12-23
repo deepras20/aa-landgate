@@ -19,6 +19,17 @@ Premium real estate consultancy website for A&A Landgate, Maharashtra.
 ## Deployment
 Hosted on Hostinger. GitHub Actions auto-deploys `index.html` to `public_html/` on push to `main`.
 
+## Where the home page code lives
+To keep the home page light (SEO audit: text-to-HTML ratio, page weight, inline JS), its styles and script are **not** inside `index.html`:
+- `assets/css/home.css`: all home page CSS (incl. the scroll-reveal motion styles)
+- `assets/js/home.js`: all home page JavaScript, **including the listing arrays** `LUXURY_LISTINGS`, `NEW_PROJECTS`, `RESALE_LISTINGS`, `SEARCH_INDEX`, `renderProjectPage` etc.
+
+So "edit `index.html`" below means `assets/js/home.js` for listing data and functions, and `index.html` only for page markup. `python3 _build/build_static.py` reads both files and re-stamps the `?v=` cache-busting hash on `home.css`/`home.js` in `index.html` automatically. Run it after every change, or browsers keep the old cached file for up to a year.
+
+Also at the site root: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `llms.txt` (AI summary of the site; update when major listings change) and `.htaccess` (www redirect, security headers incl. HSTS, compression, caching).
+
+Social profiles (footer on every page + `sameAs` in schema): Facebook https://www.facebook.com/profile.php?id=61595366174215 · Instagram https://www.instagram.com/aa_landgate/
+
 ## Adding Property Listings
 To add or update a property listing, edit `index.html` — look for the `<!-- LISTINGS PAGE -->` section. Each listing card uses `data-type="1bhk|2bhk|3bhk|4bhk|commercial|plot"` for the filter to work.
 

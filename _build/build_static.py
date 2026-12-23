@@ -209,7 +209,7 @@ def collect():
                          listings: o('listings-page'), about: o('about-page'), services: o('services-page'), faq: o('faq-page'), blog: o('blog-page'),
                          tools: o('tools-page'), sell: o('sell-page'), contact: o('contact-page'),
                          css: [...document.querySelectorAll('style')].map(s => s.textContent).join('\\n'),
-                         icon: (document.querySelector('link[rel=icon]') || {}).outerHTML || '' };
+                         icon: [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map(l => l.outerHTML).join(' ') };
             }''')
             b.close()
     finally:
@@ -218,7 +218,7 @@ def collect():
 
 # --------------------------------------------------------------------------- shared assets
 def build_assets(parts, src, code_slug, data):
-    css = parts['css']
+    css = open(os.path.join(ROOT, 'assets', 'css', 'home.css'), encoding='utf-8').read() + '\n' + parts['css']
     # static pages never use the SPA's hidden-page system for their own content
     css += '\n/* static pages */\n.page.active{display:block;}\n.static-faq dt{font-weight:600;color:var(--navy);margin:1rem 0 0.35rem;font-size:15px;}\n.static-faq dd{font-size:14.5px;line-height:1.7;color:var(--text);}\n.static-related{max-width:1200px;margin:0 auto;padding:0 3rem 4rem;}\n.static-related h2{font-family:Cinzel,serif;color:var(--navy);font-size:1.3rem;margin-bottom:1.25rem;}\n.area-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}\n.area-points div{background:var(--cream);border:1px solid rgba(201,168,76,0.18);padding:1rem 1.1rem;font-size:14px;line-height:1.6;color:var(--text);}\n.tool-content{background:var(--white,#fff);}\n.tool-content .pd-card a{color:var(--navy);font-weight:600;}\n.tool-related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}\n.tool-related a{display:block;border:1px solid rgba(201,168,76,0.3);padding:1rem 1.1rem;text-decoration:none;color:var(--navy);font-size:14px;line-height:1.5;}\n.tool-related a b{display:block;font-family:Cinzel,serif;font-size:13px;margin-bottom:4px;}\n.tool-related a:hover{border-color:var(--gold);}\na.tool-ov-card{display:block;text-decoration:none;}\n.area-points b{display:block;font-family:Cinzel,serif;color:var(--navy);font-size:13px;letter-spacing:1px;margin-bottom:4px;}\n@media(max-width:768px){.static-related{padding:0 1rem 3rem;}.area-points{grid-template-columns:1fr;}}\n'
     css_v = hashlib.md5(css.encode()).hexdigest()[:8]
@@ -308,6 +308,7 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 '''
 
 ORG = {'@type': 'RealEstateAgent', '@id': SITE + '/#organization', 'name': 'A&A Landgate', 'url': SITE + '/',
+       'sameAs': ['https://www.facebook.com/profile.php?id=61595366174215', 'https://www.instagram.com/aa_landgate/'],
        'telephone': '+91-9653236410', 'address': {'@type': 'PostalAddress', 'streetAddress': 'Shop No 2, D Wing, Happy Home Estate IV, Poonam Sagar Complex',
        'addressLocality': 'Mira Road East', 'addressRegion': 'Maharashtra', 'postalCode': '401107', 'addressCountry': 'IN'}}
 
@@ -414,8 +415,19 @@ def cards_row(items):
     return '<div class="fp-grid" style="flex-wrap:wrap;overflow:visible;justify-content:flex-start;">' + ''.join(card(x) for x in items) + '</div>'
 
 # --------------------------------------------------------------------------- build
+def stamp_home_assets():
+    """The home page's CSS and JS live in assets/css/home.css and assets/js/home.js (kept out of
+    index.html so the page stays light). Stamp their ?v= with a content hash so browsers pick up edits."""
+    ip = os.path.join(ROOT, 'index.html')
+    h = open(ip, encoding='utf-8').read()
+    for rel in ('assets/css/home.css', 'assets/js/home.js'):
+        v = hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
+        h = re.sub(r'/' + re.escape(rel) + r'\?v=[0-9a-z]+', '/' + rel + '?v=' + v, h)
+    open(ip, 'w', encoding='utf-8').write(h)
+
 def main():
-    src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    stamp_home_assets()
+    src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read() + '\n' + open(os.path.join(ROOT, 'assets', 'js', 'home.js'), encoding='utf-8').read()
     data, rendered, parts, sector_views = collect()
     code_slug = {p['code']: p['slug'] for p in data}
     for p in data:
