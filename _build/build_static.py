@@ -415,6 +415,104 @@ def cards_row(items):
     return '<div class="fp-grid" style="flex-wrap:wrap;overflow:visible;justify-content:flex-start;">' + ''.join(card(x) for x in items) + '</div>'
 
 # --------------------------------------------------------------------------- build
+
+# ---------------------------------------------------------------- legal pages
+# Privacy Policy, Terms of Use and Disclaimer (text in _build/legal/*.md, approved by the owner
+# on 24 Dec 2026). They go live on LEGAL_GO_LIVE: before that date the build publishes nothing
+# and adds no links. From that date (India time) every build writes /privacy-policy/, /terms/,
+# /disclaimer/, adds them to the sitemap, links them in the footer of every page and adds a
+# Privacy Policy line under each enquiry form. Preview early with AA_LEGAL_PREVIEW=1 (never commit that build).
+LEGAL_GO_LIVE = datetime.date(2027, 8, 1)
+LEGAL_PAGES = [('privacy-policy', 'Privacy Policy'), ('terms', 'Terms of Use'), ('disclaimer', 'Disclaimer')]
+
+def legal_live():
+    ist_today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
+    return ist_today >= LEGAL_GO_LIVE or os.environ.get('AA_LEGAL_PREVIEW') == '1'
+
+def md_inline(t):
+    t = esc(t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
+    return t
+
+def md_to_html(md):
+    out, para, lst = [], [], None
+    def flush():
+        nonlocal para, lst
+        if para: out.append('<p>%s</p>' % md_inline(' '.join(para))); para = []
+        if lst: out.append('<%s>%s</%s>' % (lst[0], ''.join('<li>%s</li>' % md_inline(i) for i in lst[1]), lst[0])); lst = None
+    for line in md.split('\n'):
+        l = line.strip()
+        if not l: flush(); continue
+        m = re.match(r'^(#{2,4})\s+(.*)', l)
+        if m: flush(); out.append('<h%d>%s</h%d>' % (len(m.group(1)), md_inline(m.group(2)), len(m.group(1)))); continue
+        m = re.match(r'^(-|\d+\.)\s+(.*)', l)
+        if m:
+            if para: out.append('<p>%s</p>' % md_inline(' '.join(para))); para = []
+            kind = 'ul' if m.group(1) == '-' else 'ol'
+            if not lst or lst[0] != kind:
+                if lst: flush()
+                lst = (kind, [])
+            lst[1].append(m.group(2)); continue
+        if lst: flush()
+        para.append(l)
+    flush()
+    return '\n'.join(out)
+
+def read_legal(slug):
+    raw = open(os.path.join(ROOT, '_build', 'legal', slug + '.md'), encoding='utf-8').read()
+    m = re.match(r'^---\n(.*?)\n---\n(.*)$', raw, re.S)
+    meta = dict(re.findall(r'^(\w+):\s*(.*)$', m.group(1), re.M))
+    return meta, m.group(2)
+
+def apply_legal_links():
+    """From the go-live date, add the legal links to the page sources (idempotent)."""
+    if not legal_live():
+        return
+    ip = os.path.join(ROOT, 'index.html'); sp = os.path.join(ROOT, '_build', 'sections.html')
+    h = open(ip, encoding='utf-8').read()
+    if 'class="legal-link"' not in h:
+        links = ''.join('\n        <a class="legal-link" href="/%s/">%s</a>' % (sl, nm) for sl, nm in LEGAL_PAGES)
+        h = h.replace('        <a href="/contact/">Contact</a>\n      </div>', '        <a href="/contact/">Contact</a>' + links + '\n      </div>', 1)
+        assert 'class="legal-link"' in h, 'footer links row not found in index.html'
+    note = '<p class="form-consent">By submitting, you agree to our <a href="/privacy-policy/">Privacy Policy</a>.</p>\n'
+    if 'class="form-consent"' not in h:
+        i = h.index('<button class="submit-btn" type="submit">')
+        ls = h.rfind('\n', 0, i) + 1
+        h = h[:ls] + h[ls:i] + note + h[ls:]
+    open(ip, 'w', encoding='utf-8').write(h)
+    s2 = open(sp, encoding='utf-8').read()
+    if 'class="form-consent"' not in s2:
+        for bid in ('sell-submit', 'contact-submit'):
+            i = s2.index('<button type="submit" class="submit-btn" id="%s">' % bid)
+            ls = s2.rfind('\n', 0, i) + 1
+            s2 = s2[:ls] + s2[ls:i] + note + s2[ls:]
+        open(sp, 'w', encoding='utf-8').write(s2)
+
+def write_legal_pages(parts, css_v, js_v, urls):
+    if not legal_live():
+        return
+    for slug, name in LEGAL_PAGES:
+        meta, md = read_legal(slug)
+        path = '/%s/' % slug
+        others = ' &nbsp;·&nbsp; '.join('<a href="/%s/">%s</a>' % (s2, n2) for s2, n2 in LEGAL_PAGES if s2 != slug)
+        body = f"""<div class="page active">
+<div class="page-header" style="padding-top:8rem;">
+  <div class="pd-crumb"><a href="/">Home</a> &nbsp;›&nbsp; {esc(meta['h1'])}</div>
+  <span class="section-tag-light">A&amp;A Landgate · MahaRERA Reg. No. A011332604622</span>
+  <h1>{esc(meta['h1'])}</h1>
+</div>
+<div class="pd-wrap"><article class="pd-card legal-body">
+{md_to_html(md)}
+<p class="legal-more">Also read: {others}</p>
+</article></div></div>"""
+        ld = [breadcrumb([('Home', '/'), (meta['h1'], path)]),
+              {'@context': 'https://schema.org', '@type': 'WebPage', 'name': meta['h1'], 'url': SITE + path,
+               'datePublished': LEGAL_GO_LIVE.isoformat(), 'publisher': {'@id': SITE + '/#organization'}}]
+        w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=meta['title'], desc=meta['desc'], body=body, ld=ld))
+        urls.append((path, 0.3))
+
 def stamp_home_assets():
     """The home page's CSS and JS live in assets/css/home.css and assets/js/home.js (kept out of
     index.html so the page stays light). Stamp their ?v= with a content hash so browsers pick up edits."""
@@ -426,6 +524,7 @@ def stamp_home_assets():
     open(ip, 'w', encoding='utf-8').write(h)
 
 def main():
+    apply_legal_links()
     stamp_home_assets()
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read() + '\n' + open(os.path.join(ROOT, 'assets', 'js', 'home.js'), encoding='utf-8').read()
     data, rendered, parts, sector_views = collect()
@@ -622,6 +721,8 @@ def main():
                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/projects/' + p['slug'] + '/', 'name': p['name']} for i, p in enumerate(items)]}]
         w(path + 'index.html', shell(parts, css_v, js_v, path=path, title=a['title'], desc=a['desc'], body=body, ld=ld))
         urls.append((path, 0.8))
+
+    write_legal_pages(parts, css_v, js_v, urls)
 
     # ---- sitemap
     blog = sorted(d for d in os.listdir(os.path.join(ROOT, 'blog')) if os.path.isfile(os.path.join(ROOT, 'blog', d, 'index.html')))

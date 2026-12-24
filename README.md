@@ -30,6 +30,9 @@ Also at the site root: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `ll
 
 Social profiles (footer on every page + `sameAs` in schema): Facebook https://www.facebook.com/profile.php?id=61595366174215 · Instagram https://www.instagram.com/aa_landgate/
 
+## Privacy Policy, Terms of Use, Disclaimer (go live 1 Aug 2027)
+Owner-approved text (24 Dec 2026) is in `_build/legal/privacy-policy.md`, `terms.md`, `disclaimer.md` (`_build/` is never uploaded). `LEGAL_GO_LIVE = datetime.date(2027, 8, 1)` in `_build/build_static.py`: from that date (India time) every build writes `/privacy-policy/`, `/terms/`, `/disclaimer/`, adds them to the sitemap, adds Privacy Policy · Terms of Use · Disclaimer to the footer links row of every page, and adds "By submitting, you agree to our Privacy Policy" under the enquiry, contact and sell forms (inserted into `index.html` / `_build/sections.html` once). Before that date the build does none of this. Preview with `AA_LEGAL_PREVIEW=1` in a scratch copy only; never commit a preview build. A scheduled task publishes them on 1 Aug 2027.
+
 ## Adding Property Listings
 To add or update a property listing, edit `index.html` — look for the `<!-- LISTINGS PAGE -->` section. Each listing card uses `data-type="1bhk|2bhk|3bhk|4bhk|commercial|plot"` for the filter to work.
 
