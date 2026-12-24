@@ -243,19 +243,19 @@ h2.section-h2-dark { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw,
 footer { background: #04101E; border-top: 1px solid var(--border-gold); padding: 3rem; }
 .footer-inner { max-width: 1100px; margin: 0 auto; }
 .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem; }
-.footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; color: rgba(255,255,255,0.3); margin-top: 0.5rem; max-width: 240px; }
+.footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; color: #fff; margin-top: 0.5rem; max-width: 240px; }
 .footer-nav { display: flex; gap: 4rem; flex-wrap: wrap; }
 .footer-col h4 { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--gold); margin-bottom: 1rem; text-transform: uppercase; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-.footer-col ul li { font-size: 12px; color: rgba(255,255,255,0.35); cursor: pointer; transition: color .2s; }
-.footer-col ul li:hover { color: rgba(255,255,255,0.7); }
+.footer-col ul li { font-size: 12px; color: #fff; cursor: pointer; transition: color .2s; }
+.footer-col ul li:hover { color: var(--gold-light, #E2C97E); }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; gap: 1rem; }
-.footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.2); }
+.footer-bottom p { font-size: 11px; color: #fff; }
 .footer-rera { font-size: 10px; letter-spacing: 2px; color: var(--gold); opacity: 0.6; }
 .footer-links-row { display: flex; gap: .6rem 1.5rem; flex-wrap: wrap; justify-content: center; }
 .footer-bottom p { overflow-wrap: anywhere; }
 .footer-links-row a { white-space: nowrap; }
-.footer-links-row a { font-size: 11px; color: rgba(255,255,255,0.35); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: color .2s; }
+.footer-links-row a { font-size: 11px; color: #fff; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: color .2s; }
 .footer-links-row a:hover { color: var(--gold); }
 
 
