@@ -1874,6 +1874,7 @@ var SEARCH_INDEX = [
   { tag: 'Blog', title: 'Mumbai Metro Expansion and Its Impact on Property Prices in 2026', sub: 'Metro connectivity and real estate investment opportunities', page: 'blog' },
   { tag: 'Blog', title: 'Society Maintenance Charges, Corpus Fund &amp; Sinking Fund — What Buyers Should Know', sub: 'Monthly maintenance, corpus fund and sinking fund obligations explained for Mumbai buyers', page: 'blog' },
   { tag: 'Blog', title: 'Top 7 Documents to Check Before Signing a Property Agreement in Maharashtra', sub: 'Property documents checklist — title deed, RERA, encumbrance certificate, OC, NOCs and sale agreement', page: 'blog' },
+  { tag: 'Blog', title: 'Women Buyers in Maharashtra Get 1% Extra Stamp Duty Benefit \u2014 Here\u2019s How', sub: 'Lower stamp duty for women buyers: savings on Mira Road, Thane and Navi Mumbai flats, eligibility and documents', page: 'blog' },
   { tag: 'Blog', title: 'Rental Yield in Mumbai 2026: Is Buying to Rent Worth It?', sub: 'Gross yield comparison across Mira Road, Thane and Navi Mumbai — EMI offset, tax tips and buy-to-let analysis', page: 'blog' },
   { tag: 'Blog', title: 'Why Mira Road East Is Mumbai\u2019s Best Value Real Estate in 2026', sub: 'Mira Road East prices, connectivity, rental demand and buying checks for 2026', page: 'blog' },
   { tag: 'Blog', title: 'Under-Construction vs Ready-to-Move Flat: Which Is Right for You?', sub: 'GST, RERA protection, EMI, tax benefits and possession risk compared for Mira Road, Thane and Navi Mumbai buyers', page: 'blog' },
